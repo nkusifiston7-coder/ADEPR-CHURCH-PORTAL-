@@ -88,10 +88,13 @@ a.partner:hover{border-color:var(--flame)}
 #time{display:block;font:700 2.9rem "Cormorant Garamond",serif;color:var(--gold-soft);font-variant-numeric:tabular-nums;line-height:1.1;text-shadow:0 2px 8px #0006}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:14px 0}
 .book{background:linear-gradient(90deg,#fffaf0 46%,#e6d8b8 50%,#fffaf0 54%);border:12px solid #5a2418;border-radius:16px;box-shadow:0 24px 50px #0004;padding:28px 34px}
-.book h3{text-align:center;font-size:2rem;color:#5a2418}
-#verses{columns:2 300px;column-gap:68px;font:1.25rem/1.7 "Cormorant Garamond",Georgia,serif}
+.book.compact{border-width:8px;padding:18px 20px;margin:8px auto;max-width:720px;box-shadow:0 12px 28px #0003}
+.book h3{text-align:center;font-size:1.5rem;color:#5a2418}
+.book.compact h3{font-size:1.25rem;margin-bottom:10px}
+#verses{columns:2 260px;column-gap:36px;font:1.1rem/1.55 "Cormorant Garamond",Georgia,serif}
+.book.compact #verses{columns:1;font-size:1.05rem;line-height:1.5;max-height:340px;overflow-y:auto}
 #verses sup{color:var(--flame);font:800 .7rem Mulish,sans-serif;margin-right:4px}
-@media(max-width:700px){.book{background:#fffaf0;padding:20px}}
+@media(max-width:700px){.book{background:#fffaf0;padding:16px}.book.compact{padding:14px}}
 .ic{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 nav .ic{color:var(--gold)}
 .room span,.dept span{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,var(--gold-soft),var(--gold));color:var(--navy);font-size:1.7rem;border:3px double #fff;box-shadow:0 8px 18px #0005}
@@ -102,14 +105,21 @@ nav .ic{color:var(--gold)}
 .hold{aspect-ratio:16/9;margin-top:12px;position:relative;overflow:hidden;border-radius:14px}
 .hold .screen{margin:0;width:100%;height:100%;position:relative;overflow:hidden}
 .book{position:relative;border:14px solid #4a1c12;outline:4px solid #e0b34a;outline-offset:-22px;border-radius:22px;padding:52px 48px;box-shadow:0 0 0 3px #e0b34a,0 0 0 9px #4a1c12,0 30px 60px #0006;margin:12px}
+.book.compact{border-width:8px;outline-width:2px;outline-offset:-12px;border-radius:14px;padding:20px 18px;box-shadow:0 0 0 2px #e0b34a,0 0 0 6px #4a1c12,0 12px 28px #0004}
 .book i{position:absolute;width:44px;height:44px;border:6px double #b8861f}
+.book.compact i{width:22px;height:22px;border-width:3px}
 .book i:nth-of-type(1){top:16px;left:16px;border-width:6px 0 0 6px;border-radius:14px 0 0}
+.book.compact i:nth-of-type(1){top:8px;left:8px;border-width:3px 0 0 3px}
 .book i:nth-of-type(2){top:16px;right:16px;border-width:6px 6px 0 0;border-radius:0 14px 0 0}
+.book.compact i:nth-of-type(2){top:8px;right:8px;border-width:3px 3px 0 0}
 .book i:nth-of-type(3){bottom:16px;left:16px;border-width:0 0 6px 6px;border-radius:0 0 0 14px}
+.book.compact i:nth-of-type(3){bottom:8px;left:8px;border-width:0 0 3px 3px}
 .book i:nth-of-type(4){bottom:16px;right:16px;border-width:0 6px 6px 0;border-radius:0 0 14px}
+.book.compact i:nth-of-type(4){bottom:8px;right:8px;border-width:0 3px 3px 0}
 .book h3{border-bottom:3px double #b8861f;width:max-content;max-width:100%;margin:0 auto 20px;padding:0 30px 6px}
+.book.compact h3{border-bottom-width:2px;padding:0 12px 4px;margin-bottom:10px}
 #verses p:first-child::first-letter{color:#8c2f16}
-@media(max-width:700px){.book{padding:36px 24px}}
+@media(max-width:700px){.book{padding:36px 24px}.book.compact{padding:16px 14px}}
 body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20180%20180%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cg%20opacity%3D%22.13%22%3E%3Cg%20transform%3D%22translate%2840%2040%29%22%20fill%3D%22%238d4aa8%22%3E%3Cellipse%20cy%3D%22-12.0%22%20rx%3D%226.0%22%20ry%3D%2212.0%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-12.0%22%20rx%3D%226.0%22%20ry%3D%2212.0%22%20transform%3D%22rotate%2860.0%29%22/%3E%3Cellipse%20cy%3D%22-12.0%22%20rx%3D%226.0%22%20ry%3D%2212.0%22%20transform%3D%22rotate%28120.0%29%22/%3E%3Cellipse%20cy%3D%22-12.0%22%20rx%3D%226.0%22%20ry%3D%2212.0%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cellipse%20cy%3D%22-12.0%22%20rx%3D%226.0%22%20ry%3D%2212.0%22%20transform%3D%22rotate%28240.0%29%22/%3E%3Cellipse%20cy%3D%22-12.0%22%20rx%3D%226.0%22%20ry%3D%2212.0%22%20transform%3D%22rotate%28300.0%29%22/%3E%3Ccircle%20r%3D%226.0%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%222.8000000000000003%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3Cpath%20transform%3D%22translate%2856%2052%29%20rotate%2835%29%22%20d%3D%22M0%200Q11.0%20-11.0%2022%200Q11.0%2011.0%200%200%22%20fill%3D%22%235d8a5a%22/%3E%3Cg%20transform%3D%22translate%28132%20128%29%22%20fill%3D%22%23d9531e%22%3E%3Cellipse%20cy%3D%22-8.4%22%20rx%3D%224.2%22%20ry%3D%228.4%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-8.4%22%20rx%3D%224.2%22%20ry%3D%228.4%22%20transform%3D%22rotate%2872.0%29%22/%3E%3Cellipse%20cy%3D%22-8.4%22%20rx%3D%224.2%22%20ry%3D%228.4%22%20transform%3D%22rotate%28144.0%29%22/%3E%3Cellipse%20cy%3D%22-8.4%22%20rx%3D%224.2%22%20ry%3D%228.4%22%20transform%3D%22rotate%28216.0%29%22/%3E%3Cellipse%20cy%3D%22-8.4%22%20rx%3D%224.2%22%20ry%3D%228.4%22%20transform%3D%22rotate%28288.0%29%22/%3E%3Ccircle%20r%3D%224.2%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%221.9600000000000002%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3Cpath%20transform%3D%22translate%28120%20140%29%20rotate%28150%29%22%20d%3D%22M0%200Q11.0%20-11.0%2022%200Q11.0%2011.0%200%200%22%20fill%3D%22%235d8a5a%22/%3E%3Cg%20transform%3D%22translate%28140%2034%29%22%20fill%3D%22%233f68b5%22%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%2845.0%29%22/%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%2890.0%29%22/%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%28135.0%29%22/%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%28225.0%29%22/%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%28270.0%29%22/%3E%3Cellipse%20cy%3D%22-4.2%22%20rx%3D%222.1%22%20ry%3D%224.2%22%20transform%3D%22rotate%28315.0%29%22/%3E%3Ccircle%20r%3D%222.1%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%220.9800000000000001%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2836%20136%29%22%20fill%3D%22%23e5779a%22%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%2845.0%29%22/%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%2890.0%29%22/%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%28135.0%29%22/%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%28225.0%29%22/%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%28270.0%29%22/%3E%3Cellipse%20cy%3D%22-4.8%22%20rx%3D%222.4%22%20ry%3D%224.8%22%20transform%3D%22rotate%28315.0%29%22/%3E%3Ccircle%20r%3D%222.4%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%221.12%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#fdf6e8,#f3eefa)}
 section:not(.home){position:relative;isolation:isolate}
 section:not(.home)::before,section:not(.home)::after{content:"";position:absolute;z-index:-1;width:150px;height:150px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20170%20170%27%20width%3D%27170%27%20height%3D%27170%27%3E%3Cpath%20d%3D%22M0%200Q60%2030%2090%2090T165%20120M0%200Q20%2080%2050%20150%22%20fill%3D%22none%22%20stroke%3D%22%235d8a5a%22%20stroke-width%3D%222%22/%3E%3Cpath%20transform%3D%22translate%2840%2022%29%20rotate%28-20%29%22%20d%3D%22M0%200Q15.0%20-15.0%2030%200Q15.0%2015.0%200%200%22%20fill%3D%22%235d8a5a%22/%3E%3Cpath%20transform%3D%22translate%2880%2076%29%20rotate%2820%29%22%20d%3D%22M0%200Q14.0%20-14.0%2028%200Q14.0%2014.0%200%200%22%20fill%3D%22%235d8a5a%22/%3E%3Cpath%20transform%3D%22translate%2824%2070%29%20rotate%28150%29%22%20d%3D%22M0%200Q13.0%20-13.0%2026%200Q13.0%2013.0%200%200%22%20fill%3D%22%235d8a5a%22/%3E%3Cpath%20transform%3D%22translate%28120%20116%29%20rotate%28-50%29%22%20d%3D%22M0%200Q13.0%20-13.0%2026%200Q13.0%2013.0%200%200%22%20fill%3D%22%235d8a5a%22/%3E%3Cpath%20transform%3D%22translate%2840%20118%29%20rotate%2830%29%22%20d%3D%22M0%200Q12.0%20-12.0%2024%200Q12.0%2012.0%200%200%22%20fill%3D%22%235d8a5a%22/%3E%3Cg%20transform%3D%22translate%2832%2032%29%22%20fill%3D%22%23d9531e%22%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%2845.0%29%22/%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%2890.0%29%22/%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%28135.0%29%22/%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%28225.0%29%22/%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%28270.0%29%22/%3E%3Cellipse%20cy%3D%22-18.0%22%20rx%3D%229.0%22%20ry%3D%2218.0%22%20transform%3D%22rotate%28315.0%29%22/%3E%3Ccircle%20r%3D%229.0%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%224.2%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2890%2088%29%22%20fill%3D%22%238d4aa8%22%3E%3Cellipse%20cy%3D%22-14.399999999999999%22%20rx%3D%227.199999999999999%22%20ry%3D%2214.399999999999999%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-14.399999999999999%22%20rx%3D%227.199999999999999%22%20ry%3D%2214.399999999999999%22%20transform%3D%22rotate%2860.0%29%22/%3E%3Cellipse%20cy%3D%22-14.399999999999999%22%20rx%3D%227.199999999999999%22%20ry%3D%2214.399999999999999%22%20transform%3D%22rotate%28120.0%29%22/%3E%3Cellipse%20cy%3D%22-14.399999999999999%22%20rx%3D%227.199999999999999%22%20ry%3D%2214.399999999999999%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cellipse%20cy%3D%22-14.399999999999999%22%20rx%3D%227.199999999999999%22%20ry%3D%2214.399999999999999%22%20transform%3D%22rotate%28240.0%29%22/%3E%3Cellipse%20cy%3D%22-14.399999999999999%22%20rx%3D%227.199999999999999%22%20ry%3D%2214.399999999999999%22%20transform%3D%22rotate%28300.0%29%22/%3E%3Ccircle%20r%3D%227.199999999999999%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%223.3600000000000003%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2834%20100%29%22%20fill%3D%22%23e5779a%22%3E%3Cellipse%20cy%3D%22-10.2%22%20rx%3D%225.1%22%20ry%3D%2210.2%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-10.2%22%20rx%3D%225.1%22%20ry%3D%2210.2%22%20transform%3D%22rotate%2872.0%29%22/%3E%3Cellipse%20cy%3D%22-10.2%22%20rx%3D%225.1%22%20ry%3D%2210.2%22%20transform%3D%22rotate%28144.0%29%22/%3E%3Cellipse%20cy%3D%22-10.2%22%20rx%3D%225.1%22%20ry%3D%2210.2%22%20transform%3D%22rotate%28216.0%29%22/%3E%3Cellipse%20cy%3D%22-10.2%22%20rx%3D%225.1%22%20ry%3D%2210.2%22%20transform%3D%22rotate%28288.0%29%22/%3E%3Ccircle%20r%3D%225.1%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%222.3800000000000003%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28142%20120%29%22%20fill%3D%22%233f68b5%22%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%2845.0%29%22/%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%2890.0%29%22/%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%28135.0%29%22/%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%28225.0%29%22/%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%28270.0%29%22/%3E%3Cellipse%20cy%3D%22-9.6%22%20rx%3D%224.8%22%20ry%3D%229.6%22%20transform%3D%22rotate%28315.0%29%22/%3E%3Ccircle%20r%3D%224.8%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%222.24%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2850%20148%29%22%20fill%3D%22%23d9531e%22%3E%3Cellipse%20cy%3D%22-7.199999999999999%22%20rx%3D%223.5999999999999996%22%20ry%3D%227.199999999999999%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20cy%3D%22-7.199999999999999%22%20rx%3D%223.5999999999999996%22%20ry%3D%227.199999999999999%22%20transform%3D%22rotate%2860.0%29%22/%3E%3Cellipse%20cy%3D%22-7.199999999999999%22%20rx%3D%223.5999999999999996%22%20ry%3D%227.199999999999999%22%20transform%3D%22rotate%28120.0%29%22/%3E%3Cellipse%20cy%3D%22-7.199999999999999%22%20rx%3D%223.5999999999999996%22%20ry%3D%227.199999999999999%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cellipse%20cy%3D%22-7.199999999999999%22%20rx%3D%223.5999999999999996%22%20ry%3D%227.199999999999999%22%20transform%3D%22rotate%28240.0%29%22/%3E%3Cellipse%20cy%3D%22-7.199999999999999%22%20rx%3D%223.5999999999999996%22%20ry%3D%227.199999999999999%22%20transform%3D%22rotate%28300.0%29%22/%3E%3Ccircle%20r%3D%223.5999999999999996%22%20fill%3D%22%23e0b34a%22/%3E%3Ccircle%20r%3D%221.6800000000000002%22%20fill%3D%22%238a5a12%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
@@ -125,7 +135,7 @@ section:not(.home)>h2::after{content:"◆ ◆ ◆";display:block;font-size:.9rem
 </style>
 </head>
 <body>
-<nav><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13c5 1 7-1 8-4 0-3 2-5 5-5l2 2 3 1-3 2c0 6-4 10-10 10l-3-1 3-2c-3 0-4-1-5-3zM11 9C10 6 8 4 5 3c0 4 2 7 6 8"/></svg> ADEPR Portal</b><a href="#home">Home</a><a href="#bible">Bible</a><a href="#offices">Offices</a><a href="#attendance">Attendance</a><a href="#partners">Partners</a></nav>
+<nav><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13c5 1 7-1 8-4 0-3 2-5 5-5l2 2 3 1-3 2c0 6-4 10-10 10l-3-1 3-2c-3 0-4-1-5-3zM11 9C10 6 8 4 5 3c0 4 2 7 6 8"/></svg> ADEPR Portal</b><a href="#home">Home</a><a href="#bible">Bibiliya</a><a href="#offices">Offices</a><a href="#attendance">Attendance</a><a href="#partners">Partners</a></nav>
 
 <section class="home" id="home">
 <div class="wrap">
@@ -147,7 +157,7 @@ section:not(.home)>h2::after{content:"◆ ◆ ◆";display:block;font-size:.9rem
 </div>
 </div>
 <div class="rooms">
-<button class="room" data-k="bible"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H7a2 2 0 010-4h12M5 3v16M12 6v8M9 9h6"/></svg></span>Bible</button>
+<button class="room" data-k="bible"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H7a2 2 0 010-4h12M5 3v16M12 6v8M9 9h6"/></svg></span>Bibiliya</button>
 <button class="room" data-k="songs"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0zM9 9l11-2"/></svg></span>Song book</button>
 <button class="room" data-k="attendance"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M8 2h8v4H8zM8 14l3 3 5-6"/></svg></span>Attendance room</button>
 <button class="room" data-k="mis"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></svg></span>ADEPR MIS Room</button>
@@ -159,14 +169,18 @@ section:not(.home)>h2::after{content:"◆ ◆ ◆";display:block;font-size:.9rem
 </section>
 
 <section id="bible">
-<h2 style="text-align:center">Holy Bible</h2>
-<div class="tools">
-<select id="bk" aria-label="Book"></select><select id="ch" aria-label="Chapter"></select>
-<select id="tr" aria-label="Translation"><option value="kjv">King James Version</option><option value="web">World English Bible</option></select>
-<a class="btn" href="https://www.bible.com/languages/kin" target="_blank" rel="noopener">Soma Bibiliya mu Kinyarwanda</a>
+<h2>Bibiliya Ntagatifu</h2>
+<p style="text-align:center;margin-bottom:12px;color:var(--muted);font-size:.95rem">Soma Bibiliya mu Kinyarwanda cyangwa mu Cyongereza</p>
+<div class="tools" style="gap:8px;margin-bottom:12px">
+<a class="btn" href="https://www.bible.com/languages/kin" target="_blank" rel="noopener" style="font-size:.9rem">📖 Soma mu Kinyarwanda (YouVersion)</a>
 </div>
-<article class="book"><i></i><i></i><i></i><i></i><h3 id="title"></h3><div id="verses" aria-live="polite"></div></article>
-<div class="tools"><button class="btn" id="prev" type="button">Previous chapter</button><button class="btn" id="next" type="button">Next chapter</button></div>
+<div class="tools" style="gap:6px;flex-wrap:wrap">
+<select id="bk" aria-label="Igitabo" style="max-width:160px"></select>
+<select id="ch" aria-label="Igice" style="max-width:120px"></select>
+<select id="tr" aria-label="Inyandiko"><option value="web">English (WEB)</option><option value="kjv">English (KJV)</option></select>
+</div>
+<article class="book compact"><i></i><i></i><i></i><i></i><h3 id="title"></h3><div id="verses" aria-live="polite"></div></article>
+<div class="tools" style="gap:8px"><button class="btn" id="prev" type="button" style="padding:8px 16px;font-size:.85rem">← Igice cyabanje</button><button class="btn" id="next" type="button" style="padding:8px 16px;font-size:.85rem">Igice gikurikira →</button></div>
 </section>
 
 <section id="offices">
@@ -288,13 +302,13 @@ tick(); setInterval(tick, 1000);
 const BOOKS = "Genesis:50,Exodus:40,Leviticus:27,Numbers:36,Deuteronomy:34,Joshua:24,Judges:21,Ruth:4,1 Samuel:31,2 Samuel:24,1 Kings:22,2 Kings:25,1 Chronicles:29,2 Chronicles:36,Ezra:10,Nehemiah:13,Esther:10,Job:42,Psalms:150,Proverbs:31,Ecclesiastes:12,Song of Solomon:8,Isaiah:66,Jeremiah:52,Lamentations:5,Ezekiel:48,Daniel:12,Hosea:14,Joel:3,Amos:9,Obadiah:1,Jonah:4,Micah:7,Nahum:3,Habakkuk:3,Zephaniah:3,Haggai:2,Zechariah:14,Malachi:4,Matthew:28,Mark:16,Luke:24,John:21,Acts:28,Romans:16,1 Corinthians:16,2 Corinthians:13,Galatians:6,Ephesians:6,Philippians:4,Colossians:4,1 Thessalonians:5,2 Thessalonians:3,1 Timothy:6,2 Timothy:4,Titus:3,Philemon:1,Hebrews:13,James:5,1 Peter:5,2 Peter:3,1 John:5,2 John:1,3 John:1,Jude:1,Revelation:22".split(",").map(x => x.split(":"));
 BOOKS.forEach((b, i) => $("bk").add(new Option(b[0], i)));
 function chapters() {
-  $("ch").replaceChildren(...Array.from({length:+BOOKS[$("bk").value][1]}, (_, i) => new Option("Chapter " + (i + 1), i + 1)));
+  $("ch").replaceChildren(...Array.from({length:+BOOKS[$("bk").value][1]}, (_, i) => new Option("Igice " + (i + 1), i + 1)));
 }
 let request = 0;
 async function read() {
   const mine = ++request, ref = BOOKS[$("bk").value][0] + " " + $("ch").value;
   $("title").textContent = ref;
-  $("verses").textContent = "Loading the chapter…";
+  $("verses").textContent = "Birimo gupakurwa…";
   try {
     const r = await fetch(`https://bible-api.com/${encodeURIComponent(ref)}?translation=${$("tr").value}&single_chapter_book_matching=indifferent`);
     if (!r.ok) throw new Error();
@@ -307,7 +321,7 @@ async function read() {
       return p;
     }));
   } catch (e) {
-    if (mine === request) $("verses").textContent = "The chapter could not load. Check your internet connection, then choose it again.";
+    if (mine === request) $("verses").textContent = "Igice nticyashoboye gupakurwa. Reba internet yawe hanyuma uhitemo nanone.";
   }
 }
 function turn(step) {
