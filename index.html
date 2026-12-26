@@ -847,44 +847,204 @@ addEventListener("resize",place);addEventListener("load",place);place();
 @media(max-width:700px){.rooms,.wrap+.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ax-six{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ax-d .ax-six button{padding:18px 8px;font-size:.95rem}
-.ax-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.ax-d .ax-photos a{padding:0;margin:0;border-left-width:1px;overflow:hidden}
-.ax-photos img{display:block;width:100%;height:110px;object-fit:cover}
+
+/* Soft modern Album */
+.ax-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:4px 0 18px}
+.ax-album-card{
+  position:relative;border-radius:16px;overflow:hidden;background:#0a1f3d;
+  box-shadow:0 8px 24px #0005,0 0 0 1px #f0c14b44;cursor:pointer;
+  transition:transform .25s,box-shadow .25s;aspect-ratio:4/3
+}
+.ax-album-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px #0007,0 0 0 2px #f0c14b}
+.ax-album-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ax-album-card:hover img{transform:scale(1.05)}
+.ax-album-card .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 12px 11px;
+  background:linear-gradient(transparent,rgba(7,24,48,.93));color:#fff;
+  font-weight:700;font-size:.92rem;line-height:1.25
+}
+.ax-album-card .cap small{display:block;font-weight:500;opacity:.85;font-size:.76rem;margin-top:2px}
+.ax-album-hero{
+  grid-column:1/-1;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  position:relative;box-shadow:0 12px 32px #0006,0 0 0 2px #f0c14b;margin-bottom:6px
+}
+.ax-album-hero img{width:100%;height:100%;object-fit:cover}
+.ax-album-hero .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;
+  background:linear-gradient(transparent,rgba(7,24,48,.95));color:#fff
+}
+.ax-album-hero .cap b{font:700 1.35rem "Cormorant Garamond",serif;display:block}
+.ax-album-hero .cap small{opacity:.9;font-size:.9rem}
+.ax-album-head{text-align:center;margin:0 0 12px;color:#ffe08a;font-size:1.05rem}
+.ax-album-head span{display:block;font-size:.82rem;color:#cfd8ee;font-weight:400;margin-top:3px}
+.ax-pixie{
+  display:block;text-align:center;margin:14px auto 6px;padding:12px 22px;
+  background:linear-gradient(135deg,#f0c14b,#d4a017);color:#071830;font-weight:800;
+  border-radius:30px;width:max-content;max-width:100%;box-shadow:0 6px 18px #f0c14b55;text-decoration:none
+}
+.ax-pixie:hover{transform:translateY(-2px)}
+
+/* Lightbox */
+.ax-lb{position:fixed;inset:0;z-index:99;background:#071830ee;display:none;place-items:center;padding:18px;backdrop-filter:blur(8px)}
+.ax-lb.on{display:grid}
+.ax-lb img{max-width:min(960px,94vw);max-height:78vh;border-radius:12px;box-shadow:0 20px 60px #000a;border:3px solid #f0c14b}
+.ax-lb .lb-cap{color:#ffe08a;text-align:center;margin-top:10px;font:700 1.1rem "Cormorant Garamond",serif}
+.ax-lb .lb-close{position:absolute;top:14px;right:18px;background:#f0c14b;color:#071830;border:0;width:40px;height:40px;border-radius:50%;font-size:1.25rem;cursor:pointer;font-weight:800}
+
+/* Magazine News */
+.ax-mag{display:flex;flex-direction:column;gap:16px;padding-bottom:10px}
+.ax-mag-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ax-mag-tabs button{background:#ffffff18;color:#fff3d6;border:1px solid #f0c14b66;border-radius:22px;padding:8px 15px;font:700 .82rem Mulish,sans-serif;cursor:pointer}
+.ax-mag-tabs button.on,.ax-mag-tabs button:hover{background:#f0c14b;color:#071830}
+.ax-mag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ax-mag-card{background:linear-gradient(145deg,#ffffff18,#ffffff08);border:1px solid #f0c14b55;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ax-mag-card .tag{font-size:.7rem;font-weight:800;color:#f0c14b;text-transform:uppercase;letter-spacing:.04em}
+.ax-mag-card h4{margin:0;font-size:1.02rem;color:#ffe08a}
+.ax-mag-card p{margin:0;font-size:.86rem;color:#cfd8ee;line-height:1.45;flex:1}
+.ax-mag-card a{font-size:.8rem;font-weight:700;color:#f0c14b;margin-top:4px;text-decoration:none}
 </style>
 <script>
 (()=>{
 const REPO="nkusifiston7-coder/ADEPR-CHURCH-PORTAL-";
+const PIXIE="https://lifetv30.pixieset.com/umuhangowokurobanurirainshinganozagishumbamururemborwakigali/";
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-const d=el("dialog",{className:"ax-d"});document.body.append(d);
+const d=el("dialog",{className:"ax-d ax-wide"});document.body.append(d);
 function show(title,...body){
   d.replaceChildren(el("header",{},el("h3",{textContent:title}),el("button",{type:"button",textContent:"✕",ariaLabel:"Close",onclick:()=>d.close()})),...body);
   if(!d.open)d.showModal();
 }
-/* Album: every picture in the "album" folder of the repository */
-async function album(){
-  const msg=el("p",{textContent:"Loading photos…"}),grid=el("div",{className:"ax-photos"});
-  show("Album",msg,grid);
-  try{
-    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/album`);
-    if(r.status===404){msg.textContent="No photos yet.";return}
-    if(!r.ok)throw 0;
-    const pics=(await r.json()).filter(f=>/\.(jpe?g|png|gif|webp)$/i.test(f.name));
-    msg.textContent=pics.length?"Tap a photo to see it full size.":"No photos yet.";
-    grid.append(...pics.map(f=>el("a",{href:f.download_url,target:"_blank",rel:"noopener"},el("img",{src:f.download_url,alt:f.name,loading:"lazy"}))));
-  }catch{msg.textContent="Photos could not load. Check your internet and try again."}
+
+/* Curated ADEPR churches – your uploaded photo is the featured hero */
+const CHURCHES=[
+  {name:"ADEPR Church – Featured Building",loc:"Kigali",img:"album/adepr-church-featured.png",featured:true},
+  {name:"ADEPR Remera Church",loc:"Remera, Kigali",img:"https://pbs.twimg.com/media/HaXgKnhXIAEo7nN.jpg"},
+  {name:"ADEPR Nyarugenge Church",loc:"Nyarugenge, Kigali",img:"https://cdn.igihe.com/en/2026/12/1B3A4540-1024x683.jpg"},
+  {name:"ADEPR Niboye Church",loc:"Kicukiro, Kigali",img:"https://pbs.twimg.com/media/FR5_5PmWYAAe6ZO.jpg"},
+  {name:"ADEPR Headquarters (Dove Hotel)",loc:"Gisozi, Kigali",img:"https://pbs.twimg.com/media/FR5-2m9WYAA4j-_.jpg"},
+  {name:"ADEPR Ruyenzi (inyubako nshya)",loc:"Runda, Kamonyi",img:"https://pbs.twimg.com/media/GyGBzFaXEAE5WsK.jpg"},
+  {name:"ADEPR Taba – Amajyepfo",loc:"Huye / Southern Province",img:"https://pbs.twimg.com/media/HYJYqRWWAAEERi8.jpg"},
+  {name:"ADEPR Muhondo Parish",loc:"Gakenke District",img:"https://pbs.twimg.com/media/HYJZmoVWQAAwx-V.jpg"},
+  {name:"ADEPR Kabarondo",loc:"Eastern Province",img:"https://pbs.twimg.com/media/HYJZhLKWgAAKE36.jpg"},
+  {name:"ADEPR Rubavu Parish",loc:"Rubavu, Western Province",img:"https://pbs.twimg.com/media/HKtowTDWwAEzsxx.jpg"},
+  {name:"ADEPR Choir & Worship",loc:"National events",img:"https://aenewslive.com/wp-content/uploads/2026/03/g7vcpcoxoaahoe4-c6b9c.jpg"},
+  {name:"ADEPR 85th Anniversary",loc:"Dove Hotel, Kigali",img:"https://www.newtimes.co.rw/thenewtimes/uploads/images/2025/12/15/93983.jpg"},
+  {name:"ADEPR Leadership Gathering",loc:"National",img:"https://pbs.twimg.com/media/HTNyYx2XgAA0w_u.jpg"},
+  {name:"ADEPR Youth & Football Camp",loc:"Ruyenzi Stadium, Kamonyi",img:"https://pbs.twimg.com/media/GyGB0maWcAA7hDj.jpg"},
+  {name:"ADEPR Community Service",loc:"Across Rwanda",img:"https://pbs.twimg.com/media/GyGB4HqW8AEeel6.jpg"},
+  {name:"ADEPR Christmas Celebration",loc:"Remera / Kigali",img:"https://pbs.twimg.com/media/HaXgKniXcAAp9EA.jpg"}
+];
+
+const lb=el("div",{className:"ax-lb",onclick:e=>{if(e.target===lb||e.target.classList.contains("lb-close"))lb.classList.remove("on")}});
+lb.append(el("button",{className:"lb-close",type:"button",textContent:"✕","aria-label":"Close"}),el("img",{alt:""}),el("div",{className:"lb-cap"}));
+document.body.append(lb);
+
+function openLb(c){
+  const img=lb.querySelector("img"),cap=lb.querySelector(".lb-cap");
+  img.src=c.img;img.alt=c.name;
+  cap.textContent=c.name+(c.loc?" · "+c.loc:"");
+  lb.classList.add("on");
 }
 
-/* News: news.txt, one item per line:  date | title | details */
-async function news(){
-  const box=el("div",{},el("p",{textContent:"Loading news…"}));
-  show("News",box);
+async function album(){
+  const head=el("p",{className:"ax-album-head"},"ADEPR Churches Gallery",
+    el("span",{},"Beautiful places of worship · Tap any photo for larger view"));
+  const grid=el("div",{className:"ax-album"});
+  const pixieBtn=el("a",{className:"ax-pixie",href:PIXIE,target:"_blank",rel:"noopener"},
+    "View full HD gallery on Pixieset →");
+  const note=el("p",{style:"text-align:center;font-size:.8rem;color:#cfd8ee;margin-top:10px"},
+    "Upload more photos into the /album folder on GitHub to add them here automatically.");
+
+  // Prefer live GitHub album folder if it has photos
+  let pics=[];
   try{
-    const r=await fetch("news.txt",{cache:"no-store"});
-    if(!r.ok&&r.status!==404)throw 0;
-    const lines=r.ok?(await r.text()).split("\n").map(l=>l.trim()).filter(Boolean):[];
-    box.replaceChildren(...(lines.length?lines.map(l=>{const[date,title,...rest]=l.split("|").map(x=>x.trim());
-      return el("div",{className:"ax-card"},el("b",{textContent:title||date}),el("div",{textContent:title?date:""}),el("div",{textContent:rest.join(" | ")}))}):[el("p",{textContent:"No news yet."})]));
-  }catch{box.replaceChildren(el("p",{textContent:"News could not load. Check your internet and try again."}))}
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/album`);
+    if(r.ok){
+      const files=(await r.json()).filter(f=>/\.(jpe?g|png|gif|webp)$/i.test(f.name));
+      pics=files.map(f=>({name:f.name.replace(/\.[^.]+$/,"").replace(/[-_]/g," "),loc:"ADEPR Church",img:f.download_url}));
+    }
+  }catch{}
+
+  const list=pics.length?pics:CHURCHES;
+
+  // Featured hero
+  const hero=list.find(c=>c.featured)||list[0];
+  if(hero){
+    const h=el("div",{className:"ax-album-hero",onclick:()=>openLb(hero),role:"button",tabIndex:0});
+    h.append(el("img",{src:hero.img,alt:hero.name,loading:"eager"}),
+      el("div",{className:"cap"},el("b",{},hero.name),el("small",{},hero.loc||"")));
+    grid.append(h);
+  }
+
+  list.filter(c=>c!==hero).forEach(c=>{
+    const card=el("div",{className:"ax-album-card",onclick:()=>openLb(c),role:"button",tabIndex:0});
+    card.append(el("img",{src:c.img,alt:c.name,loading:"lazy",onerror:function(){this.style.background="#1a3a6e"}}),
+      el("div",{className:"cap"},c.name,el("small",{},c.loc||"")));
+    grid.append(card);
+  });
+
+  show("Album",head,pixieBtn,grid,note);
+}
+
+/* Magazine-style News */
+const MAGAZINES={
+  "Rwandan News":[
+    {title:"The New Times",desc:"Leading English daily – politics, business, culture and national development.",url:"https://www.newtimes.co.rw",tag:"Daily"},
+    {title:"IGIHE",desc:"Popular Kinyarwanda & English news with strong church and community coverage.",url:"https://www.igihe.com",tag:"News"},
+    {title:"KT Press",desc:"Independent digital news on Rwandan politics, economy and social issues.",url:"https://www.ktpress.rw",tag:"News"},
+    {title:"RBA",desc:"National broadcaster – radio, TV and online news in Kinyarwanda, English & French.",url:"https://www.rba.co.rw",tag:"Broadcast"}
+  ],
+  "Theological":[
+    {title:"Christianity Today",desc:"Thoughtful evangelical journalism on theology, church life and culture.",url:"https://www.christianitytoday.com",tag:"Theology"},
+    {title:"Desiring God",desc:"Articles and resources focused on the supremacy of God in all things.",url:"https://www.desiringgod.org",tag:"Devotional"},
+    {title:"The Gospel Coalition",desc:"Biblical resources and reviews for pastors and serious Christians.",url:"https://www.thegospelcoalition.org",tag:"Theology"},
+    {title:"Ligonier Ministries",desc:"Reformed teaching – articles, podcasts and courses.",url:"https://www.ligonier.org",tag:"Reformed"}
+  ],
+  "Inspiring":[
+    {title:"Our Daily Bread",desc:"Daily devotionals that encourage and strengthen faith worldwide.",url:"https://odb.org",tag:"Devotional"},
+    {title:"Bible Gateway Blog",desc:"Insights, reading plans and stories that bring Scripture to life.",url:"https://www.biblegateway.com/blog",tag:"Bible"},
+    {title:"Focus on the Family",desc:"Practical Christian guidance for marriage, parenting and family life.",url:"https://www.focusonthefamily.com",tag:"Family"},
+    {title:"Relevant Magazine",desc:"Faith, culture and social justice for a new generation.",url:"https://www.relevantmagazine.com",tag:"Culture"}
+  ]
+};
+
+function news(){
+  const tabs=el("div",{className:"ax-mag-tabs"});
+  const grid=el("div",{className:"ax-mag-grid"});
+  const wrap=el("div",{className:"ax-mag"},tabs,grid);
+  const cats=Object.keys(MAGAZINES);
+  function render(cat){
+    [...tabs.children].forEach(b=>b.classList.toggle("on",b.textContent===cat));
+    grid.replaceChildren(...MAGAZINES[cat].map(m=>
+      el("div",{className:"ax-mag-card"},
+        el("div",{className:"tag"},m.tag||cat),
+        el("h4",{},m.title),
+        el("p",{},m.desc),
+        el("a",{href:m.url,target:"_blank",rel:"noopener"},"Read magazine →")
+      )
+    ));
+  }
+  cats.forEach(c=>{
+    const b=el("button",{type:"button",textContent:c,onclick:()=>render(c)});
+    tabs.append(b);
+  });
+  render(cats[0]);
+
+  const local=el("div",{style:"margin-top:16px"});
+  fetch("news.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{
+    const lines=t.split("\n").map(l=>l.trim()).filter(Boolean);
+    if(!lines.length)return;
+    local.append(el("h4",{style:"color:#ffe08a;margin:0 0 8px"},"Church announcements"));
+    lines.forEach(l=>{
+      const[date,title,...rest]=l.split("|").map(x=>x.trim());
+      local.append(el("div",{className:"ax-card",style:"margin-bottom:8px"},
+        el("b",{},title||date),
+        el("div",{style:"font-size:.85rem;opacity:.85"},title?date:""),
+        el("div",{},rest.join(" | "))
+      ));
+    });
+  }).catch(()=>{});
+
+  show("News & Magazines",wrap,local);
 }
 
 const main=[["Album",album,"M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M15 9h.01"],["News",news,"M4 5h13v15H6a2 2 0 01-2-2zM17 9h3v9a2 2 0 01-3 2M7 9h7M7 13h7M7 16h5"]];
