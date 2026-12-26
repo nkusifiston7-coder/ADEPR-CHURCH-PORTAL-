@@ -1278,5 +1278,57 @@ nav a:active{
 }
 </style>
 
+<style>
+/* Blue diamond name box (logo unchanged) */
+body>nav>b{background:linear-gradient(115deg,transparent 38%,#ffffff55 46%,transparent 54%),conic-gradient(from 45deg at 50% 50%,#0a4f9e,#1f86d6,#083a7a,#2a9be0,#0a4f9e);border:3px solid #cdeeff;box-shadow:0 0 0 3px #0a2a5c,0 0 22px #4fc3ffaa,0 5px 14px #0008;color:#fff}
+body>nav>b,body>nav>b *{-webkit-text-fill-color:#fff;text-shadow:0 2px 4px #001a3d}
+body>nav>b img{-webkit-text-fill-color:initial}
+/* Imigongo bands on the header buttons */
+body>nav a,body>nav a:hover,body>nav a:focus-visible{border:2px solid #fff;border-radius:14px;padding-top:15px;padding-bottom:15px;box-shadow:0 0 0 2px #111,0 0 0 4px #c0261c,0 5px 12px #0008;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%279%27%3E%3Cpath%20fill%3D%27%23111%27%20d%3D%27M0%200h16v9H0z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20d%3D%27M0%207L8%202l8%205%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23c0261c%27%20stroke-width%3D%272.4%27%20d%3D%27M0%2010L8%205l8%205%27/%3E%3C/svg%3E") top/16px 9px repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%279%27%3E%3Cpath%20fill%3D%27%23111%27%20d%3D%27M0%200h16v9H0z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20d%3D%27M0%207L8%202l8%205%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23c0261c%27%20stroke-width%3D%272.4%27%20d%3D%27M0%2010L8%205l8%205%27/%3E%3C/svg%3E") bottom/16px 9px repeat-x,linear-gradient(145deg,#1f5fae,#0b2752);color:#fff}
+body>nav a::before,body>nav a::after{color:#fff}
+body>nav a:hover,body>nav a:focus-visible{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%279%27%3E%3Cpath%20fill%3D%27%23111%27%20d%3D%27M0%200h16v9H0z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20d%3D%27M0%207L8%202l8%205%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23c0261c%27%20stroke-width%3D%272.4%27%20d%3D%27M0%2010L8%205l8%205%27/%3E%3C/svg%3E") top/16px 9px repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%279%27%3E%3Cpath%20fill%3D%27%23111%27%20d%3D%27M0%200h16v9H0z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20d%3D%27M0%207L8%202l8%205%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23c0261c%27%20stroke-width%3D%272.4%27%20d%3D%27M0%2010L8%205l8%205%27/%3E%3C/svg%3E") bottom/16px 9px repeat-x,linear-gradient(145deg,#ffe08a,#f0b429);color:#111}
+body>nav a:hover::before,body>nav a:hover::after{color:#111}
+body>nav{gap:14px 12px}
+/* Small screen in front of the portal */
+#pop{width:min(920px,92vw);height:min(620px,85vh);padding:0;border:3px solid #f0c14b;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 20px 60px #000b}
+#pop[open]{display:flex;flex-direction:column}
+#pop::backdrop{background:#04122acc}
+#pop div{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#0b2752;color:#fff}
+#pop span{margin-right:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 14px sans-serif}
+#pop button{border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
+#pop iframe{flex:1;width:100%;border:0}
+</style>
+<dialog id="pop" aria-label="Linked page"><div><span></span><button type="button" data-w>Open in small window</button><button type="button" data-c>Close ✕</button></div><iframe title="Linked page" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></dialog>
+<script>
+(()=>{
+const d=document.getElementById("pop"),f=d.querySelector("iframe"),nativeOpen=window.open.bind(window);
+// These sites refuse to show inside another page, so they get a small window instead
+const BLOCK=/(^|\.)(whatsapp\.com|wa\.me|outlook\.com|office\.com|live\.com|microsoft\.com|google\.com|claude\.ai|facebook\.com|instagram\.com|x\.com|github\.com|youtube\.com|irembo\.gov\.rw|rra\.gov\.rw)$/;
+let cur="";
+function small(u){
+  const w=Math.min(900,screen.availWidth-80),h=Math.min(650,screen.availHeight-80);
+  const win=nativeOpen(u,"_blank",`popup,width=${w},height=${h},left=${(screen.availWidth-w)/2},top=${(screen.availHeight-h)/2}`);
+  if(win)win.opener=null;
+}
+function show(url){
+  const u=new URL(url,location.href);
+  const v=u.hostname.endsWith("youtube.com")&&u.searchParams.get("v");
+  if(v){u.href="https://www.youtube.com/embed/"+v}
+  if((!v&&BLOCK.test(u.hostname))||(location.protocol==="https:"&&u.protocol==="http:"))return small(u.href);
+  cur=u.href;d.querySelector("span").textContent=u.hostname;f.src=cur;
+  if(!d.open)d.showModal();
+}
+window.open=(url,...rest)=>/^https?:/i.test(new URL(url||"about:blank",location.href).protocol)?(show(url),null):nativeOpen(url,...rest);
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest("a[href]");
+  if(!a||e.defaultPrevented||a.hasAttribute("download")||!/^https?:$/.test(a.protocol))return;
+  if(a.origin===location.origin&&a.pathname===location.pathname)return;
+  e.preventDefault();show(a.href);
+});
+d.querySelector("[data-c]").onclick=()=>d.close();
+d.querySelector("[data-w]").onclick=()=>{small(cur);d.close()};
+d.addEventListener("close",()=>f.src="about:blank");
+})();
+</script>
 </body>
 </html>
