@@ -866,8 +866,11 @@ addEventListener("resize",place);addEventListener("load",place);place();
 .ax-album-card .cap small{display:block;font-weight:500;opacity:.85;font-size:.76rem;margin-top:2px}
 .ax-album-hero{
   grid-column:1/-1;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
-  position:relative;box-shadow:0 12px 32px #0006,0 0 0 2px #f0c14b;margin-bottom:6px
+  position:relative;box-shadow:0 12px 32px #0006,0 0 0 2px #f0c14b;margin-bottom:6px;
+  background:#0a1f3d
 }
+.ax-album-hero img[src=""],.ax-album-hero img:not([src]){display:none}
+
 .ax-album-hero img{width:100%;height:100%;object-fit:cover}
 .ax-album-hero .cap{
   position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;
@@ -916,22 +919,23 @@ function show(title,...body){
 
 /* Curated ADEPR churches – your uploaded photo is the featured hero */
 const CHURCHES=[
-  {name:"ADEPR Church – Featured Building",loc:"Kigali",img:"album/adepr-church-featured.png",featured:true},
-  {name:"ADEPR Remera Church",loc:"Remera, Kigali",img:"https://pbs.twimg.com/media/HaXgKnhXIAEo7nN.jpg"},
-  {name:"ADEPR Nyarugenge Church",loc:"Nyarugenge, Kigali",img:"https://cdn.igihe.com/en/2026/12/1B3A4540-1024x683.jpg"},
-  {name:"ADEPR Niboye Church",loc:"Kicukiro, Kigali",img:"https://pbs.twimg.com/media/FR5_5PmWYAAe6ZO.jpg"},
-  {name:"ADEPR Headquarters (Dove Hotel)",loc:"Gisozi, Kigali",img:"https://pbs.twimg.com/media/FR5-2m9WYAA4j-_.jpg"},
-  {name:"ADEPR Ruyenzi (inyubako nshya)",loc:"Runda, Kamonyi",img:"https://pbs.twimg.com/media/GyGBzFaXEAE5WsK.jpg"},
-  {name:"ADEPR Taba – Amajyepfo",loc:"Huye / Southern Province",img:"https://pbs.twimg.com/media/HYJYqRWWAAEERi8.jpg"},
-  {name:"ADEPR Muhondo Parish",loc:"Gakenke District",img:"https://pbs.twimg.com/media/HYJZmoVWQAAwx-V.jpg"},
-  {name:"ADEPR Kabarondo",loc:"Eastern Province",img:"https://pbs.twimg.com/media/HYJZhLKWgAAKE36.jpg"},
-  {name:"ADEPR Rubavu Parish",loc:"Rubavu, Western Province",img:"https://pbs.twimg.com/media/HKtowTDWwAEzsxx.jpg"},
-  {name:"ADEPR Choir & Worship",loc:"National events",img:"https://aenewslive.com/wp-content/uploads/2026/03/g7vcpcoxoaahoe4-c6b9c.jpg"},
-  {name:"ADEPR 85th Anniversary",loc:"Dove Hotel, Kigali",img:"https://www.newtimes.co.rw/thenewtimes/uploads/images/2025/12/15/93983.jpg"},
-  {name:"ADEPR Leadership Gathering",loc:"National",img:"https://pbs.twimg.com/media/HTNyYx2XgAA0w_u.jpg"},
-  {name:"ADEPR Youth & Football Camp",loc:"Ruyenzi Stadium, Kamonyi",img:"https://pbs.twimg.com/media/GyGB0maWcAA7hDj.jpg"},
-  {name:"ADEPR Community Service",loc:"Across Rwanda",img:"https://pbs.twimg.com/media/GyGB4HqW8AEeel6.jpg"},
-  {name:"ADEPR Christmas Celebration",loc:"Remera / Kigali",img:"https://pbs.twimg.com/media/HaXgKniXcAAp9EA.jpg"}
+  {name:"ADEPR Church – Featured Building",loc:"Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/adepr-church-featured.png",featured:true},
+  {name:"ADEPR Remera Church",loc:"Remera, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/01-remera-church.jpg"},
+  {name:"ADEPR Nyarugenge Church",loc:"Nyarugenge, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/02-nyarugenge-church.jpg"},
+  {name:"ADEPR Niboye Church",loc:"Kicukiro, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/03-niboye-church.jpg"},
+  {name:"ADEPR Headquarters (Dove Hotel)",loc:"Gisozi, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/04-headquarters-dove.jpg"},
+  {name:"ADEPR Ruyenzi (inyubako nshya)",loc:"Runda, Kamonyi",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/05-ruyenzi-new.jpg"},
+  {name:"ADEPR Taba – Amajyepfo",loc:"Huye / Southern Province",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/06-taba-south.jpg"},
+  {name:"ADEPR Muhondo Parish",loc:"Gakenke District",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/07-muhondo-parish.jpg"},
+  {name:"ADEPR Kabarondo",loc:"Eastern Province",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/08-kabarondo.jpg"},
+  {name:"ADEPR Rubavu Parish",loc:"Rubavu, Western Province",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/09-rubavu-parish.jpg"},
+  {name:"ADEPR Choir & Worship",loc:"National events",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/10-choir-worship.jpg"},
+  {name:"ADEPR 85th Anniversary",loc:"Dove Hotel, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/11-85th-anniversary.jpg"},
+  {name:"ADEPR Leadership Gathering",loc:"National",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/12-leadership.jpg"},
+  {name:"ADEPR Youth & Football Camp",loc:"Ruyenzi Stadium, Kamonyi",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/13-youth-football.jpg"},
+  {name:"ADEPR Community Service",loc:"Across Rwanda",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/14-community-service.jpg"},
+  {name:"ADEPR Christmas Celebration",loc:"Remera / Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/15-christmas-remera.jpg"},
+  {name:"ADEPR Christmas Service",loc:"Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/16-christmas-2.jpg"}
 ];
 
 const lb=el("div",{className:"ax-lb",onclick:e=>{if(e.target===lb||e.target.classList.contains("lb-close"))lb.classList.remove("on")}});
@@ -970,8 +974,9 @@ async function album(){
   const hero=list.find(c=>c.featured)||list[0];
   if(hero){
     const h=el("div",{className:"ax-album-hero",onclick:()=>openLb(hero),role:"button",tabIndex:0});
-    h.append(el("img",{src:hero.img,alt:hero.name,loading:"eager"}),
-      el("div",{className:"cap"},el("b",{},hero.name),el("small",{},hero.loc||"")));
+    const himg=el("img",{src:hero.img,alt:hero.name,loading:"eager"});
+    himg.onerror=function(){this.style.display="none"; h.style.minHeight="0"; h.style.aspectRatio="auto"; h.style.padding="12px";};
+    h.append(himg, el("div",{className:"cap"},el("b",{},hero.name),el("small",{},hero.loc||"")));
     grid.append(h);
   }
 
