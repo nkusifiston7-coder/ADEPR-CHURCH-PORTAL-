@@ -822,5 +822,84 @@ all.forEach(d=>{
 room("attendance").onclick=()=>window.open("http://10.9.121.33:8080/adeprinfo/faces/index.xhtml","_blank","noopener");
 })();
 </script>
+<style>
+nav{padding:18px 3%;gap:8px 9px;align-items:center;justify-content:center}
+nav b{font-size:1.25rem;padding:3px 14px 3px 8px;margin-right:auto}nav .logo{height:42px}
+nav a{font-size:.82rem;padding:4px 10px;white-space:nowrap}
+@media(max-width:700px){nav{padding:16px 8px;gap:7px}nav b{margin:0 auto}nav a{font-size:.75rem;padding:2px 8px}}
+@media(max-height:700px) and (min-width:701px){.ax-tab::before,.ax-tab::after{display:none}}
+</style>
+<script>
+(()=>{
+const nav=document.querySelector("nav");
+nav.querySelectorAll("a").forEach(a=>{if(!["#home","#bible"].includes(a.getAttribute("href")))a.remove()});
+[["mis","ADEPR MIS"],["attendance","Attendance"],["tax","Tax and Fees"],["library","Library"],["projects","Projects"],["ai","AI Assistant"]].forEach(([k,t])=>{
+  const a=document.createElement("a");a.href="#";a.textContent=t;
+  a.onclick=e=>{e.preventDefault();document.querySelector(`.room[data-k="${k}"]`).click()};
+  nav.append(a);
+});
+const place=()=>document.querySelectorAll(".ax-side").forEach(x=>x.style.top=innerWidth>700?nav.offsetHeight+6+"px":"");
+addEventListener("resize",place);addEventListener("load",place);place();
+})();
+</script>
+<style>
+.rooms .room[data-k]{display:none}
+.ax-six{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ax-d .ax-six button{padding:18px 8px;font-size:.95rem}
+.ax-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ax-d .ax-photos a{padding:0;margin:0;border-left-width:1px;overflow:hidden}
+.ax-photos img{display:block;width:100%;height:110px;object-fit:cover}
+</style>
+<script>
+(()=>{
+const REPO="nkusifiston7-coder/ADEPR-CHURCH-PORTAL-";
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const d=el("dialog",{className:"ax-d"});document.body.append(d);
+function show(title,...body){
+  d.replaceChildren(el("header",{},el("h3",{textContent:title}),el("button",{type:"button",textContent:"✕",ariaLabel:"Close",onclick:()=>d.close()})),...body);
+  if(!d.open)d.showModal();
+}
+const rooms=()=>show("Church Rooms",el("div",{className:"ax-six"},
+  ...[["mis","🗄️ ADEPR MIS"],["attendance","📋 Attendance"],["tax","🧾 Tax and Fees"],["library","📚 Library"],["projects","📈 Projects"],["ai","🤖 AI Assistant"]].map(([k,t])=>
+    el("button",{type:"button",textContent:t,onclick:()=>{d.close();document.querySelector(`.room[data-k="${k}"]`).click()}}))));
+
+/* Album: every picture in the "album" folder of the repository */
+async function album(){
+  const msg=el("p",{textContent:"Loading photos…"}),grid=el("div",{className:"ax-photos"});
+  show("Album",msg,grid);
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/album`);
+    if(r.status===404){msg.textContent="No photos yet.";return}
+    if(!r.ok)throw 0;
+    const pics=(await r.json()).filter(f=>/\.(jpe?g|png|gif|webp)$/i.test(f.name));
+    msg.textContent=pics.length?"Tap a photo to see it full size.":"No photos yet.";
+    grid.append(...pics.map(f=>el("a",{href:f.download_url,target:"_blank",rel:"noopener"},el("img",{src:f.download_url,alt:f.name,loading:"lazy"}))));
+  }catch{msg.textContent="Photos could not load. Check your internet and try again."}
+}
+
+/* News: news.txt, one item per line:  date | title | details */
+async function news(){
+  const box=el("div",{},el("p",{textContent:"Loading news…"}));
+  show("News",box);
+  try{
+    const r=await fetch("news.txt",{cache:"no-store"});
+    if(!r.ok&&r.status!==404)throw 0;
+    const lines=r.ok?(await r.text()).split("\n").map(l=>l.trim()).filter(Boolean):[];
+    box.replaceChildren(...(lines.length?lines.map(l=>{const[date,title,...rest]=l.split("|").map(x=>x.trim());
+      return el("div",{className:"ax-card"},el("b",{textContent:title||date}),el("div",{textContent:title?date:""}),el("div",{textContent:rest.join(" | ")}))}):[el("p",{textContent:"No news yet."})]));
+  }catch{box.replaceChildren(el("p",{textContent:"News could not load. Check your internet and try again."}))}
+}
+
+const main=[["Church Rooms",rooms,"M3 11l9-7 9 7M5 10v11h14V10M10 21v-6h4v6"],["Album",album,"M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M15 9h.01"],["News",news,"M4 5h13v15H6a2 2 0 01-2-2zM17 9h3v9a2 2 0 01-3 2M7 9h7M7 13h7M7 16h5"]];
+const bar=document.querySelector(".rooms"),nav=document.querySelector("nav");
+nav.querySelectorAll("a").forEach(a=>{if(!["#home","#bible"].includes(a.getAttribute("href")))a.remove()});
+main.forEach(([t,go,path])=>{
+  const b=el("button",{type:"button",className:"room",onclick:go});
+  b.innerHTML=`<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></span>${t}`;
+  bar.append(b);
+  nav.append(el("a",{href:"#",textContent:t,onclick:e=>{e.preventDefault();go()}}));
+});
+})();
+</script>
 </body>
 </html>
