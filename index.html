@@ -304,6 +304,10 @@ footer{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.or
 .rooms{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(min-width:1150px){.rooms{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:600px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ax-album-card img,.ax-album-hero img{background:#1a3a6e;min-height:120px}
+.ax-album-card{min-height:180px}
+
 </style>
 </head>
 <body>
@@ -568,6 +572,10 @@ $("bk").value = 42; chapters(); read();
 .ax-tab::before,.ax-tab::after{content:"◆";font-size:8px;letter-spacing:0}
 .ax-r .ax-tab{flex-basis:330px}
 @media(max-width:700px){.ax-side{top:auto;bottom:0;gap:2px}.ax-side .ax-tab,.ax-side .ax-tab:hover{flex:1;width:auto;font-size:8px;letter-spacing:0;gap:0}.ax-tab::before,.ax-tab::after{display:none}.ax-tab svg{display:block}}
+
+.ax-album-card img,.ax-album-hero img{background:#1a3a6e;min-height:120px}
+.ax-album-card{min-height:180px}
+
 </style>
 <script>
 (()=>{
@@ -682,6 +690,10 @@ document.body.append(
 .ax-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.ax-d .ax-two button{padding:14px 6px}
 .ax-d a{display:block;background:#fff;border-left:5px solid #d9a520;border-radius:10px;padding:10px;margin:7px 0;font-weight:800}
 .ax-d h4{margin:12px 0 4px}
+
+.ax-album-card img,.ax-album-hero img{background:#1a3a6e;min-height:120px}
+.ax-album-card{min-height:180px}
+
 </style>
 <script>
 (()=>{
@@ -714,6 +726,10 @@ for(const k in rooms)document.querySelector(`.room[data-k="${k}"]`).onclick=room
 .ax-d.ax-wide{width:min(900px,96vw)}
 .ax-scroll{overflow-x:auto}.ax-d table{min-width:620px}.ax-d td,.ax-d th{padding:3px;border:1px solid #d9b65a;font-size:.85rem}.ax-d td input{margin:0;padding:6px}
 .ax-bar2{height:14px;border-radius:4px;background:#a8321f}
+
+.ax-album-card img,.ax-album-hero img{background:#1a3a6e;min-height:120px}
+.ax-album-card{min-height:180px}
+
 </style>
 <script>
 (()=>{
@@ -794,6 +810,10 @@ background:radial-gradient(circle at 0 0,#f0c14b40,transparent 35%) padding-box,
 .ax-d a:hover{background:#f0c14b;color:#071830}
 .ax-d td,.ax-d th{border-color:#f0c14b66;background:#ffffff12;color:#fff3d6}
 .ax-tab{letter-spacing:.04em!important}
+
+.ax-album-card img,.ax-album-hero img{background:#1a3a6e;min-height:120px}
+.ax-album-card{min-height:180px}
+
 </style>
 <script>
 (()=>{
@@ -828,6 +848,10 @@ nav b{font-size:1.25rem;padding:3px 14px 3px 8px;margin-right:auto}nav .logo{hei
 nav a{font-size:.82rem;padding:4px 10px;white-space:nowrap}
 @media(max-width:700px){nav{padding:16px 8px;gap:7px}nav b{margin:0 auto}nav a{font-size:.75rem;padding:2px 8px}}
 @media(max-height:700px) and (min-width:701px){.ax-tab::before,.ax-tab::after{display:none}}
+
+.ax-album-card img,.ax-album-hero img{background:#1a3a6e;min-height:120px}
+.ax-album-card{min-height:180px}
+
 </style>
 <script>
 (()=>{
@@ -905,6 +929,10 @@ addEventListener("resize",place);addEventListener("load",place);place();
 .ax-mag-card h4{margin:0;font-size:1.02rem;color:#ffe08a}
 .ax-mag-card p{margin:0;font-size:.86rem;color:#cfd8ee;line-height:1.45;flex:1}
 .ax-mag-card a{font-size:.8rem;font-weight:700;color:#f0c14b;margin-top:4px;text-decoration:none}
+
+.ax-album-card img,.ax-album-hero img{background:#1a3a6e;min-height:120px}
+.ax-album-card{min-height:180px}
+
 </style>
 <script>
 (()=>{
@@ -919,23 +947,23 @@ function show(title,...body){
 
 /* Curated ADEPR churches – your uploaded photo is the featured hero */
 const CHURCHES=[
-  {name:"ADEPR Church – Featured Building",loc:"Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/adepr-church-featured.png",featured:true},
-  {name:"ADEPR Remera Church",loc:"Remera, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/01-remera-church.jpg"},
-  {name:"ADEPR Nyarugenge Church",loc:"Nyarugenge, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/02-nyarugenge-church.jpg"},
-  {name:"ADEPR Niboye Church",loc:"Kicukiro, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/03-niboye-church.jpg"},
-  {name:"ADEPR Headquarters (Dove Hotel)",loc:"Gisozi, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/04-headquarters-dove.jpg"},
-  {name:"ADEPR Ruyenzi (inyubako nshya)",loc:"Runda, Kamonyi",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/05-ruyenzi-new.jpg"},
-  {name:"ADEPR Taba – Amajyepfo",loc:"Huye / Southern Province",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/06-taba-south.jpg"},
-  {name:"ADEPR Muhondo Parish",loc:"Gakenke District",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/07-muhondo-parish.jpg"},
-  {name:"ADEPR Kabarondo",loc:"Eastern Province",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/08-kabarondo.jpg"},
-  {name:"ADEPR Rubavu Parish",loc:"Rubavu, Western Province",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/09-rubavu-parish.jpg"},
-  {name:"ADEPR Choir & Worship",loc:"National events",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/10-choir-worship.jpg"},
-  {name:"ADEPR 85th Anniversary",loc:"Dove Hotel, Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/11-85th-anniversary.jpg"},
-  {name:"ADEPR Leadership Gathering",loc:"National",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/12-leadership.jpg"},
-  {name:"ADEPR Youth & Football Camp",loc:"Ruyenzi Stadium, Kamonyi",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/13-youth-football.jpg"},
-  {name:"ADEPR Community Service",loc:"Across Rwanda",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/14-community-service.jpg"},
-  {name:"ADEPR Christmas Celebration",loc:"Remera / Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/15-christmas-remera.jpg"},
-  {name:"ADEPR Christmas Service",loc:"Kigali",img:"https://raw.githubusercontent.com/nkusifiston7-coder/ADEPR-CHURCH-PORTAL-/main/album/16-christmas-2.jpg"}
+  {name:"ADEPR Church – Featured Building",loc:"Kigali",img:"https://pbs.twimg.com/media/HaXgKnhXIAEo7nN.jpg",featured:true},
+  {name:"ADEPR Remera Church",loc:"Remera, Kigali",img:"https://pbs.twimg.com/media/HaXgKnhXIAEo7nN.jpg"},
+  {name:"ADEPR Nyarugenge Church",loc:"Nyarugenge, Kigali",img:"https://pbs.twimg.com/media/HaXgKnhWUAA-wR-.jpg"},
+  {name:"ADEPR Niboye Church",loc:"Kicukiro, Kigali",img:"https://pbs.twimg.com/media/FR5_5PmWYAAe6ZO.jpg"},
+  {name:"ADEPR Headquarters (Dove Hotel)",loc:"Gisozi, Kigali",img:"https://pbs.twimg.com/media/FR5-2m9WYAA4j-_.jpg"},
+  {name:"ADEPR Ruyenzi (inyubako nshya)",loc:"Runda, Kamonyi",img:"https://pbs.twimg.com/media/GyGBzFaXEAE5WsK.jpg"},
+  {name:"ADEPR Taba – Amajyepfo",loc:"Huye / Southern Province",img:"https://pbs.twimg.com/media/HYJYqRWWAAEERi8.jpg"},
+  {name:"ADEPR Muhondo Parish",loc:"Gakenke District",img:"https://pbs.twimg.com/media/HYJZmoVWQAAwx-V.jpg"},
+  {name:"ADEPR Kabarondo",loc:"Eastern Province",img:"https://pbs.twimg.com/media/HYJZhLKWgAAKE36.jpg"},
+  {name:"ADEPR Rubavu Parish",loc:"Rubavu, Western Province",img:"https://pbs.twimg.com/media/HKtowTDWwAEzsxx.jpg"},
+  {name:"ADEPR Choir & Worship",loc:"National events",img:"https://aenewslive.com/wp-content/uploads/2026/03/g7vcpcoxoaahoe4-c6b9c.jpg"},
+  {name:"ADEPR 85th Anniversary",loc:"Dove Hotel, Kigali",img:"https://pbs.twimg.com/media/HTNyTKwWkAAfMS_.jpg"},
+  {name:"ADEPR Leadership Gathering",loc:"National",img:"https://pbs.twimg.com/media/HTNyYx2XgAA0w_u.jpg"},
+  {name:"ADEPR Youth & Football Camp",loc:"Ruyenzi Stadium, Kamonyi",img:"https://pbs.twimg.com/media/GyGB0maWcAA7hDj.jpg"},
+  {name:"ADEPR Community Service",loc:"Across Rwanda",img:"https://pbs.twimg.com/media/GyGB4HqW8AEeel6.jpg"},
+  {name:"ADEPR Christmas Celebration",loc:"Remera / Kigali",img:"https://pbs.twimg.com/media/HaXgKniXcAAp9EA.jpg"},
+  {name:"ADEPR Christmas Service",loc:"Kigali",img:"https://pbs.twimg.com/media/HaXgKniWEAAm1p9.jpg"}
 ];
 
 const lb=el("div",{className:"ax-lb",onclick:e=>{if(e.target===lb||e.target.classList.contains("lb-close"))lb.classList.remove("on")}});
@@ -968,7 +996,7 @@ async function album(){
     }
   }catch{}
 
-  const list=pics.length?pics:CHURCHES;
+  const list=CHURCHES; /* always show curated photos */
 
   // Featured hero
   const hero=list.find(c=>c.featured)||list[0];
