@@ -329,14 +329,10 @@ footer{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.or
 </div>
 </div>
 <div class="rooms">
-<button class="room" data-k="bible"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H7a2 2 0 010-4h12M5 3v16M12 6v8M9 9h6"/></svg></span>Bibliya</button>
-<button class="room" data-k="songs"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0zM9 9l11-2"/></svg></span>Song book</button>
-<button class="room" data-k="attendance"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M8 2h8v4H8zM8 14l3 3 5-6"/></svg></span>Attendance room</button>
 <button class="room" data-k="mis"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></svg></span>ADEPR Church MIS Room</button>
+<button class="room" data-k="attendance"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M8 2h8v4H8zM8 14l3 3 5-6"/></svg></span>Attendance room</button>
+<button class="room" data-k="tax"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 17l6-6M9.5 11.5h0M14.5 16.5h0"/></svg></span>Tax and Fees Declaration</button>
 <button class="room" data-k="library"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM9 6h4v14H9zM15 6l4-1 3 14-4 1zM2 22h20"/></svg></span>Library</button>
-<button class="room" data-k="staff"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v14H3zM9 3h6v5H9zM11 13a2 2 0 11-4 0 2 2 0 014 0zM6 18c1-3 5-3 6 0M14 12h4M14 16h4"/></svg></span>Staff portal</button>
-<button class="room" data-k="manuals"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/></svg></span>Manuals</button>
-<button class="room" data-k="budget"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c0-4 12-4 12 0S4 11 4 7v10c0 4 12 4 12 0M4 12c0 3 8 4 11 2M16 9c8 0 8 6 0 6M16 15v4c7 0 6-3 6-7"/></svg></span>Budget</button>
 </div>
 </section>
 
@@ -678,5 +674,33 @@ document.body.append(
 })();
 </script>
 
+<style>
+.rooms,.wrap+.rooms{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.rooms,.wrap+.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ax-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.ax-d .ax-two button{padding:14px 6px}
+.ax-d a{display:block;background:#fff;border-left:5px solid #d9a520;border-radius:10px;padding:10px;margin:7px 0;font-weight:800}
+.ax-d h4{margin:12px 0 4px}
+</style>
+<script>
+(()=>{
+const d=document.createElement("dialog");d.className="ax-d";document.body.append(d);
+const link=([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const q=x=>"https://www.gutenberg.org/ebooks/search/?query="+encodeURIComponent(x);
+function room(title,html){
+  d.innerHTML=`<header><h3>${title}</h3><button type="button" data-x aria-label="Close">✕</button></header>${html}`;
+  d.querySelector("[data-x]").onclick=()=>d.close();
+  d.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{d.close();document.getElementById(b.dataset.go).scrollIntoView()});
+  d.showModal();
+}
+const rooms={
+library:()=>room("Library",'<div class="ax-two"><button type="button" data-go="bible">📖 Bibliya</button><button type="button" data-go="songbook">🎵 Song book</button></div>'
+ +"<h4>Theology</h4>"+[["Christian Classics Ethereal Library","https://ccel.org/"],["Augustine, Confessions",q("augustine confessions")],["Thomas à Kempis, The Imitation of Christ",q("imitation of christ")]].map(link).join("")
+ +"<h4>Bible teaching</h4>"+[["Jesse Hurlbut: Bible lessons and outline studies","https://www.gutenberg.org/ebooks/author/33676?sort_order=downloads"],["Andrew Murray: books on prayer and Christian living",q("andrew murray")]].map(link).join("")
+ +"<h4>Stories</h4>"+[["The Pilgrim's Progress","https://www.gutenberg.org/ebooks/131"],["The Pilgrim's Progress for children","https://www.gutenberg.org/ebooks/39452"],["Bible stories",q("bible stories")]].map(link).join("")),
+tax:()=>room("Tax and Fees Declaration",[["MyRRA: Rwanda Revenue Authority online services","https://myrra.rra.gov.rw/"],["E-Tax: declare taxes","https://etax.rra.gov.rw/"],["RRA website and guides (Call 3004)","https://www.rra.gov.rw/"],["Irembo: government service fees","https://irembo.gov.rw/"]].map(link).join(""))
+};
+for(const k in rooms)document.querySelector(`.room[data-k="${k}"]`).onclick=rooms[k];
+})();
+</script>
 </body>
 </html>
