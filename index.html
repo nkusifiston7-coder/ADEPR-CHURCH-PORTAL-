@@ -1302,8 +1302,6 @@ body>nav{gap:14px 12px}
 <script>
 (()=>{
 const d=document.getElementById("pop"),f=d.querySelector("iframe"),nativeOpen=window.open.bind(window);
-// These sites refuse to show inside another page, so they get a small window instead
-const BLOCK=/(^|\.)(whatsapp\.com|wa\.me|outlook\.com|office\.com|live\.com|microsoft\.com|google\.com|claude\.ai|facebook\.com|instagram\.com|x\.com|github\.com|youtube\.com|irembo\.gov\.rw|rra\.gov\.rw)$/;
 let cur="";
 function small(u){
   const w=Math.min(900,screen.availWidth-80),h=Math.min(650,screen.availHeight-80);
@@ -1314,7 +1312,8 @@ function show(url){
   const u=new URL(url,location.href);
   const v=u.hostname.endsWith("youtube.com")&&u.searchParams.get("v");
   if(v){u.href="https://www.youtube.com/embed/"+v}
-  if((!v&&BLOCK.test(u.hostname))||(location.protocol==="https:"&&u.protocol==="http:"))return small(u.href);
+  // Only YouTube videos play inside the portal; every other site opens straight in a small window
+  if(!v)return small(u.href);
   cur=u.href;d.querySelector("span").textContent=u.hostname;f.src=cur;
   if(!d.open)d.showModal();
 }
