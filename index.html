@@ -1528,6 +1528,82 @@ html body .home .h-left{flex-wrap:nowrap}
 html body .home .h-top .r-top{height:170px}
 }
 </style>
+<style>
+.w-screen{cursor:pointer}
+.w-badge{position:absolute;right:6px;bottom:6px;z-index:2;border:1px solid #fff1b8;border-radius:12px;background:#000c;color:#fff;font:800 .68rem Mulish,sans-serif;padding:3px 9px;cursor:pointer}
+#xzoom{margin:auto;width:min(640px,94vw);height:88vh;padding:0;border:6px solid #d4a62f;border-radius:18px;background:#000;overflow:hidden}
+#xzoom[open]{display:flex;flex-direction:column}
+#xzoom::backdrop{background:#000c}
+#xzoom header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#5c0715;color:#fff1b8;font-weight:800}
+#xzoom header button{border:0;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer}
+#xzoom .feed{flex:1;overflow:auto;text-align:center;padding:8px}
+#xzoom .feed>a{display:inline-block;color:#fff1b8;padding:14px}
+</style>
+<script>
+(()=>{
+const scr=document.querySelector(".w-screen");
+scr.insertAdjacentHTML("beforeend",'<button type="button" class="w-badge">Life Radio on X ⤢</button>');
+const d=document.createElement("dialog");d.id="xzoom";d.setAttribute("aria-label","Life Radio posts on X");
+d.innerHTML='<header><span>Life Radio 96 FM on X</span><button type="button">Close ✕</button></header><div class="feed"><a class="twitter-timeline" data-theme="dark" data-dnt="true" href="https://twitter.com/liferadio96fm">Open @liferadio96fm on X</a></div>';
+document.body.append(d);
+let loaded=false;
+scr.addEventListener("click",()=>{
+  d.showModal();
+  if(loaded)return;loaded=true;
+  const js=document.createElement("script");js.src="https://platform.twitter.com/widgets.js";js.async=true;d.append(js);
+});
+d.querySelector("button").onclick=()=>d.close();
+})();
+</script>
+<style>
+/* river of life */
+html body .w-screen{background:linear-gradient(#ffe9a8 0,#bfe9ff 30%,#5cc4ee 45%,#0b5f9e)}
+.w-river{position:absolute;inset:0;width:100%;height:100%;margin:0}
+html body .w-screen svg.w-river{width:100%;max-width:none;height:100%}
+.w-river g{animation:flow linear infinite}
+@keyframes flow{to{transform:translateX(-200px)}}
+.w-roll{position:relative;z-index:1}
+html body .w-roll div{color:#fff;text-shadow:0 2px 4px #002b4d,0 0 10px #002b4d}
+@media(prefers-reduced-motion:reduce){.w-river g{animation:none}}
+</style>
+<script>
+(()=>{
+const wave=(y,h)=>{let d=`M0 ${y}`;for(let x=0;x<600;x+=200)d+=`q50 ${-h} 100 0t100 0`;return d};
+const layer=(y,h,fill,t)=>`<g style="animation-duration:${t}s"><path d="${wave(y,h)}V130H0Z" fill="${fill}"/><path d="${wave(y,h)}" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/></g>`;
+const sparks=[...Array(18)].map((_,i)=>`<circle cx="${i*33+9}" cy="${64+(i*23)%54}" r="${1+i%3*.6}" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="${1.5+i%4*.5}s" repeatCount="indefinite"/></circle>`).join("");
+document.querySelector(".w-screen").insertAdjacentHTML("afterbegin",`<svg class="w-river" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">${layer(56,14,"#7fd6f5cc",9)}${layer(74,18,"#2aa3dccc",6)}${layer(94,16,"#0b6fb5dd",4)}<g style="animation-duration:5s">${sparks}</g></svg>`);
+})();
+</script>
+<style>
+/* garden around the river */
+.w-garden{position:relative;width:270px;max-width:100%;padding:42px 38px 34px}
+html body .home .h-left .w-garden .w-screen{width:100%}
+html body .w-garden>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible;pointer-events:none}
+html body .w-garden>svg.front{z-index:3}
+</style>
+<script>
+(()=>{
+const scr=document.querySelector(".w-screen"),g=document.createElement("div");
+g.className="w-garden";scr.before(g);g.append(scr);
+const palm=x=>`<g transform="translate(${x} 192)"><path d="M-7 0Q-10-70 4-132L11-130Q2-70 7 0Z" fill="#8a5a2b"/><path d="M-6-20h12M-7-45h12M-6-70h12M-3-95h11M0-118h11" stroke="#5c3713" stroke-width="2"/><g transform="translate(7 -132)" fill="#2e8b3a">${[-175,-140,-100,-55,-15,25,155].map((a,i)=>`<path d="M0 0Q26-20 54 4Q28-2 0 7Z" transform="rotate(${a})" fill="${i%2?"#2e8b3a":"#58b448"}"/>`).join("")}<circle cx="-5" cy="6" r="6" fill="#8d5a1b"/><circle cx="6" cy="7" r="6" fill="#a86b22"/></g></g>`;
+const bamboo=x=>`<g transform="translate(${x} 192)">${[[-14,135],[2,170],[17,115]].map(([d,h])=>`<g transform="translate(${d} 0)"><path d="M0 0V${-h}" stroke="#7cae2e" stroke-width="7"/><path d="M0 0V${-h}" stroke="#4d7c0f" stroke-width="7" stroke-dasharray="2 22"/>${[.55,.78,1].map((f,i)=>`<g transform="translate(0 ${-h*f})" fill="#3f9b35"><path d="M0 0q${i%2?14:-14}-12 ${i%2?28:-28}-4q${i%2?-14:14} 10 ${i%2?-28:28} 4Z"/><path d="M0 0q${i%2?-8:8}-16 ${i%2?-20:20}-18q${i%2?2:-2} 14 ${i%2?20:-20} 18Z" fill="#6cc04a"/></g>`).join("")}</g>`).join("")}</g>`;
+const flower=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0v12" stroke="#2e7d32" stroke-width="2"/><g fill="${c}"><circle cy="-5" r="4"/><circle cx="5" r="4"/><circle cy="5" r="4"/><circle cx="-5" r="4"/></g><circle r="3" fill="#ffd93b"/></g>`;
+const vb='viewBox="0 0 270 204" preserveAspectRatio="none" aria-hidden="true"';
+const leaves=[...Array(13)].map((_,i)=>`<ellipse cx="${30+i*17.5}" cy="${34-Math.sin(i/12*Math.PI)*16}" rx="13" ry="7" fill="${i%2?"#43a047":"#7cc455"}" transform="rotate(${i%2?30:-30} ${30+i*17.5} ${34-Math.sin(i/12*Math.PI)*16})"/>`).join("");
+const grass=[...Array(28)].map((_,i)=>`<path d="M${i*10} 204q2-${16+i%3*5} 6-${24+i%4*4}q0 14 6 ${24+i%4*4}Z" fill="${i%2?"#388e3c":"#66bb45"}"/>`).join("");
+const colors=["#ff5c8a","#fff","#ff8f2b","#b56cff","#ff3d3d","#fff","#ff5c8a"];
+g.insertAdjacentHTML("afterbegin",`<svg ${vb}>${palm(24)}${bamboo(246)}</svg>`);
+g.insertAdjacentHTML("beforeend",`<svg class="front" ${vb}>${leaves}${grass}${colors.map((c,i)=>flower(18+i*39,183+(i%2)*7,c)).join("")}${flower(75,18,"#ff5c8a")}${flower(135,12,"#fff")}${flower(196,18,"#ff8f2b")}</svg>`);
+})();
+</script>
+<script>
+/* amashami: leafy branches */
+(()=>{
+const svg=document.querySelector(".w-garden>svg.front");
+const branch=(x,y,dir,turn)=>`<g transform="translate(${x} ${y}) scale(${dir} 1) rotate(${turn})"><path d="M0 0Q35-6 85 14" fill="none" stroke="#6d4520" stroke-width="4" stroke-linecap="round"/>${[14,30,46,62,76].map((t,i)=>{const yy=i<3?i:5-i/2+i;return `<path d="M${t} ${yy}q4-18 22-18q-4 16-22 18Z" fill="#3f9b35"/><path d="M${t} ${yy}q10 14 24 10q-10-14-24-10Z" fill="#7cc455"/>`}).join("")}</g>`;
+svg.insertAdjacentHTML("beforeend",branch(-8,14,1,8)+branch(278,14,-1,8)+branch(-8,96,1,-18)+branch(278,96,-1,-18));
+})();
+</script>
 <!-- ===== end royal ===== -->
 </body>
 </html>
