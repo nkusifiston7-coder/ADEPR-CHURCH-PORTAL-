@@ -400,17 +400,6 @@ footer{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.or
 </div>
 </section>
 
-<section id="attendance">
-<h2>Attendance room</h2>
-<p>Records are saved on this device only. Download them to share.</p>
-<form id="form">
-<input id="name" placeholder="Full name" aria-label="Full name" required>
-<select id="dept" aria-label="Department"><option>Senior Pastor's Office</option><option>CCT</option><option>HTS Project</option><option>Media and Evangelism</option><option>Unity and Reconciliation</option><option>Finance and Projects</option><option>HR and Administration</option><option>ICT</option><option>Legal</option></select>
-<button class="btn">Mark present</button><button class="btn" type="button" id="csv">Download list</button>
-</form>
-<div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Department</th><th>Date and time</th></tr></thead><tbody id="list"></tbody></table></div>
-</section>
-
 <footer>ADEPR Church Portal. Draft for review.</footer>
 <div id="toast" role="status"></div>
 
@@ -470,31 +459,6 @@ document.querySelectorAll(".room").forEach(b => b.onclick = () => {
   clearTimeout(timer);
   timer = setTimeout(() => $("toast").style.display = "none", 3500);
 });
-
-let rows = [];
-try { rows = JSON.parse(localStorage.getItem("adeprAttendance")) || []; } catch (e) {}
-function draw() {
-  $("list").replaceChildren(...rows.map(r => {
-    const tr = document.createElement("tr");
-    r.forEach(v => tr.insertCell().textContent = v);
-    return tr;
-  }));
-}
-$("form").onsubmit = e => {
-  e.preventDefault();
-  rows.unshift([$("name").value.trim(), $("dept").value, new Date().toLocaleString("en-GB", {timeZone:"Africa/Kigali"})]);
-  try { localStorage.setItem("adeprAttendance", JSON.stringify(rows)); } catch (x) {}
-  $("name").value = "";
-  draw();
-};
-$("csv").onclick = () => {
-  const text = [["Name","Department","Date"], ...rows].map(r => r.map(v => `"${v.replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`).join(",")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + text], {type:"text/csv"}));
-  a.download = "adepr-attendance.csv";
-  a.click();
-};
-draw();
 
 function tick() {
   const n = new Date(), timeZone = "Africa/Kigali";
@@ -1329,5 +1293,121 @@ d.querySelector("[data-w]").onclick=()=>{small(cur);d.close()};
 d.addEventListener("close",()=>f.src="about:blank");
 })();
 </script>
+<!-- ===== Royal salon decoration: delete down to "end royal" to undo ===== -->
+<style>
+:root{--g1:#fff1b8;--g2:#d4a62f;--g3:#8a6212;--crim:#9b0f24;--wine:#5c0715;--ivory:#fffaf0}
+html body{background:var(--ivory)}
+html body::before{display:none}
+html body>nav{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:16px 3%;background:radial-gradient(ellipse at 50% 0,#fff,#f8edd2);border-bottom:6px double var(--g2);box-shadow:0 8px 24px #5c3d0533}
+html body>nav::before{display:none}
+html body>nav>b{grid-column:1/-1;justify-self:center;margin:0 0 4px;background:linear-gradient(#b5152e,var(--wine));border:2px solid var(--g1);box-shadow:0 0 0 4px var(--g2),0 8px 18px #0004}
+html body>nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;height:68px;margin:0;padding:4px;font-size:.8rem;line-height:1.1;text-align:center;border:2px solid var(--g1);border-radius:14px;background:linear-gradient(#b5152e,var(--wine));color:var(--g1);box-shadow:0 0 0 2px var(--g2),0 6px 12px #0004}
+html body>nav a::before,html body>nav a::after{display:none}
+html body>nav a:hover,html body>nav a:focus-visible{background:linear-gradient(var(--g1),var(--g2));color:#3a0710}
+html body>nav a svg{width:24px;height:24px;flex:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1200px){html body>nav{grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;padding-inline:1.5%}}
+@media(max-width:600px){html body>nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* gilded dome, windows with red curtains, marble columns */
+html body .home{position:relative;overflow:hidden;padding:0 7% 40px;color:#3a1a08;background:radial-gradient(ellipse 70% 260px at 50% 0,#fff 0 30%,#f3d98a 31% 33%,transparent 34%),repeating-conic-gradient(from 0deg at 50% 0,#d4a62f55 0 3deg,transparent 3deg 9deg),linear-gradient(#fdf3d6,#fffaf0 60%,#f3e3bd)}
+.r-col{position:absolute;top:0;bottom:0;width:4.5%;background:repeating-linear-gradient(112deg,transparent 0 46px,#4b465099 47px,transparent 51px 83px,#ffffff88 85px,transparent 90px),repeating-linear-gradient(90deg,#e9b08b 0 7px,#c98566 8px,#f2c7a5 10px);box-shadow:0 0 14px #5c3d0566;border-block:22px solid var(--g2)}
+.r-col.l{left:0}.r-col.r{right:0}
+.r-top{height:230px;display:flex;justify-content:center}
+html body .r-top svg{width:auto;height:100%;margin:0;filter:drop-shadow(0 0 16px #ffcf4d)}
+html body .home h1{background:none;color:var(--wine);-webkit-text-fill-color:var(--wine);filter:none;animation:none;text-shadow:0 2px 0 var(--g1)}
+html body .home p{text-shadow:none;color:#3a1a08}
+
+/* golden mantel clock */
+html body #clock{display:block;width:300px;max-width:100%;text-align:center;padding:22px 18px 14px;border:8px solid transparent;border-radius:150px 150px 18px 18px;background:radial-gradient(circle at 50% 30%,#8d1128,#3d040e) padding-box,linear-gradient(135deg,var(--g1),var(--g3),var(--g1),var(--g2),var(--g3)) border-box;box-shadow:0 0 0 3px var(--g3),0 20px 34px #5c3d0577}
+html body #clock #date{color:var(--g1)}
+html body #clock #time{font-size:2.4rem}
+html body #clock svg{width:170px;margin:0 auto 4px}
+
+/* theatre for TV */
+html body .window{background:linear-gradient(#fffdf5,#f7e8bd);border:6px solid var(--g2);box-shadow:0 0 0 3px var(--g1),0 0 0 6px var(--g3),0 24px 44px #5c3d0577;padding:14px;overflow:hidden}
+html body .window::before,html body .window::after{display:none}
+html body .window h2{color:var(--wine);text-shadow:none}
+.r-stage{position:relative;padding:44px 42px 14px;background:#2b030a;border:3px solid var(--g2);border-radius:120px 120px 10px 10px;overflow:hidden}
+.r-stage i{position:absolute;pointer-events:none;background:repeating-linear-gradient(90deg,#5c0715 0,#c0182f 9px,#5c0715 18px)}
+.r-stage .cl,.r-stage .cr{top:0;bottom:0;width:40px;border-bottom:8px solid var(--g2);clip-path:polygon(0 0,100% 0,62% 55%,100% 100%,0 100%);animation:draw 1.8s ease-out}
+.r-stage .cl{left:0;transform-origin:left}
+.r-stage .cr{right:0;transform-origin:right;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 55%)}
+@keyframes draw{from{transform:scaleX(5)}}
+.r-stage .val{left:0;right:0;top:0;height:46px;filter:drop-shadow(0 3px 0 #d4a62f);-webkit-mask:radial-gradient(34px at 50% 0,#000 98%,#0000) 0 0/20% 100%;mask:radial-gradient(34px at 50% 0,#000 98%,#0000) 0 0/20% 100%}
+.r-stage .tie{top:53%;width:20px;height:11px;border-radius:6px;background:var(--g1);box-shadow:0 0 6px #000}
+.r-stage .t1{left:12px}.r-stage .t2{right:12px}
+
+html body .rooms .room{border:3px solid var(--g2);border-radius:110px 110px 12px 12px;background:linear-gradient(#a5132b,var(--wine));box-shadow:inset 0 0 0 4px var(--wine),inset 0 0 0 5px var(--g1),0 12px 20px #5c3d0555;color:var(--g1)}
+.r-salon{background:linear-gradient(#f7e8bd 0 55%,#efe4cf 55%);border-block:6px double var(--g2);text-align:center}
+html body .r-salon svg{width:100%;max-width:1100px;height:auto}
+
+html body section:not(.home){max-width:none;padding:56px max(5%,calc(50% - 560px));background:radial-gradient(circle,#d4a62f33 2px,transparent 3px) 0 0/34px 34px,var(--ivory)}
+html body section:not(.home)::before,html body section:not(.home)::after,html body section:not(.home)>h2::before{display:none}
+html body section:not(.home)>h2{color:var(--wine)}
+html body .office,html body .partner,html body .book,html body .chief{border:3px solid var(--g2);box-shadow:0 0 0 4px var(--g1),0 16px 30px #5c3d0533}
+html body .chief{background:linear-gradient(#a5132b,var(--wine))}
+html body footer{background:var(--wine);border-top:6px double var(--g2)}
+@media(max-width:700px){.r-col{display:none}.r-top{height:150px}}
+@media(prefers-reduced-motion:reduce){.r-stage i{animation:none!important}}
+</style>
+<script>
+(()=>{
+const make=(t,c,h="")=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;return e};
+/* identical icons on every header button */
+const I={Home:"M3 11l9-8 9 8M5 10v11h14V10",Bibliya:"M12 6C9 3 4 4 3 5v14c3-2 7-1 9 1 2-2 6-3 9-1V5c-1-1-6-2-9 1v14","ADEPR MIS":"M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",Attendance:"M8 4H5v17h14V4h-3M8 2h8v4H8zM8 14l3 3 5-6","Tax and Fees":"M6 2h9l5 5v15H6zM9 17l6-6M9.5 11h0M14.5 17h0",Library:"M4 4h4v16H4zM10 7h4v13h-4zM16 5l4-1 2 15-4 1z",Projects:"M4 3v18h17M8 7h7M10 11h8M8 15h5","AI Assistant":"M6 8h12v11H6zM12 8V3M9 13h0M15 13h0M9 16h6",Album:"M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5",News:"M4 5h13v15H6a2 2 0 01-2-2zM17 9h3v9a2 2 0 01-3 2M7 9h7M7 13h7"};
+document.querySelectorAll("body>nav a").forEach(a=>{const p=I[a.textContent.trim()];if(p)a.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`)});
+
+/* columns and crystal chandelier */
+const home=document.getElementById("home");
+let c='<path d="M200 0V150" stroke="#b8860b" stroke-width="5"/>';
+[[60,50],[95,95],[130,140]].forEach(([y,w],r)=>{
+  c+=`<ellipse cx="200" cy="${y}" rx="${w}" ry="${8+r*3}" fill="none" stroke="#c8992e" stroke-width="4"/>`;
+  for(let x=-w;x<=w;x+=18){const b=y+Math.sqrt(1-x*x/(w*w))*(8+r*3),X=200+x;
+    c+=`<path d="M${X} ${b}v${16+r*5}" stroke="#d8c48a"/><path d="M${X} ${b+14+r*5}l5 8-5 10-5-10z" fill="#fff" stroke="#c8992e"/><ellipse cx="${X}" cy="${b-8}" rx="3" ry="7" fill="#ffcf4d"/>`}
+});
+home.prepend(make("i","r-col l"),make("i","r-col r"),make("div","r-top",`<svg viewBox="0 0 400 220" aria-hidden="true">${c}<circle cx="200" cy="180" r="14" fill="#fff" stroke="#c8992e" stroke-width="3"/></svg>`));
+
+/* analog face on the clock */
+const ticks=[...Array(12)].map((_,i)=>`<path d="M60 12v8" transform="rotate(${i*30} 60 60)" stroke="#8a6212" stroke-width="3"/>`).join("");
+const clock=document.getElementById("clock");
+clock.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fffaf0" stroke="#d4a62f" stroke-width="7"/>${ticks}<path data-h d="M60 64V34" stroke="#3d040e" stroke-width="5"/><path data-m d="M60 66V22" stroke="#3d040e" stroke-width="3"/><path data-s d="M60 70V18" stroke="#c0182f" stroke-width="1.5"/><circle cx="60" cy="60" r="4" fill="#d4a62f"/></svg>`);
+const hands=()=>{const [h,m,s]=new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Kigali"}).split(":").map(Number);
+  [["h",h*30+m/2],["m",m*6],["s",s*6]].forEach(([k,a])=>clock.querySelector(`[data-${k}]`).setAttribute("transform",`rotate(${a} 60 60)`))};
+hands();setInterval(hands,1000);
+
+/* curtains around the TV */
+const hold=document.querySelector(".window .hold"),stage=make("div","r-stage");
+hold.before(stage);stage.append(hold);
+stage.insertAdjacentHTML("beforeend",'<i class="cl"></i><i class="cr"></i><i class="val"></i><i class="tie t1"></i><i class="tie t2"></i>');
+document.getElementById("screen").innerHTML='<a class="thumb" href="https://www.youtube.com/@Liferadio-Tv/videos" target="_blank" rel="noopener"><i>▶</i><b>Life Radio &amp; TV</b>Watch the latest programmes</a>';
+
+/* salon: red sofas, table lamps, carpet */
+const sofa=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#d4a62f" stroke-width="3"><path d="M0 70V30Q20 0 55 16Q90-8 125 16Q160 0 180 30V70Z" fill="#9b0f24"/><rect y="55" width="180" height="42" rx="18" fill="#b5152e"/><path d="M20 97l-6 18M160 97l6 18" stroke-width="7"/><path d="M45 35h0M90 28h0M135 35h0M68 45h0M112 45h0" stroke-width="7" stroke-linecap="round"/></g>`;
+const lamp=x=>`<g transform="translate(${x} 0)"><circle cx="0" cy="75" r="55" fill="#ffd36a" opacity=".3"/><path d="M-28 90L-16 55H16L28 90Z" fill="#f4e3b8" stroke="#d4a62f"/><path d="M0 90v55" stroke="#d4a62f" stroke-width="8"/><path d="M-30 148h60M-20 148v50M20 148v50" stroke="#b8860b" stroke-width="6"/></g>`;
+home.after(make("div","r-salon",`<svg viewBox="0 0 1000 240" role="img" aria-label="Salon with red sofas, golden lamps and a carpet"><ellipse cx="500" cy="200" rx="470" ry="38" fill="#f6d9c9" stroke="#c8992e" stroke-width="6"/><ellipse cx="500" cy="200" rx="380" ry="27" fill="none" stroke="#5d7fa8" stroke-width="7" stroke-dasharray="14 10"/>${sofa(150,85,1)}${sofa(670,85,1)}${sofa(385,75,.75)}${sofa(480,75,.75)}${lamp(80)}${lamp(355)}${lamp(645)}${lamp(920)}</svg>`));
+dispatchEvent(new Event("resize"));
+})();
+</script>
+<style>
+/* curtain on the header */
+html body>nav{overflow:hidden;padding:52px 64px 18px}
+.h-drape{position:absolute;pointer-events:none;background:repeating-linear-gradient(90deg,#5c0715 0,#c0182f 9px,#5c0715 18px)}
+.h-drape.side{top:0;bottom:0;width:58px;border-bottom:8px solid var(--g2);animation:draw 1.8s ease-out}
+.h-drape.left{left:0;transform-origin:left;clip-path:polygon(0 0,100% 0,55% 55%,100% 100%,0 100%)}
+.h-drape.right{right:0;transform-origin:right;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,45% 55%)}
+.h-drape.top{left:0;right:0;top:0;height:48px;border-top:6px solid var(--g2);filter:drop-shadow(0 3px 0 #d4a62f);-webkit-mask:radial-gradient(40px at 50% 0,#000 98%,#0000) 0 0/10% 100%;mask:radial-gradient(40px at 50% 0,#000 98%,#0000) 0 0/10% 100%}
+.h-drape.tie{top:53%;width:30px;height:13px;border-radius:7px;background:var(--g1);box-shadow:0 0 6px #000}
+.h-drape.t1{left:18px}.h-drape.t2{right:18px}
+@media(max-width:700px){html body>nav{padding:40px 30px 16px}.h-drape.side{width:24px}.h-drape.tie{width:14px}.h-drape.t1{left:6px}.h-drape.t2{right:6px}.h-drape.top{height:34px}}
+@media(prefers-reduced-motion:reduce){.h-drape{animation:none!important}}
+</style>
+<script>
+(()=>{
+const nav=document.querySelector("body>nav");
+["side left","side right","top","tie t1","tie t2"].forEach(c=>{const i=document.createElement("i");i.className="h-drape "+c;i.setAttribute("aria-hidden","true");nav.append(i)});
+dispatchEvent(new Event("resize"));
+})();
+</script>
+<!-- ===== end royal ===== -->
 </body>
 </html>
