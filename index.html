@@ -400,7 +400,7 @@ footer{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.or
 </div>
 </section>
 
-<footer>ADEPR Church Portal. Draft for review.</footer>
+<footer>&copy; 2026 ADEPR Church Portal. All rights reserved.</footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1408,6 +1408,35 @@ const nav=document.querySelector("body>nav");
 dispatchEvent(new Event("resize"));
 })();
 </script>
+<style>
+/* colourful side buttons */
+html body .ax-side .ax-tab{writing-mode:horizontal-tb;flex-direction:column;gap:4px;color:#fff;border:3px solid #ffe08a;text-transform:none;letter-spacing:0!important;white-space:normal;line-height:1.1;text-align:center;box-shadow:0 0 0 2px #5c0715,0 8px 18px #0007;background:linear-gradient(145deg,#2f9bff,#0b4fa8)}
+html body .ax-side .ax-tab::before,html body .ax-side .ax-tab::after{display:none}
+html body .ax-side .ax-tab svg{display:block;stroke-width:2.2}
+html body .ax-side.ax-l .ax-tab:nth-child(2){background:linear-gradient(145deg,#a45de0,#5a1d99)}
+html body .ax-side.ax-l .ax-tab:nth-child(3){background:linear-gradient(145deg,#2fdc6e,#0b7a3b)}
+html body .ax-side.ax-r .ax-tab{background:linear-gradient(145deg,#ff6a4d,#b3122c)}
+@media(min-width:701px){
+html body .ax-side{top:90px!important;bottom:auto;justify-content:flex-start;gap:14px}
+html body .ax-side .ax-tab{flex:none;width:82px;height:82px;font-size:11px;padding:6px;transition:transform .2s}
+html body .ax-side .ax-tab svg{width:30px;height:30px}
+html body .ax-side .ax-tab:hover{width:82px;transform:scale(1.12)}
+html body .ax-l .ax-tab{border-radius:0 24px 24px 0;border-left:0}
+html body .ax-r .ax-tab{border-radius:24px 0 0 24px;border-right:0}
+}
+</style>
+<style>
+/* side buttons match the header, with a little curtain and tassel */
+html body .ax-side .ax-tab,html body .ax-side.ax-l .ax-tab:nth-child(n),html body .ax-side.ax-r .ax-tab{background:linear-gradient(#b5152e,#5c0715);color:#fff1b8;border:2px solid #fff1b8;box-shadow:0 0 0 3px #d4a62f,0 8px 16px #0007}
+html body .ax-side .ax-tab:hover,html body .ax-side .ax-tab:focus-visible{background:linear-gradient(#fff1b8,#d4a62f)!important;color:#3a0710}
+@media(min-width:701px){
+html body .ax-side{gap:30px}
+html body .ax-side .ax-tab{position:relative;overflow:visible;width:86px;height:96px;padding:16px 4px 6px;border-radius:14px!important;border:2px solid #fff1b8}
+html body .ax-side.ax-l{left:8px}html body .ax-side.ax-r{right:8px}
+html body .ax-side .ax-tab::before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:16px;border-radius:12px 12px 0 0;border-top:4px solid #d4a62f;background:radial-gradient(circle at 50% 0,#e0334a 0 9px,#8d0d22 10px,transparent 11px) 0 0/20.5px 100% repeat-x}
+html body .ax-side .ax-tab::after{content:"";display:block;position:absolute;left:50%;bottom:-20px;width:14px;height:18px;transform:translateX(-50%);background:radial-gradient(circle at 50% 4px,#fff1b8 0 4px,transparent 5px),repeating-linear-gradient(90deg,#d4a62f 0 2px,#8a6212 2px 3px);clip-path:polygon(30% 0,70% 0,70% 35%,100% 100%,0 100%,30% 35%)}
+}
+</style>
 <!-- ===== end royal ===== -->
 </body>
 </html>
