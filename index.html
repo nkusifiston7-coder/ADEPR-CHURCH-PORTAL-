@@ -1604,6 +1604,19 @@ const branch=(x,y,dir,turn)=>`<g transform="translate(${x} ${y}) scale(${dir} 1)
 svg.insertAdjacentHTML("beforeend",branch(-8,14,1,8)+branch(278,14,-1,8)+branch(-8,96,1,-18)+branch(278,96,-1,-18));
 })();
 </script>
+<style>
+/* welcome text stays in its corner, clear of the lamp */
+@media(min-width:1001px){
+html body .home .h-top{grid-template-columns:auto minmax(180px,1fr) minmax(0,260px);column-gap:20px}
+html body .home .h-top .r-top{min-width:0;overflow:hidden}
+html body .home .h-top .r-top svg{max-width:100%}
+html body .home .h-top .h-welcome{justify-self:end;text-align:right;max-width:260px;min-width:0}
+html body .home .h-top .h-welcome h1{font-size:clamp(1.6rem,2.1vw,2.2rem);line-height:1.15}
+html body .home .h-top .h-welcome p{font-size:.88rem;line-height:1.5;margin:6px 0 8px}
+html body .home .h-top .h-welcome .btn{display:block;width:max-content;max-width:100%;margin:6px 0 0 auto;padding:7px 12px;font-size:.76rem}
+}
+@media(min-width:1001px) and (max-width:1250px){html body .home .h-left{flex-direction:column;gap:8px}}
+</style>
 <!-- ===== end royal ===== -->
 </body>
 </html>
