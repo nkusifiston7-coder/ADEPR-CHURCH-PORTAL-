@@ -1437,6 +1437,14 @@ html body .ax-side .ax-tab::before{content:"";display:block;position:absolute;le
 html body .ax-side .ax-tab::after{content:"";display:block;position:absolute;left:50%;bottom:-20px;width:14px;height:18px;transform:translateX(-50%);background:radial-gradient(circle at 50% 4px,#fff1b8 0 4px,transparent 5px),repeating-linear-gradient(90deg,#d4a62f 0 2px,#8a6212 2px 3px);clip-path:polygon(30% 0,70% 0,70% 35%,100% 100%,0 100%,30% 35%)}
 }
 </style>
+<style>
+/* large TV in its own row */
+html body .home .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px;max-width:1100px}
+html body .home .wrap>div:first-child{text-align:center}
+html body .home .wrap>div:first-child p{margin-left:auto;margin-right:auto}
+html body .home #clock{margin-left:auto;margin-right:auto}
+html body .home .window{width:100%;max-width:1040px;justify-self:center}
+</style>
 <!-- ===== end royal ===== -->
 </body>
 </html>
