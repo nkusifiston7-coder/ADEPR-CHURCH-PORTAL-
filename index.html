@@ -1445,6 +1445,89 @@ html body .home .wrap>div:first-child p{margin-left:auto;margin-right:auto}
 html body .home #clock{margin-left:auto;margin-right:auto}
 html body .home .window{width:100%;max-width:1040px;justify-self:center}
 </style>
+<style>
+/* clock in the corner, tighter spacing */
+html body .home .r-top{height:230px}
+html body .home>#clock{position:absolute;left:6%;top:12px;margin:0;width:220px;padding:14px 12px 10px;z-index:2}
+html body .home>#clock svg{width:100px}
+html body .home>#clock #time{font-size:1.9rem}
+html body .home>#clock #date{font-size:.8rem}
+html body .home{padding-bottom:20px}
+html body .home .wrap{gap:14px}
+html body .home h1{margin:0;font-size:clamp(2.2rem,4vw,3.4rem)}
+html body .home p{margin:6px auto 10px}
+html body .home .window h2{margin:0 0 4px}
+html body .home .rooms{margin-top:14px;gap:10px}
+html body section:not(.home){padding-top:30px;padding-bottom:28px}
+html body section:not(.home)>h2::after{margin-top:0}
+@media(max-width:900px){html body .home>#clock{position:relative;left:auto;top:auto;margin:0 auto 10px}html body .home .r-top{height:150px}}
+</style>
+<script>
+(()=>{const h=document.getElementById("home"),c=document.getElementById("clock");h.append(c);h.querySelector(".r-top").after(c)})();
+</script>
+<style>
+/* clock | chandelier | welcome, in one row */
+.h-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-bottom:12px}
+html body .home .h-top .r-top{height:220px}
+html body .home .h-top #clock{position:relative;left:auto;top:auto;justify-self:end;width:230px;margin:0;padding:14px 12px 10px}
+html body .home .h-top #clock svg{width:105px}
+html body .home .h-top #clock #time{font-size:2rem}
+html body .home .h-top #clock #date{font-size:.8rem}
+.h-top .h-welcome{justify-self:start;text-align:center;max-width:420px}
+html body .home .h-top h1{font-size:clamp(1.8rem,2.7vw,2.7rem)}
+html body .home .h-top p{margin:6px 0 8px;font-size:.95rem}
+.h-top .btn{padding:8px 14px;font-size:.82rem}
+@media(max-width:1000px){.h-top{grid-template-columns:minmax(0,1fr);justify-items:center}html body .home .h-top #clock,.h-top .h-welcome{justify-self:center}html body .home .h-top .r-top{height:140px}.h-top .r-top{order:-1}}
+</style>
+<script>
+(()=>{
+const h=document.getElementById("home"),lamp=h.querySelector(".r-top"),row=document.createElement("div"),text=h.querySelector(".wrap>div:first-child");
+row.className="h-top";text.className="h-welcome";lamp.before(row);
+row.append(document.getElementById("clock"),lamp,text);
+})();
+</script>
+<style>
+/* push clock and welcome into the upper corners */
+@media(min-width:1001px){
+html body .home{padding-left:5.5%;padding-right:5.5%}
+.h-top{align-items:start;padding-top:10px}
+html body .home .h-top #clock{justify-self:start}
+html body .home .h-top .h-welcome{justify-self:end}
+}
+</style>
+<style>
+/* small welcome screen under the clock */
+.h-left{justify-self:start;display:flex;flex-direction:column;align-items:center;gap:12px}
+.w-screen{width:280px;max-width:100%;height:128px;overflow:hidden;position:relative;border:6px solid #d4a62f;border-radius:16px;background:radial-gradient(circle,#8d1128,#2b030a);box-shadow:0 0 0 3px #fff1b8,0 0 0 6px #8a6212,0 12px 24px #0007}
+.w-screen::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;z-index:1;background:radial-gradient(circle at 50% 0,#e0334a 0 8px,#8d0d22 9px,transparent 10px) 0 0/20px 100% repeat-x;border-top:3px solid #d4a62f}
+.w-roll{animation:roll 14s linear infinite}
+.w-screen:hover .w-roll{animation-play-state:paused}
+.w-roll div{height:116px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 14px 0;color:#fff1b8;font:700 1.35rem/1.25 "Cormorant Garamond",Georgia,serif}
+@keyframes roll{to{transform:translateY(-50%)}}
+@media(max-width:1000px){.h-left{justify-self:center}}
+@media(prefers-reduced-motion:reduce){.w-roll{animation:none}}
+</style>
+<script>
+(()=>{
+const clock=document.getElementById("clock"),box=document.createElement("div");
+box.className="h-left";clock.before(box);
+const lines=["Murakaza neza to ADEPR Church","Life Radio and TV","Our offices and the church rooms","All in one place"].map(t=>`<div>${t}</div>`).join("");
+box.append(clock);
+box.insertAdjacentHTML("beforeend",`<div class="w-screen"><div class="w-roll">${lines}${lines}</div></div>`);
+})();
+</script>
+<style>
+/* screen beside the clock */
+html body .home .h-left{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px}
+html body .home .h-left #clock{width:200px}
+html body .home .h-left .w-screen{width:210px}
+html body .home .h-left .w-roll div{font-size:1.2rem}
+@media(min-width:1001px){
+html body .home .h-top{grid-template-columns:auto minmax(0,1fr) minmax(0,320px)}
+html body .home .h-left{flex-wrap:nowrap}
+html body .home .h-top .r-top{height:170px}
+}
+</style>
 <!-- ===== end royal ===== -->
 </body>
 </html>
