@@ -1662,6 +1662,35 @@ book.before(bar);
 })();
 </script>
 <!-- ===== end royal ===== -->
+<!-- ===== sign-in screen (entry screen only, NOT security) ===== -->
+<style>
+#gate{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 20%,#1562b5,#04163d 70%)}
+#gate form{width:min(380px,100%);padding:30px 24px;text-align:center;color:#fff1b8;border:4px solid #d4a62f;border-radius:150px 150px 20px 20px;background:linear-gradient(#0d3f8d,#04163d);box-shadow:0 0 0 3px #fff1b8,0 24px 50px #000a}
+#gate h2{color:#ffe08a;font-size:2rem;margin:20px 0 12px}
+#gate input{width:100%;margin:6px 0;text-align:center}
+#gate button{margin-top:10px;width:100%}
+#gate p{min-height:1.6em;font-size:.9rem;margin-top:8px}
+</style>
+<script>
+(()=>{
+try{if(sessionStorage.getItem("adeprSignedIn"))return}catch(e){}
+const gate=document.createElement("div");gate.id="gate";
+gate.innerHTML='<form novalidate><h2>ADEPR Church</h2><input type="email" name="email" placeholder="name@adepr.rw" aria-label="Email" autocomplete="username"><input type="password" name="pin" placeholder="5-digit password" aria-label="5-digit password" inputmode="numeric" maxlength="5" autocomplete="current-password"><button class="btn">Sign in</button><p role="alert"></p></form>';
+const others=[...document.body.children].filter(x=>!/^(SCRIPT|STYLE|DIALOG)$/.test(x.tagName));
+others.forEach(x=>x.inert=true);
+document.body.append(gate);
+const f=gate.querySelector("form");
+f.onsubmit=e=>{
+  e.preventDefault();
+  const msg=f.querySelector("p");
+  if(!/^[^\s@]+@adepr\.rw$/i.test(f.email.value.trim()))return msg.textContent="Use your @adepr.rw email address.";
+  if(!/^\d{5}$/.test(f.pin.value))return msg.textContent="The password must be 5 digits.";
+  try{sessionStorage.setItem("adeprSignedIn","1")}catch(e){}
+  others.forEach(x=>x.inert=false);gate.remove();
+};
+f.email.focus();
+})();
+</script>
 <script>requestAnimationFrame(()=>document.documentElement.classList.add("ready"));setTimeout(()=>document.documentElement.classList.add("ready"),300)</script>
 </body>
 </html>
