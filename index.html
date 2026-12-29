@@ -1673,22 +1673,51 @@ book.before(bar);
 </style>
 <script>
 (()=>{
-try{if(sessionStorage.getItem("adeprSignedIn"))return}catch(e){}
-const gate=document.createElement("div");gate.id="gate";
-gate.innerHTML='<form novalidate><h2>ADEPR Church</h2><input type="email" name="email" placeholder="name@adepr.rw" aria-label="Email" autocomplete="username"><input type="password" name="pin" placeholder="5-digit password" aria-label="5-digit password" inputmode="numeric" maxlength="5" autocomplete="current-password"><button class="btn">Sign in</button><p role="alert"></p></form>';
-const others=[...document.body.children].filter(x=>!/^(SCRIPT|STYLE|DIALOG)$/.test(x.tagName));
-others.forEach(x=>x.inert=true);
-document.body.append(gate);
-const f=gate.querySelector("form");
-f.onsubmit=e=>{
-  e.preventDefault();
-  const msg=f.querySelector("p");
-  if(!/^[^\s@]+@adepr\.rw$/i.test(f.email.value.trim()))return msg.textContent="Use your @adepr.rw email address.";
-  if(!/^\d{5}$/.test(f.pin.value))return msg.textContent="The password must be 5 digits.";
-  try{sessionStorage.setItem("adeprSignedIn","1")}catch(e){}
-  others.forEach(x=>x.inert=false);gate.remove();
-};
-f.email.focus();
+const LIMIT=5*60*1000,KEY="adeprLastActive";
+let gate=null,last=Date.now(),playing=false,others=[];
+const save=v=>{try{v?sessionStorage.setItem(KEY,v):sessionStorage.removeItem(KEY)}catch(e){}};
+function lock(){
+  if(gate)return;
+  save(0);playing=false;
+  document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+  document.querySelectorAll("#screen iframe").forEach(f=>f.src=f.src);
+  gate=document.createElement("div");gate.id="gate";
+  gate.innerHTML='<form novalidate><h2>ADEPR Church</h2><input type="email" name="email" placeholder="name@adepr.rw" aria-label="Email" autocomplete="username"><input type="password" name="pin" placeholder="5-digit password" aria-label="5-digit password" inputmode="numeric" maxlength="5" autocomplete="current-password"><button class="btn">Sign in</button><p role="alert"></p></form>';
+  others=[...document.body.children].filter(x=>!/^(SCRIPT|STYLE|DIALOG)$/.test(x.tagName)&&!x.inert);
+  others.forEach(x=>x.inert=true);
+  document.body.append(gate);
+  const f=gate.querySelector("form");
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const msg=f.querySelector("p");
+    if(!/^[^\s@]+@adepr\.rw$/i.test(f.email.value.trim()))return msg.textContent="Use your @adepr.rw email address.";
+    if(!/^\d{5}$/.test(f.pin.value))return msg.textContent="The password must be 5 digits.";
+    others.forEach(x=>x.inert=false);gate.remove();gate=null;
+    last=Date.now();save(last);
+  };
+  f.email.focus();
+}
+/* any use of the page restarts the five minutes */
+const active=()=>{if(gate)return;if(Date.now()-last>=LIMIT&&!playing)return lock();last=Date.now();save(last)};
+["pointerdown","pointermove","keydown","wheel","touchstart","scroll"].forEach(t=>addEventListener(t,active,{capture:true,passive:true}));
+/* ask YouTube players whether they are playing */
+addEventListener("message",e=>{
+  if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin,location.href).hostname))return;
+  try{const d=JSON.parse(e.data),st=d.info&&typeof d.info==="object"?d.info.playerState:d.event==="onStateChange"?d.info:undefined;
+    if(st!==undefined)playing=st===1||st===3}catch(x){}
+});
+setInterval(()=>{
+  const frames=[...document.querySelectorAll("#screen iframe,#pop[open] iframe")].filter(f=>f.src.includes("youtube"));
+  if(!frames.length)playing=false;
+  frames.forEach(f=>{
+    if(!f.src.includes("enablejsapi"))f.src+=(f.src.includes("?")?"&":"?")+"enablejsapi=1";
+    else f.contentWindow.postMessage('{"event":"listening"}',"*");
+  });
+  if(playing&&!gate){last=Date.now();save(last)}
+  else if(Date.now()-last>=LIMIT)lock();
+},2000);
+let stored=0;try{stored=+sessionStorage.getItem(KEY)}catch(e){}
+if(stored&&Date.now()-stored<LIMIT)last=stored;else lock();
 })();
 </script>
 <script>requestAnimationFrame(()=>document.documentElement.classList.add("ready"));setTimeout(()=>document.documentElement.classList.add("ready"),300)</script>
