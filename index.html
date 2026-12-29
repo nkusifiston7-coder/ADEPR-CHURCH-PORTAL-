@@ -1734,7 +1734,7 @@ new MutationObserver(list=>list.forEach(m=>{
   m.removedNodes.forEach(g=>{
     if(g.id!=="gate")return;
     const made=[add(document.body,"div","door l","✝"),add(document.body,"div","door r"),add(document.body,"div","welcome-burst","Murakaza neza! 🎉")];
-    setTimeout(()=>made.forEach(x=>x.remove()),3000);
+    setTimeout(()=>made.forEach(x=>x.remove()),4500);
   });
 })).observe(document.body,{childList:true});
 })();
@@ -1842,6 +1842,156 @@ setInterval(()=>{
 },2000);
 let stored=0;try{stored=+sessionStorage.getItem(KEY)}catch(e){}
 if(stored&&Date.now()-stored<LIMIT)last=stored;else lock();
+})();
+</script>
+<style>
+/* two-panel sign-in that fits the screen */
+html body #gate{place-items:center;align-content:safe center}
+html body #gate form{display:flex;flex-wrap:wrap;width:min(720px,96vw);max-height:calc(100vh - 24px);overflow:hidden auto;padding:0;border-radius:30px}
+#gate form::before{display:none}
+#gate .g-side,#gate .g-main{flex:1 1 280px;display:flex;flex-direction:column;justify-content:center;padding:18px 24px}
+#gate .g-side{align-items:center;background:radial-gradient(circle at 50% 35%,#3390e0,#07285c 70%);border-right:4px solid #ffd35a;overflow:hidden;position:relative}
+#gate .g-side::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(#ffd35a26 0 8deg,transparent 8deg 20deg);animation:turn 30s linear infinite}
+#gate .g-side>*{position:relative}
+html body #gate .g-logo{width:92px;margin:30px auto 34px}
+#gate .g-logo::after{content:"";position:absolute;inset:-42px -40px -38px;border-radius:50%;border:5px dotted #fff1b8;animation:turn 12s linear infinite}
+html body #gate h2{font-size:2.1rem;margin:4px 0 0}
+#gate .g-side .hello{margin:2px 0 0;font-size:1.3rem}
+#gate .g-main input{margin:7px 0}
+#gate .g-title{font:700 1.8rem "Cormorant Garamond",serif;color:#ffe08a;text-shadow:0 0 14px #ffb300;margin-bottom:6px}
+#gate .g-main p{margin:12px 0 0;min-height:1.4em}
+.g-star{position:absolute;color:#fff6c8;font-style:normal;text-shadow:0 0 10px #ffd35a;animation:blink 1.8s ease-in-out infinite;pointer-events:none}
+html body #gate .g-main button{align-self:center}
+html body #gate .g-side{padding-top:28px}
+@keyframes blink{0%,100%{opacity:.1;scale:.5}50%{opacity:1;scale:1.3}}
+@media(max-width:620px){#gate .g-side{border-right:0;border-bottom:4px solid #ffd35a;padding:6px}html body #gate .g-logo{width:70px;margin:24px auto 26px}#gate .g-logo::after{inset:-32px -30px -28px}html body #gate h2{font-size:1.6rem}#gate .g-main{padding:10px 20px 16px}#gate .g-title{display:none}}
+@media(prefers-reduced-motion:reduce){#gate .g-side::before,#gate .g-logo::after,.g-star{animation:none}}
+</style>
+<script>
+(()=>{
+const arrange=()=>{
+  const f=document.querySelector("#gate form");
+  if(!f||f.querySelector(".g-side"))return;
+  const side=document.createElement("div"),main=document.createElement("div");
+  side.className="g-side";main.className="g-main";
+  side.append(...f.querySelectorAll(":scope>.g-logo,:scope>h2,:scope>.hello"));
+  main.append(...f.children);
+  main.insertAdjacentHTML("afterbegin",'<div class="g-title">Welcome, sign in</div>');
+  [[8,10],[84,8],[14,66],[90,52],[72,82],[30,6]].forEach(([x,y],i)=>side.insertAdjacentHTML("beforeend",`<i class="g-star" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${i*.3}s">✦</i>`));
+  f.append(side,main);f.email.focus();
+};
+new MutationObserver(arrange).observe(document.body,{childList:true});
+setTimeout(arrange);
+})();
+</script>
+<style>
+/* still card, richer decoration */
+html body #gate form{animation:spin 8s linear infinite,fade-in 1s ease-out}
+html body #gate .g-logo,#gate .dove-top{animation:none}
+html body #gate form button:hover,html body #gate form button:focus-visible{translate:none}
+html body #gate .g-logo{isolation:isolate}
+html body #gate .g-side>.g-gem,html body #gate .g-main>.g-gem,html body #gate .g-side>.g-star{position:absolute}
+@keyframes fade-in{from{opacity:0}}
+#gate .g-main{position:relative;overflow:hidden}
+#gate .g-main>*{position:relative}
+#gate .g-main::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff1f,transparent);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{60%,100%{left:130%}}
+.g-bulbs{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-around;border-top:2px solid #d4a62f;pointer-events:none}
+.g-bulbs i{width:11px;height:15px;margin-top:5px;border-radius:50%;background:#ffd36a;box-shadow:0 0 12px 5px #ffd36a88;animation:blink 2.4s ease-in-out infinite}
+.g-bulbs i:nth-child(even){margin-top:16px;background:#8fd0ff;box-shadow:0 0 12px 5px #5bb4ff88;animation-delay:1.2s}
+.g-bulbs.low{top:auto;bottom:6px;border:0}
+.g-petal{position:fixed;top:-20px;width:12px;height:18px;border-radius:80% 0;pointer-events:none;animation:drift linear infinite}
+@keyframes drift{to{translate:60px 110vh;rotate:540deg}}
+.g-gem{position:absolute;z-index:2;width:16px;height:16px;rotate:45deg;background:radial-gradient(circle at 35% 35%,#fff,#3fa9ff 45%,#07285c);border:2px solid #fff1b8;box-shadow:0 0 12px #5bb4ff;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html body #gate form,#gate .g-main::after,.g-bulbs i,.g-petal{animation:none}.g-petal{display:none}}
+</style>
+<script>
+(()=>{
+const deco=()=>{
+  const g=document.getElementById("gate"),m=g&&g.querySelector(".g-main"),side=g&&g.querySelector(".g-side");
+  if(!m||g.querySelector(".g-bulbs"))return;
+  ["g-bulbs","g-bulbs low"].forEach(c=>g.insertAdjacentHTML("beforeend",`<div class="${c}" aria-hidden="true">${"<i></i>".repeat(19)}</div>`));
+  const col=["#ffd35a","#ff8fb8","#8fd0ff","#fff6c8"];
+  for(let i=0;i<22;i++)g.insertAdjacentHTML("afterbegin",`<i class="g-petal" aria-hidden="true" style="left:${(i*43)%99}%;background:${col[i%4]};animation-duration:${8+i%6}s;animation-delay:${-(i*7%13)}s"></i>`);
+  [["left:10px","top:10px"],["right:10px","top:10px"],["left:10px","bottom:10px"],["right:10px","bottom:10px"]].forEach((c,i)=>(i%2?m:side).insertAdjacentHTML("beforeend",`<i class="g-gem" aria-hidden="true" style="${i%2?c[0]:c[0]};${c[1]}"></i>`));
+};
+new MutationObserver(deco).observe(document.body,{childList:true,subtree:true});
+setTimeout(deco,50);
+})();
+</script>
+<style>
+/* palace salon around the sign-in */
+#gate .g-bulbs{display:none}
+.pl{position:fixed;pointer-events:none;margin:0}
+#gate svg.pl{display:block;max-width:none}
+.pl-ch{left:50%;top:0;translate:-50% 0;height:clamp(90px,19vh,150px);filter:drop-shadow(0 0 16px #ffd35a)}
+.pl-cur{top:0;bottom:0;width:min(17vw,230px);height:100%}
+.pl-fur{bottom:6px;width:min(19vw,250px)}
+html body #gate .g-side{background:radial-gradient(circle at 50% 38%,#3390e055,#07285ce6 70%),radial-gradient(circle,#ffd35a40 3px,transparent 4px) 0 0/30px 30px,#07285c}
+#gate .g-logo::before{box-shadow:0 0 0 4px #0f4c9b,0 0 0 7px #ffd35a,0 0 0 11px #0f4c9b,0 0 0 14px #d4a62f,0 0 36px #ffd35a}
+@media(max-width:900px){.pl-cur{width:9vw}.pl-fur{display:none}}
+</style>
+<script>
+(()=>{
+const bulb=(x,y)=>`<ellipse cx="${x}" cy="${y-8}" rx="3" ry="7" fill="#fff3b0"/><path d="M${x-4} ${y}h8" stroke="#d4a62f" stroke-width="4"/>`;
+let c='<path d="M150 0V95" stroke="#d4a62f" stroke-width="4"/>';
+[[48,62],[88,118]].forEach(([y,w])=>{
+  c+=`<path d="M${150-w} ${y}Q150 ${y+34} ${150+w} ${y}" fill="none" stroke="#e0b84a" stroke-width="4"/>`;
+  for(let i=-4;i<=4;i++){const x=150+i*w/4,b=y+17*(1-i*i/16);c+=bulb(x,b-3)+`<path d="M${x} ${b}v12l4 7-4 9-4-9 4-7" fill="#eaf6ff" stroke="#c9a03a"/>`}
+});
+const curtain=`<path d="M0 0H200Q190 70 110 90Q60 110 58 250Q56 330 90 400H0Z" fill="#0d3f8d"/><path d="M20 0Q30 150 12 400M55 0Q62 120 30 250Q20 330 45 400M100 0Q95 70 58 120M150 0Q140 55 90 88" fill="none" stroke="#2f74c8" stroke-width="9" opacity=".7"/><path d="M0 0H200Q150 55 100 20Q50 65 0 30Z" fill="#1562b5" stroke="#d4a62f" stroke-width="5"/><path d="M200 0Q190 70 110 90Q60 110 58 250Q56 330 90 400" fill="none" stroke="#d4a62f" stroke-width="5"/><ellipse cx="40" cy="255" rx="30" ry="10" fill="#f0c14b"/><path d="M62 258l-6 45h18l-4-45z" fill="#d4a62f"/>`;
+const sofa=`<circle cx="205" cy="42" r="36" fill="#ffd35a" opacity=".28"/><path d="M186 58l9-30h22l9 30z" fill="#fff0c4" stroke="#d4a62f" stroke-width="2"/><path d="M206 58v48M186 108h40M192 108v30M220 108v30" stroke="#d4a62f" stroke-width="5"/><path d="M22 100V58Q80 10 138 58v42z" fill="#1562b5" stroke="#d4a62f" stroke-width="4"/><rect x="6" y="88" width="148" height="38" rx="17" fill="#1d6fc4" stroke="#d4a62f" stroke-width="4"/><rect x="56" y="70" width="44" height="26" rx="7" fill="#f0c14b"/><path d="M22 126l-6 14M138 126l6 14" stroke="#d4a62f" stroke-width="7"/>`;
+const svg=(cls,vb,art,style="")=>`<svg class="pl ${cls}" viewBox="${vb}" ${cls==="pl-cur"?'preserveAspectRatio="none"':""} style="${style}" aria-hidden="true">${art}</svg>`;
+const dress=()=>{
+  const g=document.getElementById("gate");
+  if(!g||g.querySelector(".pl"))return;
+  g.insertAdjacentHTML("beforeend",
+    svg("pl-cur","0 0 200 400",curtain,"left:0")+svg("pl-cur","0 0 200 400",curtain,"right:0;scale:-1 1")+
+    svg("pl-fur","0 0 240 145",sofa,"left:4px")+svg("pl-fur","0 0 240 145",sofa,"right:4px;scale:-1 1")+
+    svg("pl-ch","0 0 300 140",c));
+};
+new MutationObserver(dress).observe(document.body,{childList:true,subtree:true});
+setTimeout(dress,60);
+})();
+</script>
+<style>
+/* grand golden gate */
+html body .door{font-size:0;border:0;padding:0;background:radial-gradient(circle at 100% 50%,#1562b5,#04163d 75%);animation:swing 2.2s 1.3s cubic-bezier(.6,0,.4,1) forwards}
+html body .door.r{background:radial-gradient(circle at 0 50%,#1562b5,#04163d 75%)}
+html body .door svg{width:100%;height:100%;max-width:none;margin:0;filter:drop-shadow(0 0 8px #ffd35a)}
+.door.r svg{scale:-1 1}
+html body .welcome-burst{animation-duration:4.2s;top:auto;bottom:8%}
+.seal{position:fixed;left:50%;top:50%;translate:-50% -50%;width:150px;height:150px;border-radius:50%;z-index:2147483002;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fffbe0,#f0c14b 60%,#a87e1e);box-shadow:0 0 0 7px #0f4c9b,0 0 0 12px #ffd35a,0 0 60px #ffd35a;animation:unseal 1.7s forwards}
+.seal img{width:105px}
+@keyframes unseal{0%{rotate:0deg;scale:.6}60%{rotate:360deg;scale:1.1;opacity:1}100%{rotate:360deg;scale:2.4;opacity:0}}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;z-index:2147483002;pointer-events:none;opacity:0;animation:boom 1.3s ease-out forwards}
+@keyframes boom{0%{opacity:1}100%{translate:var(--x) var(--y);opacity:0;scale:.3}}
+@media(prefers-reduced-motion:reduce){.seal,.spark{display:none}}
+</style>
+<script>
+(()=>{
+const bars=[...Array(7)].map((_,i)=>{const x=25+i*56,y=150-i*17;return `<path d="M${x} 790V${y}"/><path d="M${x} ${y-30}l11 20-11 16-11-16z" fill="#ffd35a"/>`}).join("");
+const curl=y=>`<path d="M25 ${y}q56-70 112 0t112 0t112 0M81 ${y}a18 18 0 1 0 18-18M305 ${y}a18 18 0 1 1-18-18"/>`;
+const art=`<svg viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#e8bc48" stroke-width="7">${bars}<path d="M5 175Q180 170 395 20V795H5z" stroke-width="12"/><path d="M5 250H395M5 600H395M5 690H395"/>${curl(250)}${curl(600)}<circle cx="400" cy="425" r="120"/><circle cx="400" cy="425" r="90" stroke-dasharray="4 14"/></g><g fill="#fff1b8">${[25,137,249,361].map(x=>`<circle cx="${x}" cy="645" r="14"/>`).join("")}</g></svg>`;
+new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(d=>{
+  if(!d.classList||!d.classList.contains("door"))return;
+  d.innerHTML=art;
+  if(!d.classList.contains("l"))return;
+  const extra=[],add=(c,h="")=>{const e=document.createElement("div");e.className=c;e.innerHTML=h;e.setAttribute("aria-hidden","true");document.body.append(e);extra.push(e);return e};
+  add("seal",`<img src="${document.querySelector("nav .logo").src}" alt="">`);
+  const col=["#ffd35a","#ff8fb8","#8fd0ff","#fff","#7dffb0"];
+  [[20,30,1.9],[80,25,2.3],[50,18,2.8],[30,65,3.1],[72,62,3.4]].forEach(([x,y,t],n)=>{
+    for(let i=0;i<22;i++){const s=add("spark"),a=i/22*6.283,r=90+(i%3)*35;s.style.cssText=`left:${x}%;top:${y}%;background:${col[(n+(i%2))%5]};box-shadow:0 0 10px 3px ${col[n]};animation-delay:${t}s;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`}
+  });
+  setTimeout(()=>extra.forEach(e=>e.remove()),4800);
+}))).observe(document.body,{childList:true});
+})();
+</script>
+<script>
+/* side buttons start below the header, then rise as you scroll */
+(()=>{
+const place=()=>{const n=document.querySelector("body>nav");document.querySelectorAll(".ax-side").forEach(x=>innerWidth>700?x.style.setProperty("top",Math.max(90,n.getBoundingClientRect().bottom+12)+"px","important"):x.style.removeProperty("top"))};
+["scroll","resize","load"].forEach(t=>addEventListener(t,place,{passive:true}));setTimeout(place);
 })();
 </script>
 <script>requestAnimationFrame(()=>document.documentElement.classList.add("ready"));setTimeout(()=>document.documentElement.classList.add("ready"),300)</script>
