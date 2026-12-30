@@ -2254,5 +2254,281 @@ html body .depts .dept .inb{margin-top:8px}
 
 <script>requestAnimationFrame(()=>document.documentElement.classList.add("ready"));
 setTimeout(()=>document.documentElement.classList.add("ready"),300)</script>
+<style id="office-plus-css">
+#officePanel{padding:0;background:#04122e}
+#officeBox{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;padding:0 max(14px,calc((100% - 1040px)/2)) 40px;background:radial-gradient(circle at 50% 0,#fff6d8,#f4f1ea 420px,#e9eef7)}
+#opHead{margin:0 calc(50% - 50vw) 16px;padding:30px 16px 24px;text-align:center;color:#fff4cc;background:radial-gradient(circle at 50% -40%,#ffffff55,transparent 60%),linear-gradient(135deg,#061a3d,var(--j,#0f4c9b));border-bottom:5px solid #d4a62f}
+#opHead .em{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fffbe0,#e8c55c 55%,#a87e1e);box-shadow:0 0 0 4px #fff1b8,0 0 30px #ffd35a88}
+#opHead .em svg{width:44px;height:44px;fill:none;stroke:#3a2606;stroke-width:1.6}
+#officeBox #opHead h2{color:#fff4cc;font-size:2.3rem;margin:0}
+#opHead .sub{color:#dfe8ff;margin:4px 0 14px}
+#opStats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#opStats div{min-width:118px;padding:8px 14px;border-radius:14px;background:#ffffff1c;border:1px solid #fff1b866;font-size:.82rem}
+#opStats b{display:block;font:700 1.8rem "Cormorant Garamond",Georgia,serif;color:#ffd35a}
+#officeClose{position:fixed;z-index:3}
+.opBar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+.opB,.officeItem .opB{font:800 .84rem Mulish,sans-serif;cursor:pointer;border:2px solid #d4a62f;border-radius:999px;padding:8px 16px;background:#0a1f3d;color:#fff1b8}
+.opB.lt{background:#fff;color:#0a1f3d}
+.officeItem{border-radius:18px;border-left-width:6px;padding:18px 20px;box-shadow:0 12px 30px -14px #0a1f3d66}
+.opWrap{overflow:auto;background:#fff;border-radius:14px;border:2px solid #d4a62f;margin-bottom:14px}
+.opWrap table{border-collapse:collapse;width:100%;font-size:.8rem}
+.opWrap th{background:#0a1f3d;color:#fff1b8;text-align:left}
+.opWrap th,.opWrap td{padding:8px 10px;border-bottom:1px solid #e6e1d3;white-space:nowrap}
+#opTools{margin-top:28px;border-top:3px double #d4a62f;padding-top:18px}
+#opTools h3{font:700 1.8rem "Cormorant Garamond",Georgia,serif;color:#0a1f3d;text-align:center;margin:0 0 4px}
+#opTools>p{text-align:center;color:#555;margin:0 0 14px;font-size:.9rem}
+.opGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.opCard{cursor:pointer;text-align:left;padding:20px;border-radius:40px 40px 14px 14px;border:2px solid #d4a62f;background:linear-gradient(160deg,var(--j,#0f4c9b),#061a3d);color:#fff4cc;font:700 1.25rem "Cormorant Garamond",Georgia,serif;transition:transform .2s,box-shadow .2s}
+.opCard small{display:block;margin-top:8px;font:400 .8rem Mulish,sans-serif;color:#dfe8ff}
+.opCard:hover,.opCard:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 3px #fff1b8,0 14px 26px #0005}
+#opForm{margin-top:14px;background:#fff;border:2px solid #d4a62f;border-radius:18px;padding:18px}
+#opForm label{display:block;font-weight:800;font-size:.82rem;margin-bottom:10px}
+#opForm input,#opForm textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid #bbc3d8;border-radius:10px;font:inherit}
+#opForm pre{white-space:pre-wrap;font:1rem/1.6 Georgia,serif;background:#fffdf6;border:1px solid #e0b84a;border-radius:10px;padding:20px}
+#opView{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;background:#020a1c}
+#opView .opBar{margin:0;padding:10px}
+#opStage{flex:1;overflow:auto;text-align:center;min-height:0}
+#opStage iframe{width:100%;height:100%;border:0;background:#fff}
+#opStage img{max-width:100%}
+#opStage img.full{max-width:none;cursor:zoom-out}
+#opStage p{color:#fff;padding:30px}
+</style>
+<script id="office-plus">
+(function(){
+const $=id=>document.getElementById(id),box=$("officeBox"),list=$("officeList"),title=$("officeTitle");
+if(!box)return;
+const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p||{});e.append(...k);return e};
+const btn=(t,f,c)=>el("button",{type:"button",textContent:t,className:"opB "+(c||""),onclick:f});
+const items=()=>{try{return JSON.parse(localStorage.getItem("adeprCommand"))||[]}catch(e){return []}};
+const when=t=>t?new Date(t).toLocaleString("en-GB",{timeZone:"Africa/Kigali",dateStyle:"medium",timeStyle:"short"}):"";
+const logs=x=>(x.log||[]).slice().sort((a,b)=>a.at-b.at);
+const status=x=>{const l=logs(x).filter(e=>e.a!=="Comment"&&e.a!=="Edit");return l.length?l[l.length-1].a:"Sent"};
+const save=(blob,name)=>{const a=el("a",{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const clean=s=>String(s||"document").replace(/[^\p{L}\p{N}]+/gu,"_").slice(0,60);
+const lib=(g,u)=>window[g]?Promise.resolve(window[g]):new Promise((ok,no)=>document.head.append(el("script",{src:u,onload:()=>ok(window[g]),onerror:no})));
+const XL=()=>lib("XLSX","https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+
+/* register: everything that ever came in, even after it was forwarded on */
+const HEAD=["No","Reference","Title","Type","Amount (RWF)","From","Sent on","Current status","Last action by","Last action on","Description","Attachment"];
+function register(o){
+  return items().filter(x=>x.from!==o&&(x.to===o||logs(x).some(l=>l.office===o))).sort((a,b)=>a.created-b.created).map((x,i)=>{
+    const l=logs(x).pop()||{};
+    return [i+1,x.ref,x.title,x.type||"",x.amount?Number(x.amount):"",x.from,when(x.created),status(x),l.by||"",when(l.at),x.details||"",x.link?"Yes":"No"];
+  });
+}
+async function sheet(o){
+  const rows=[HEAD,...register(o)],name=clean(o)+"_register_"+new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Kigali"});
+  try{const X=await XL(),wb=X.utils.book_new(),ws=X.utils.aoa_to_sheet(rows);
+    ws["!cols"]=HEAD.map((h,i)=>({wch:i===10?45:i?20:5}));X.utils.book_append_sheet(wb,ws,"Register");X.writeFile(wb,name+".xlsx")}
+  catch(e){const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+    save(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}),name+".csv")}
+}
+
+/* attachments */
+async function file(x){
+  const blob=await (await fetch(x.link)).blob(),h=new Uint8Array(await blob.slice(0,4).arrayBuffer()),s=String.fromCharCode(...h),m=blob.type;
+  const ext=s==="%PDF"?"pdf":h[0]===137?"png":h[0]===255&&h[1]===216?"jpg":s==="GIF8"?"gif":/wordprocessing/.test(m)?"docx":/spreadsheet|ms-excel/.test(m)?"xlsx":/presentation/.test(m)?"pptx":/csv/.test(m)?"csv":/^text/.test(m)?"txt":/webp/.test(m)?"webp":/msword/.test(m)?"doc":"bin";
+  return {blob,ext,name:clean(x.title)+"."+ext};
+}
+async function read(x){
+  const stage=el("div",{id:"opStage"}),bar=el("div",{className:"opBar"}),view=el("div",{id:"opView"},bar,stage);
+  let url="";const close=()=>{view.remove();if(url)URL.revokeObjectURL(url)};
+  bar.append(btn("Close reader",close));document.body.append(view);
+  const say=t=>stage.replaceChildren(el("p",{textContent:t}));
+  const frame=html=>{const f=el("iframe");f.setAttribute("sandbox","");f.srcdoc="<meta charset=utf-8><style>body{font:17px/1.65 Georgia,serif;max-width:850px;margin:auto;padding:30px}table{border-collapse:collapse}td{border:1px solid #bbb;padding:5px 9px}img{max-width:100%}</style>"+html;stage.replaceChildren(f)};
+  say("Opening document…");
+  try{
+    if(/^https?:/i.test(x.link)){bar.append(btn("Open in new tab",()=>window.open(x.link,"_blank","noopener"),"lt"));stage.replaceChildren(el("iframe",{src:x.link}));return}
+    const f=await file(x);bar.append(btn("Download",()=>save(f.blob,f.name),"lt"));
+    if(f.ext==="pdf"){url=URL.createObjectURL(new Blob([f.blob],{type:"application/pdf"}));stage.replaceChildren(el("iframe",{src:url,title:x.title}));bar.append(btn("Open full PDF",()=>el("a",{href:url,target:"_blank"}).click(),"lt"))}
+    else if(/png|jpg|gif|webp/.test(f.ext)){url=URL.createObjectURL(f.blob);const i=el("img",{src:url,alt:x.title,title:"Click for full size"});i.onclick=()=>i.classList.toggle("full");stage.replaceChildren(i)}
+    else if(f.ext==="docx"){const M=await lib("mammoth","https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");frame((await M.convertToHtml({arrayBuffer:await f.blob.arrayBuffer()})).value)}
+    else if(f.ext==="xlsx"){const X=await XL(),wb=X.read(await f.blob.arrayBuffer());frame(wb.SheetNames.map(n=>X.utils.sheet_to_html(wb.Sheets[n])).join("<hr>"))}
+    else if(/txt|csv/.test(f.ext))frame("<pre>"+(await f.blob.text()).replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>");
+    else say("This file type cannot be shown in the browser. Use Download.");
+  }catch(e){say("The document could not be shown here. Use Download, or check your internet connection.")}
+}
+
+/* public tools: name | what it does | fields (:d date, :n number, :t long text) */
+const COMMON="Your full name;Phone number;Local church (ADEPR parish)";
+const T={
+"Senior Pastor":["Appointment request|Ask to meet the Senior Pastor|Preferred date:d;Reason for the visit:t","Invitation letter|Invite to a church event|Event name;Event date:d;Venue;Programme:t","Prayer request|Share what to pray for|Prayer request:t"],
+"Audit":["Report a concern|Tell Audit about a resource problem|Where it happened;Date noticed:d;What you observed:t","Cash count check|Compare books with cash|Balance in books (RWF):n;Cash counted (RWF):n;Explanation:t","Audit request|Ask for a parish audit|Period to audit;Reason:t"],
+"Associate Senior Pastor":["Appointment request|Book a meeting|Preferred date:d;Reason for the visit:t","Pastoral support|Ask for counselling or a visit|Preferred date:d;How we can help:t","Ministry proposal|Propose a new activity|Activity name;Description:t"],
+"Church and Community Transformation":["Community project idea|Propose a local project|Project name;Village and sector;People to benefit:n;The need:t","Self-help group|Register interest in a group|Group name;Number of members:n;Activities:t","Family support request|Ask for community support|Situation and need:t"],
+"HTS Project":["Join the project|Ask to take part|Sector and district;What interests you:t","Field activity report|Report an activity|Activity;Date:d;Participants:n;Results:t","Partnership offer|Offer to work together|Organisation;What you offer:t"],
+"Media and Evangelism":["Testimony for broadcast|Offer a testimony to Life Radio and TV|Testimony title;Your testimony:t","Announcement request|Ask to air an announcement|Air date:d;Announcement:t","Event coverage|Request filming or live coverage|Event name;Event date:d;Venue"],
+"Unity and Reconciliation":["Mediation request|Ask for help resolving a conflict (keep details general)|Preferred date:d;Help needed:t","Join a dialogue|Register for a unity dialogue|District;Why you wish to join:t","Activity proposal|Propose a unity activity|Activity;Date:d;Description:t"],
+"Other Partners":["Partnership proposal|Introduce your organisation|Organisation;Area of cooperation;Proposal:t","Donation pledge|Pledge support|What you pledge;Amount (RWF):n;Purpose:t","Meeting request|Meet the partnerships team|Organisation;Preferred date:d;Topic:t"],
+"Executive Director":["Appointment request|Book a meeting|Preferred date:d;Reason for the visit:t","Official letter|Write to the Executive Director|Subject;Message:t","Supplier introduction|Present goods or services|Company;TIN;Goods or services:t"],
+"Finance and Projects":["Budget builder|Add up a budget line by line|Budget title;Lines as item, quantity, unit price:t","Payment request|Prepare a request for payment|Payee;Amount (RWF):n;Purpose:t","Project proposal|Outline a project|Project title;Budget (RWF):n;Start date:d;Objectives:t"],
+"Human Resources and Administration":["Job application|Write an application letter|Position;Qualifications and experience:t","Leave request|Counts the working days for you|First day:d;Last day:d;Reason:t","Certificate request|Ask for a service certificate|Position held;Years served;Purpose:t"],
+"ICT Department":["ICT support ticket|Report a computer or network problem|Device or system;Date it started:d;Problem:t","System access request|Ask for an account|System needed;Your role;Reason:t","Website feedback|Suggest an improvement|Page or feature;Suggestion:t"],
+"Legal Department":["Legal assistance request|Ask for advice|Subject;Situation:t","Contract review|Send a contract for review|Other party;Value (RWF):n;Key concerns:t","Land or property matter|Report a property question|Location;UPI number;Matter:t"],
+"Planning and M&E":["Progress tracker|Compare target with achievement|Indicator;Target:n;Achieved:n;Comment:t","Activity plan|Plan an activity|Activity;Start date:d;End date:d;Expected results:t","Feedback on services|Tell us what to improve|Service;Your feedback:t"]};
+
+function compute(name,v){
+  const n=k=>Number(v[k])||0,f=x=>Math.round(x).toLocaleString("en-GB");
+  if(name==="Cash count check"){const d=n("Cash counted (RWF)")-n("Balance in books (RWF)");return "Difference: "+f(d)+" RWF ("+(d?d>0?"surplus":"shortage":"balanced")+")"}
+  if(name==="Progress tracker")return n("Target")?"Achievement: "+(n("Achieved")/n("Target")*100).toFixed(1)+"%":"Achievement: enter a target above zero";
+  if(name==="Leave request"){let c=0;for(let d=new Date(v["First day"]),e=new Date(v["Last day"]),i=0;d<=e&&i<400;d.setUTCDate(d.getUTCDate()+1),i++)if(d.getUTCDay()%6)c++;return "Weekdays requested: "+c+" (public holidays not deducted)"}
+  if(name==="Budget builder"){let t=0,bad=0;(v["Lines as item, quantity, unit price"]||"").split("\n").filter(s=>s.trim()).forEach(s=>{const p=s.split(",");if(p.length===3&&!isNaN(p[1]*p[2]))t+=p[1]*p[2];else bad++});return "Budget total: "+f(t)+" RWF"+(bad?" ("+bad+" line(s) not counted: use item, quantity, price without thousands commas)":"")}
+  return "";
+}
+function form(office,spec){
+  const [name,,fields]=spec.split("|"),f=$("opForm"),inputs={},out=el("div");f.hidden=false;
+  f.replaceChildren(el("h3",{textContent:name}));
+  (COMMON+";"+fields).split(";").forEach(s=>{const [k,type]=s.split(":");const i=type==="t"?el("textarea",{rows:4}):el("input",{type:type==="d"?"date":type==="n"?"number":"text"});inputs[k]=i;f.append(el("label",null,k,i))});
+  f.append(btn("Prepare my document",()=>{
+    const v={};for(const k in inputs)v[k]=inputs[k].value.trim();
+    if(!v["Your full name"]){inputs["Your full name"].focus();out.textContent="Enter your full name first.";return}
+    const text=["ADEPR","To: "+office,"Date: "+when(Date.now()),"Subject: "+name,"",...Object.entries(v).filter(e=>e[1]).map(([k,x])=>k+": "+x),compute(name,v),"","Signature: ____________________"].join("\n");
+    out.replaceChildren(el("pre",{textContent:text}),el("div",{className:"opBar"},
+      btn("Download Word file",()=>save(new Blob(['<meta charset="utf-8"><pre style="font:12pt Georgia;white-space:pre-wrap">'+text.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>"],{type:"application/msword"}),clean(name)+".doc")),
+      btn("Share on WhatsApp",()=>window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener"),"lt"),
+      btn("Send by email",()=>{location.href="mailto:?subject="+encodeURIComponent(name+" - "+office)+"&body="+encodeURIComponent(text)},"lt")));
+  }),out);
+  f.scrollIntoView({behavior:"smooth"});
+}
+
+const head=el("div",{id:"opHead"}),em=el("div",{className:"em"}),stats=el("div",{id:"opStats"}),reg=el("div",{className:"opWrap",hidden:true}),bar=el("div",{className:"opBar"}),tools=el("div",{id:"opTools"});
+head.append(em,title,$("officeSub"),stats);$("officeClose").after(head);
+const toggle=btn("View register sheet",()=>{reg.hidden=!reg.hidden;toggle.textContent=reg.hidden?"View register sheet":"Hide register sheet"},"lt");
+bar.append(toggle,btn("Download Excel sheet",()=>sheet(title.textContent)));
+list.before(bar,reg);list.after(tools);
+let last="";
+function enhance(){
+  const o=title.textContent,rows=register(o),all=items();
+  const dept=[...document.querySelectorAll(".depts .dept")].find(d=>(d.querySelector("b")||d).textContent.trim()===o);
+  box.style.setProperty("--j",dept&&dept.style.getPropertyValue("--j")||"#0f4c9b");
+  const icon=dept&&dept.querySelector("span svg");em.replaceChildren(icon?icon.cloneNode(true):el("span",{textContent:"⛪",style:"font-size:2.4rem"}));
+  const count=r=>rows.filter(x=>r.test(x[7])).length;
+  stats.replaceChildren(...[["Received in total",rows.length],["Awaiting action",count(/^(Sent|Resent|Forwarded|Received)$/)],["Approved",count(/^Approved$/)]].map(([t,n])=>el("div",null,el("b",{textContent:n}),t)));
+  const tr=(c,t)=>el("tr",null,...c.map(v=>el(t,{textContent:v})));
+  reg.replaceChildren(el("table",null,tr(HEAD,"th"),...(rows.length?rows.map(r=>tr(r,"td")):[tr(["","Nothing received yet"],"td")])));
+  list.querySelectorAll(".officeItem").forEach(div=>{
+    const x=all.find(i=>div.querySelector("b").textContent===i.ref+" · "+i.title);if(!x)return;
+    const m=div.querySelector(".meta");m.textContent=m.textContent.replace(/^\s*·\s*/,"");
+    if(!x.link||x.link.indexOf("FILE:")===0)return;
+    const a=div.querySelector(".meta a");if(a)a.parentNode.remove();
+    div.querySelector(".acts").before(el("div",{className:"acts"},btn("Read in HD",()=>read(x)),
+      btn(/^data:/.test(x.link)?"Download":"Open link",()=>/^data:/.test(x.link)?file(x).then(f=>save(f.blob,f.name)):window.open(x.link,"_blank","noopener"),"lt")));
+  });
+  if(o!==last){last=o;reg.hidden=true;toggle.textContent="View register sheet";box.scrollTop=0;
+    const set=T[o]||[];tools.hidden=!set.length;
+    tools.replaceChildren(el("h3",{textContent:"Services for the public"}),el("p",{textContent:"Fill in a form, then download it or send it to the office. Nothing is sent until you choose to."}),
+      el("div",{className:"opGrid"},...set.map(s=>{const [n,d]=s.split("|");return el("button",{type:"button",className:"opCard",onclick:()=>form(o,s)},n,el("small",{textContent:d}))})),
+      el("div",{id:"opForm",hidden:true}));
+  }
+}
+new MutationObserver(enhance).observe(list,{childList:true});
+$("officeClose").addEventListener("click",()=>{last=""});
+})();
+</script>
+<style>
+#pcS{position:fixed;inset:0;z-index:2147483500;display:flex;flex-direction:column;background:#eef1f7;color:#0f1c2e;font:14px Mulish,sans-serif}
+#pcS header{background:linear-gradient(135deg,#061a3d,#8a1538);color:#fff4cc;padding:10px;border-bottom:4px solid #d4a62f;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#pcS button{font:800 .82rem Mulish,sans-serif;border:2px solid #d4a62f;border-radius:999px;padding:7px 14px;background:#fff;color:#0a1f3d;cursor:pointer}
+#pcMain{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+#pcMain>div{overflow:auto;padding:14px}
+#pcS label{display:block;font-weight:800;margin-bottom:8px}
+#pcS input,#pcS textarea,#pcS select{display:block;width:100%;box-sizing:border-box;margin:3px 0 0;padding:7px;border:1px solid #bbc3d8;border-radius:8px;font:inherit}
+#pcS details{background:#fff;border:1px solid #d4a62f;border-radius:12px;padding:10px;margin-bottom:8px}
+#pcS summary{font-weight:800;cursor:pointer}
+#pcRev{background:#fffaf0;border:2px solid #d4a62f;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+#pcDoc{background:#fff;padding:22px;box-shadow:0 8px 24px #0003;font:12px/1.45 Georgia,serif;overflow-x:auto}
+#pcDoc table{border-collapse:collapse;width:100%;margin:8px 0}
+#pcDoc td,#pcDoc th{border:1px solid #777;padding:4px;vertical-align:top;text-align:left}
+#pcDoc th{background:#dbe4f3}
+@media(max-width:800px){#pcMain{display:block;overflow:auto}#pcMain>div{overflow:visible}}
+</style>
+<script id="pc-tool">
+(function(){
+const BASE=[{"area": "A.  FINANCIAL MANAGEMENT, REPORTING & COMPLIANCE", "no": "A1", "goal": "Prepare accurate consolidated financial reports for ADEPR Church, Projects, Schools, Regions, Parishes and Church-owned institutions, complying with International Financial Reporting Standards (IFRS)", "kpi": "Monthly, quarterly and annual consolidated financial reports submitted accurately and on time,", "target": "-Consolidated financial report complying with IFRS submitted by 31 January", "due": "January 2027", "weight": "13", "self": "", "sup": "", "final": "", "note": ""}, {"area": "A.  FINANCIAL MANAGEMENT, REPORTING & COMPLIANCE", "no": "A2", "goal": "Ensure timely and accurate payment of RSSB contributions, RRA taxes (PAYE), and all statutory obligations", "kpi": "% of statutory payments (PAYE, RSSB, pension) remitted before the legal deadline each month", "target": "100% on-time compliance (0 penalties)", "due": "Monthly", "weight": "9", "self": "", "sup": "", "final": "", "note": ""}, {"area": "A.  FINANCIAL MANAGEMENT, REPORTING & COMPLIANCE", "no": "A3", "goal": "Ensure timely and accurate reconciliation of all ADEPR Church bank accounts and inter-entity balances to maintain the integrity of financial records.", "kpi": "Percentage of bank accounts and inter-entity balances reconciled, reviewed, and resolved within the reporting period.", "target": "- 100% of bank accounts and inter-entity balances reconciled monthly.\n - Zero unexplained material reconciliation differences.", "due": "Monthly", "weight": "9", "self": "", "sup": "", "final": "", "note": ""}, {"area": "A.  FINANCIAL MANAGEMENT, REPORTING & COMPLIANCE", "no": "A4", "goal": "Follow up implementation of internal and external audit recommendations", "kpi": "% of audit recommendations implemented within the agreed action plan timeframes", "target": "≥ 90% of recommendations implemented on schedule", "due": "Dec 2026", "weight": "6", "self": "", "sup": "", "final": "", "note": ""}, {"area": "A.  FINANCIAL MANAGEMENT, REPORTING & COMPLIANCE", "no": "A5", "goal": "Maintain up-to-date registers for all ADEPR Church bank accounts and MoMo Pay accounts to ensure compliance with the ADEPR Church Finance Manual", "kpi": "Bank accounts and MoMo Pay registers updated", "target": "All registers updated Annually", "due": "January 2027", "weight": "8", "self": "", "sup": "", "final": "", "note": ""}, {"area": "B.  FINANCIAL ANALYSIS, BUDGETING & ASSET MANAGEMENT", "no": "B1", "goal": "Provide financial analysis to support management decisions.", "kpi": "Financial analysis reports", "target": "At least semester financial analysis report", "due": "January 2027", "weight": "11", "self": "", "sup": "", "final": "", "note": ""}, {"area": "B.  FINANCIAL ANALYSIS, BUDGETING & ASSET MANAGEMENT", "no": "B2", "goal": "Prepare Annual budget performance and variance reports.", "kpi": "Annual Budget performance report", "target": "Annual Budget performance report", "due": "January 2027", "weight": "9", "self": "", "sup": "", "final": "", "note": ""}, {"area": "B.  FINANCIAL ANALYSIS, BUDGETING & ASSET MANAGEMENT", "no": "B3", "goal": "Maintain an accurate and up-to-date fixed asset register and depreciation schedules in compliance with the ADEPR Church Finance Manual and applicable accounting standards.", "kpi": "Fixed asset register and depreciation schedules updated, reconciled, and supported by complete documentation.", "target": "-Fixed assets recorded and reconciled with supporting documentation.\n- Depreciation calculated accurately and updated annually.", "due": "January 2027", "weight": "7", "self": "", "sup": "", "final": "", "note": ""}, {"area": "B.  FINANCIAL ANALYSIS, BUDGETING & ASSET MANAGEMENT", "no": "B4", "goal": "Prepare and monitor revenue performance reports covering Tithes, Offerings, Investments, and Other Revenue", "kpi": "Comprehensive revenue performance analysis report prepared, including trend analysis, budget-to-actual variance", "target": "comprehensive annual revenue performance report", "due": "January 2027", "weight": "7", "self": "", "sup": "", "final": "", "note": ""}, {"area": "B.  FINANCIAL ANALYSIS, BUDGETING & ASSET MANAGEMENT", "no": "B5", "goal": "Ensure financial data are accurately captured in QuickBooks/MIS and support system implementation.", "kpi": "Percentage of financial records correctly captured.", "target": "100% accurate records with minimal adjustments.", "due": "Daily basis", "weight": "6", "self": "", "sup": "", "final": "", "note": ""}, {"area": "E.  LEADERSHIP, TEAM MANAGEMENT & CROSS-CUTTING RESPONSIBILITIES", "no": "E1", "goal": "Lead, supervise, and develop the Finance team to achieve operational excellence, high performance, and strategic alignment with ADEPR Church objectives.", "kpi": "- Percentage of staff performance appraisals completed on time.\n- Number of finance team capacity-building sessions conducted.\n- Percentage of team KPIs achieved.\n- Percentage of staff who utilize at least five (5) days of annual leave by year-end.", "target": "100% of direct reports appraised; ≥ 2 capacity-building sessions per year", "due": "Dec 2026", "weight": "5", "self": "", "sup": "", "final": "", "note": ""}],KEY="adeprContract";
+const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p||{});e.append(...k);return e};
+const h=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>");
+const fresh=()=>JSON.parse(JSON.stringify({staff:"",title:"Finance Analyst",dept:"Finance and Projects",boss:"Head of Finance and Projects",boss2:"",year:"2026",value:"I commit to uphold and practise all ADEPR Church core values and doctrine and demonstrate professional conduct in every aspect of my work.",vSelf:"",vSup:"",rows:BASE}));
+let D,E,R,P;
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const num=v=>parseFloat(v)||0;
+function score(key,vk){
+  let w=0,s=0,done=0,n=0;
+  D.rows.forEach(r=>{if(r[key]==="N/A")return;n++;if(r[key]){done++;w+=num(r.weight);s+=num(r.weight)*r[key]/5}});
+  if(!n||done<n||!D[vk]||!w)return "";
+  return (s/w*90+D[vk]/5*10).toFixed(1)+"%";
+}
+function review(){
+  const out=[],total=D.rows.reduce((a,r)=>a+num(r.weight),0);
+  if(Math.abs(total-90)>.001)out.push("Goal weights add up to "+total+"%. They must total 90%.");
+  [["staff","Staff name"],["title","Job title"],["boss","Direct supervisor"],["year","Year"]].forEach(([k,n])=>{if(!D[k].trim())out.push(n+" is empty.")});
+  D.rows.forEach(r=>{const miss=["goal","kpi","target","due"].filter(k=>!r[k].trim()).map(k=>({goal:"commitment",kpi:"indicator",target:"target",due:"deadline"}[k]));
+    if(miss.length)out.push(r.no+": missing "+miss.join(", ")+".");
+    if(num(r.weight)<=0)out.push(r.no+": give it a weight above zero.");
+    if(r.target.trim()&&!/\d|all|zero|annual|month|quarter|semester|daily/i.test(r.target))out.push(r.no+": the target has no number or frequency, so it is hard to measure.");
+    if(r.target.trim()&&r.target.trim().toLowerCase()===r.kpi.trim().toLowerCase())out.push(r.no+": the target only repeats the indicator.")});
+  return out;
+}
+function live(){
+  store();const issues=review();
+  R.innerHTML="<b>Review: "+(issues.length?issues.length+" point(s) to fix":"all checks passed")+"</b><ul>"+issues.map(i=>"<li>"+h(i)+"</li>").join("")+"</ul>Self score: <b>"+(score("self","vSelf")||"score every goal")+"</b> · Supervisor score: <b>"+(score("sup","vSup")||"score every goal")+"</b>";
+  const tr=c=>"<tr>"+c.map(x=>"<td>"+h(x)+"</td>").join("")+"</tr>",th=c=>"<tr>"+c.map(x=>"<th>"+x+"</th>").join("")+"</tr>",y=h(D.year);
+  P.innerHTML="<h3 style='text-align:center'>PENTECOSTAL CHURCH OF RWANDA — ADEPR CHURCH<br>STAFF ANNUAL PERFORMANCE CONTRACT<br><i>IFISHI Y'IMIHIGO Y'UMUKOZI KU MWAKA</i></h3>"
+  +"<h4>SECTION 1: EMPLOYEE INFORMATION</h4><table>"+tr(["Staff name",D.staff,"Date of signing","…… / …… / "+D.year])+tr(["Job title",D.title,"Department",D.dept])+tr(["Direct supervisor",D.boss,"Performance period","01 January – 31 December "+D.year])+"</table>"
+  +"<p>This Performance Contract translates the job responsibilities of the "+h(D.title)+" and ADEPR Church's Strategic Plan 2024–2028 into measurable, time-bound commitments for 01 January – 31 December "+y+". The scorecard carries 100%: 90% for performance goals and 10% for church values and professional conduct.</p>"
+  +"<h4>SECTION 2: ANNUAL PERFORMANCE SCORECARD (90%)</h4><p>Rating: 1 = below 50% · 2 = 50–69% · 3 = 70–84% · 4 = 85–99% · 5 = 100% or more · N/A = not active</p><table>"+th(["No","Commitment","KPI","Annual target","Deadline","Weight","Self","Supervisor","Final","Evidence"])
+  +D.rows.map((r,i)=>(r.area&&r.area!==(D.rows[i-1]||{}).area?"<tr><th colspan=10>"+h(r.area)+"</th></tr>":"")+tr([r.no,r.goal,r.kpi,r.target,r.due,r.weight+"%",r.self,r.sup,r.final,r.note])).join("")+"</table>"
+  +"<h4>SECTION 3: VALUES AND PROFESSIONAL CONDUCT (10%)</h4><table>"+th(["Commitment","Weight","Self","Supervisor"])+tr([D.value,"10%",D.vSelf,D.vSup])+"</table>"
+  +"<table>"+th(["Overall total","Self","Supervisor"])+tr(["100%",score("self","vSelf"),score("sup","vSup")])+"</table>"
+  +"<h4>SECTION 4: DECLARATIONS</h4><p><b>Employee:</b> I confirm that the commitments, KPIs, targets and timelines were discussed and agreed with my direct supervisor, and I commit to pursuing them with diligence and integrity.</p><p><b>Supervisor:</b> I confirm that they were discussed and agreed with the staff member and are aligned with the Strategic Plan 2024–2028 and departmental objectives for "+y+".</p>"
+  +"<h4>SECTION 5: SIGNATURES</h4><table>"+th(["Role","Full name","Position","Date","Signature"])+tr(["Employee",D.staff,D.title,"",""])+tr(["Direct supervisor","",D.boss,"",""])+tr(["Supervisor of supervisor","",D.boss2,"",""])+"</table><p>Copies: Human Resources (original), direct supervisor, employee.</p>";
+}
+function field(o,k,label,type){
+  let i;
+  if(type==="s"){i=el("select");["","1","2","3","4","5","N/A"].filter(v=>k[0]!=="v"||v!=="N/A").forEach(v=>i.append(el("option",{value:v,textContent:v||"not scored"})))}
+  else i=el(type==="t"?"textarea":"input",type==="t"?{rows:3}:{});
+  i.value=o[k]||"";i.oninput=()=>{o[k]=i.value;live()};
+  return el("label",null,label,i);
+}
+function editor(open){
+  E.replaceChildren(el("details",{open:true},el("summary",{textContent:"Employee details"}),...[["staff","Staff name"],["title","Job title"],["dept","Department"],["boss","Direct supervisor"],["boss2","Supervisor of supervisor"],["year","Year"]].map(([k,n])=>field(D,k,n))),
+    ...D.rows.map((r,i)=>el("details",{open:i===open},el("summary",{textContent:r.no+" · "+(r.goal.slice(0,60)||"New goal")}),
+      field(r,"area","Area"),field(r,"no","Number"),field(r,"goal","Commitment","t"),field(r,"kpi","Key performance indicator","t"),field(r,"target","Annual target","t"),field(r,"due","Deadline"),field(r,"weight","Weight %"),field(r,"self","Self score","s"),field(r,"sup","Supervisor score","s"),field(r,"final","Final score","s"),field(r,"note","Notes and evidence","t"),
+      el("button",{type:"button",textContent:"Remove this goal",onclick:()=>{if(D.rows.length>1){D.rows.splice(i,1);editor();live()}}}))),
+    el("button",{type:"button",textContent:"Add a goal",onclick:()=>{const l=D.rows[D.rows.length-1];D.rows.push({area:l.area,no:"N"+(D.rows.length+1),goal:"",kpi:"",target:"",due:"",weight:"0",self:"",sup:"",final:"",note:""});editor(D.rows.length-1);live()}}),
+    el("details",{},el("summary",{textContent:"Values and conduct (10%)"}),field(D,"value","Commitment","t"),field(D,"vSelf","Self score","s"),field(D,"vSup","Supervisor score","s")));
+}
+async function load(file){
+  try{
+    if(!window.mammoth)await new Promise((a,b)=>document.head.append(el("script",{src:"https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",onload:a,onerror:b})));
+    const doc=new DOMParser().parseFromString((await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()})).value,"text/html");
+    const rows=[];let area="",info={};
+    doc.querySelectorAll("tr").forEach(tr=>{const c=[...tr.cells].map(td=>[...td.querySelectorAll("p,li")].map(p=>p.textContent.trim()).join("\n")||td.textContent.trim());
+      if(/^[A-Z]?\.\s/.test(c[0])&&c.length===1)area=c[0];
+      if(/^[A-Z]\d+$/.test(c[0])&&c.length>5)rows.push({area,no:c[0],goal:c[1],kpi:c[2],target:c[3],due:c[4],weight:String(num(c[5])),self:"",sup:"",final:"",note:""});
+      c.forEach((t,i)=>{const m={"Staff Name:":"staff","Job Title:":"title","Department:":"dept","Direct Supervisor:":"boss"}[t];if(m)info[m]=c[i+1]||""})});
+    if(!rows.length)return alert("No goals were found. Use a contract with goals numbered A1, A2 and so on.");
+    Object.assign(D,fresh(),info,{rows});editor();live();
+  }catch(e){alert("That file could not be read. Check that it is a .docx file and that you are online.")}
+}
+function studio(){
+  try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}D=D||fresh();
+  E=el("div");R=el("div",{id:"pcRev"});P=el("div",{id:"pcDoc"});
+  const pick=el("input",{type:"file",accept:".docx",hidden:true,onchange:()=>{if(pick.files[0])load(pick.files[0]);pick.value=""}});
+  const b=(t,f)=>el("button",{type:"button",textContent:t,onclick:f});
+  const view=el("div",{id:"pcS"});
+  view.append(el("header",null,el("b",{textContent:"Performance contract studio"}),b("Open a contract to review",()=>pick.click()),
+    b("Download Word",()=>{const a=el("a",{href:URL.createObjectURL(new Blob(["<html><meta charset='utf-8'><style>@page Section1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:36pt}div.Section1{page:Section1}table{border-collapse:collapse;width:100%}td,th{border:1px solid #555;padding:4px;vertical-align:top}body{font:10pt Georgia}</style><body><div class='Section1'>"+P.innerHTML+"</div></body></html>"],{type:"application/msword"})),download:"Performance_Contract_"+(D.staff||D.title).replace(/\W+/g,"_")+".doc"});a.click()}),
+    b("Start again",ev=>{const t=ev.target;if(t.dataset.sure){D=fresh();editor();live();delete t.dataset.sure;t.textContent="Start again"}else{t.dataset.sure=1;t.textContent="Click again to erase draft"}}),
+    b("Close",()=>view.remove()),pick),el("div",{id:"pcMain"},E,el("div",null,R,P)));
+  document.body.append(view);editor();live();
+}
+const panel=document.getElementById("officeBox");
+new MutationObserver(()=>{
+  const g=panel.querySelector("#opTools .opGrid");
+  if(!g||g.querySelector("#pcCard")||document.getElementById("officeTitle").textContent!=="Planning and M&E")return;
+  g.prepend(el("button",{type:"button",id:"pcCard",className:"opCard",onclick:studio},"Performance contract studio",el("small",{textContent:"Make, review and change a staff contract with a live preview"})));
+}).observe(panel,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
