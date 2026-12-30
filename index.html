@@ -355,7 +355,7 @@ footer{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.or
 <div class="stem"></div>
 <div class="two">
 <div class="office"><h3>Office of the Associate Senior Pastor</h3><div class="depts"><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M9 4h6M5 21V12l7-5 7 5v9zM10 21v-5h4v5"/></svg></span>Church and Community Transformation</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10M12 12C6 13 3 9 3 5c5 0 9 2 9 7M12 10c0-5 4-7 9-7 0 5-4 8-9 7M6 21h12"/></svg></span>HTS Project</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12v10M8 22h8M14 10a2 2 0 11-4 0 2 2 0 014 0M7 15a7 7 0 010-10M17 5a7 7 0 010 10"/></svg></span>Media and Evangelism</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l5-3 5 2 5-2 5 3-3 8-6 4-8-6zM12 7l-4 5c1 2 3 1 5-1l5 5"/></svg></span>Unity and Reconciliation</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 0120 0zM2 12h20M12 2c-7 6-7 14 0 20 7-6 7-14 0-20"/></svg></span>Other Partners</div></div></div>
-<div class="office"><h3>Office of the Executive Director</h3><div class="depts"><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-5M12 17V9M17 17v-3M6 8l5-4 4 3 5-4"/></svg></span>Finance and Projects</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a3 3 0 100-6 3 3 0 000 6zM6 20c0-9 12-9 12 0M5 11a2 2 0 100-4 2 2 0 000 4zM19 11a2 2 0 100-4 2 2 0 000 4zM2 18c0-4 2-5 4-5M22 18c0-4-2-5-4-5"/></svg></span>Human Resources and Administration</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4M9 8l-3 3 3 2M15 8l3 3-3 2"/></svg></span>ICT Department</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M4 7l-3 7c1 3 5 3 6 0zM20 7l-3 7c1 3 5 3 6 0z"/></svg></span>Legal Department</div></div></div>
+<div class="office"><h3>Office of the Executive Director</h3><div class="depts"><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-5M12 17V9M17 17v-3M6 8l5-4 4 3 5-4"/></svg></span>Finance and Projects</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a3 3 0 100-6 3 3 0 000 6zM6 20c0-9 12-9 12 0M5 11a2 2 0 100-4 2 2 0 000 4zM19 11a2 2 0 100-4 2 2 0 000 4zM2 18c0-4 2-5 4-5M22 18c0-4-2-5-4-5"/></svg></span>Human Resources and Administration</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4M9 8l-3 3 3 2M15 8l3 3-3 2"/></svg></span>ICT Department</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M4 7l-3 7c1 3 5 3 6 0zM20 7l-3 7c1 3 5 3 6 0z"/></svg></span>Legal Department</div><div class="dept"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v3h6V3M8 16l3-4 2 2 3-5M8 19h8"/></svg></span>Planning and M&amp;E</div></div></div>
 </div>
 </section>
 
@@ -1994,6 +1994,234 @@ const place=()=>{const n=document.querySelector("body>nav");document.querySelect
 ["scroll","resize","load"].forEach(t=>addEventListener(t,place,{passive:true}));setTimeout(place);
 })();
 </script>
-<script>requestAnimationFrame(()=>document.documentElement.classList.add("ready"));setTimeout(()=>document.documentElement.classList.add("ready"),300)</script>
+<style>
+@media(min-width:1200px){html body>nav{grid-template-columns:repeat(11,minmax(0,1fr))}}
+</style>
+<script>
+/* Central Command links */
+(()=>{
+const icon='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 100 8 4 4 0 000-8zM5 5l3 3M19 5l-3 3M5 19l3-3M19 19l-3-3"/></svg>';
+const go=e=>{e.preventDefault();e.stopPropagation();window.openPilot()};
+const a=document.createElement("a");a.href="#pilot";a.innerHTML=icon+"Command";a.onclick=go;document.querySelector("body>nav").append(a);
+const b=document.createElement("button");b.type="button";b.className="room";b.innerHTML="<span>"+icon+"</span>Central Command";b.onclick=go;document.querySelector(".rooms").prepend(b);
+})();
+</script>
+<style>
+/* Central Command on the home page */
+#pilot{margin:4px auto 18px;max-width:1040px;text-align:center;scroll-margin-top:12px}
+#pilot>button{cursor:pointer;display:inline-flex;align-items:center;gap:14px;padding:12px 30px 12px 14px;border:5px solid #d4a62f;border-radius:60px;background:linear-gradient(#1562b5,#04163d);color:#fff1b8;font:700 1.6rem "Cormorant Garamond",Georgia,serif;box-shadow:0 0 0 3px #fff1b8,0 8px 0 #8a6212,0 16px 30px #0006}
+#pilot>button:hover{filter:brightness(1.15)}
+#pilot>button:active{translate:0 5px}
+#pilot>button i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;font:normal 2rem sans-serif;background:radial-gradient(circle at 35% 30%,#fffbe0,#f0c14b 60%,#a87e1e);animation:turn 14s linear infinite}
+@keyframes turn{to{rotate:360deg}}
+#pilot iframe[hidden]{display:none}
+#pilot iframe{display:block;width:100%;height:600px;margin-top:20px;border:5px solid #d4a62f;border-radius:22px;background:#07285c;box-shadow:0 0 0 3px #fff1b8,0 18px 36px #0007}
+@media(prefers-reduced-motion:reduce){#pilot>button i{animation:none}}
+</style>
+<script>
+/* To network all offices, replace null with your Firebase settings */
+window.ADEPR_FIREBASE = null;
+(()=>{
+const APP="<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>ADEPR Central Command<\/title>\n<style>\n:root{--n:#04163d;--b:#1562b5;--g:#d4a62f;--l:#fff1b8;--i:#fffaf0}\n*{box-sizing:border-box;margin:0;padding:0}\nbody{font:15px/1.5 Mulish,Segoe UI,sans-serif;background:#07285c;color:#10203c;padding:10px}\nmain{max-width:1150px;margin:auto}\nheader,.card{background:var(--i);border:4px solid var(--g);border-radius:22px;box-shadow:0 0 0 3px var(--l),0 14px 30px #0006;padding:16px;margin-bottom:18px}\nheader{background:linear-gradient(120deg,#07285c,#1562b5,#07285c);color:var(--l);text-align:center}\nh1{font:700 2rem Georgia,serif}h2{color:#07285c;font:700 1.35rem Georgia,serif;margin-bottom:8px}\n.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}\ninput,select,textarea{font:inherit;padding:10px 12px;border:2px solid var(--g);border-radius:12px;background:#fff;flex:1 1 180px;min-width:0}\ntextarea{flex-basis:100%}\nbutton,.btn{font:800 .85rem Mulish,sans-serif;cursor:pointer;border:2px solid var(--l);border-radius:30px;padding:9px 15px;background:linear-gradient(#fff6c8,#e5b93f);color:var(--n);box-shadow:0 4px 0 #8a6212;text-decoration:none}\nbutton.blue.on{background:linear-gradient(#fff6c8,#e5b93f);color:var(--n);box-shadow:0 4px 0 #8a6212}\nbutton:disabled{opacity:.45;cursor:not-allowed}\nbutton:active{translate:0 3px;box-shadow:0 1px 0 #8a6212}\nbutton.blue{background:linear-gradient(#1d6fc4,#07285c);color:var(--l);box-shadow:0 4px 0 #021033}\n.pick{justify-content:center;margin-bottom:18px}.pick button{font-size:1.15rem;padding:13px 36px}\n.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:18px}\n.stat{border:3px solid var(--g);border-radius:60px 60px 14px 14px;text-align:center;padding:14px 4px;color:#fff;background:linear-gradient(var(--c),#04163d);cursor:pointer;transition:transform .2s}\n.stat:hover{transform:translateY(-5px)}.stat b{display:block;font:700 2rem Georgia,serif}\n.item{border-left:12px solid var(--c);border-radius:14px;background:#fff;padding:12px;margin:12px 0;box-shadow:0 5px 14px #0002;animation:in .4s both}\n@keyframes in{from{opacity:0;translate:-20px 0}}\n.tag{display:inline-block;border-radius:20px;padding:2px 12px;background:var(--c);color:#fff;font-weight:800;font-size:.8rem}\n.log{margin:8px 0;padding-left:14px;border-left:3px dotted var(--g);font-size:.85rem}\ntable{width:100%;border-collapse:collapse;font-size:.85rem}th,td{border:1px solid #d9c27a;padding:6px;text-align:left}th{background:#07285c;color:var(--l)}\n.scroll{overflow-x:auto}#msg{font-weight:800;color:#a4471c}\n[hidden]{display:none!important}\n@media print{body{background:#fff;padding:0}.noprint,button,.btn{display:none!important}header,.card{box-shadow:none;background:#fff;color:#000}body.one .item:not(.print),body.one .card:not(.list),body.one .stats{display:none}.item{break-inside:avoid;box-shadow:none;border:1px solid #888;border-left:12px solid var(--c)}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\n<\/style>\n<\/head>\n<body>\n<main>\n<header><h1>\ud83d\udd4a ADEPR Central Command<\/h1><p id=\"mode\"><\/p><\/header>\n\n<form class=\"card noprint\" id=\"login\" hidden><h2>Sign in to the church network<\/h2><div class=\"row\"><input id=\"em\" type=\"email\" placeholder=\"name@adepr.rw\" required><input id=\"pw\" type=\"password\" placeholder=\"Password\" required><button>Sign in<\/button><\/div><\/form>\n\n<div id=\"app\">\n<div class=\"card noprint\"><div class=\"row\"><select id=\"me\" aria-label=\"My office\"><\/select><input id=\"who\" placeholder=\"Your name\" aria-label=\"Your name\"><\/div><p id=\"msg\" role=\"status\"><\/p><\/div>\n<div class=\"stats\" id=\"stats\"><\/div>\n<div class=\"row noprint pick\"><button type=\"button\" class=\"blue on\" id=\"tabIn\">\ud83d\udce5 Receive<\/button><button type=\"button\" class=\"blue\" id=\"tabOut\">\u2709 Send<\/button><\/div>\n\n<form class=\"card noprint\" id=\"send\" hidden><h2>\u2709 Send to an office<\/h2>\n<p style=\"margin:0 0 8px;font-size:.9rem;color:#555\">1. Select the office that should receive this item<\/p>\n<div class=\"row\"><select id=\"to\" aria-label=\"Select office to send to\"><\/select><select id=\"type\" aria-label=\"Type\"><option>Payment request<\/option><option>Document<\/option><option>Request<\/option><option>Report<\/option><option>Other<\/option><\/select><input id=\"amount\" type=\"number\" min=\"0\" placeholder=\"Amount RWF (optional)\"><\/div>\n<div class=\"row\"><input id=\"title\" placeholder=\"Subject\" required><\/div>\n<p style=\"margin:6px 0 4px;font-size:.9rem;color:#555\">2. Attach a document (choose one method)<\/p>\n<div class=\"row\" style=\"gap:10px;flex-wrap:wrap\"><label class=\"btn\" style=\"flex:0 0 auto;padding:9px 14px;cursor:pointer\">\ud83d\udcc1 Choose file from computer<input type=\"file\" id=\"file\" accept=\".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt,.csv\" hidden><\/label><button type=\"button\" class=\"btn\" id=\"pickInbox\" style=\"flex:0 0 auto;padding:9px 14px\">\ud83d\udce5 Pick from received / Inbox<\/button><span id=\"fname\" style=\"font-size:.85rem;color:#444;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\"><\/span><\/div>\n<div class=\"row\" id=\"inboxPickRow\" hidden><select id=\"inboxPick\" aria-label=\"Select a received item\" style=\"flex:1\"><option value=\"\">— Select a received document —<\/option><\/select><\/div>\n<div class=\"row\"><input id=\"link\" type=\"url\" placeholder=\"\ud83d\udd17 Paste a web link here (Google Drive, SharePoint, OneDrive\u2026)\"><\/div>\n<div class=\"row\"><textarea id=\"details\" rows=\"2\" placeholder=\"Description of what you are sending\"><\/textarea><\/div>\n<div class=\"row\" style=\"align-items:center;gap:14px;flex-wrap:wrap\"><label style=\"display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700\"><input type=\"checkbox\" id=\"alsoMail\" style=\"width:18px;height:18px\"> Also open email (Outlook / mail client)<\/label><button>Send \u279c<\/button><\/div><\/form>\n\n<form class=\"card noprint\" id=\"recv\"><h2>\ud83d\udce5 Describe what we receive<\/h2>\n<div class=\"row\"><input id=\"rfrom\" placeholder=\"Where does it come from? Write your comment here\" aria-label=\"Where it comes from (comment)\" required><\/div>\n<div class=\"row\"><select id=\"rtype\" aria-label=\"Type\"><option>Payment<\/option><option>Document<\/option><option>Letter<\/option><option>Request<\/option><option>Report<\/option><option>Item / Equipment<\/option><option>Other<\/option><\/select><input id=\"ramount\" type=\"number\" min=\"0\" placeholder=\"Amount RWF (optional)\"><\/div>\n<div class=\"row\"><input id=\"rtitle\" placeholder=\"Subject\" aria-label=\"Subject\" required><\/div>\n<div class=\"row\"><textarea id=\"rdetails\" rows=\"3\" placeholder=\"Description: what exactly did we receive?\" aria-label=\"Description\" required><\/textarea><button>Record as received \u2705<\/button><\/div><\/form>\n\n<div class=\"card list\"><h2>\ud83d\udccb Register<\/h2>\n<div class=\"row noprint\"><button class=\"blue on\" data-v=\"in\">Inbox<\/button><button class=\"blue\" data-v=\"out\">Sent<\/button><button class=\"blue\" data-v=\"all\">All offices<\/button><button class=\"blue\" data-v=\"arc\">Archived<\/button><input id=\"q\" placeholder=\"Search subject or reference\"><\/div>\n<div id=\"list\"><\/div><\/div>\n\n<div class=\"card\"><h2>\ud83d\udcca Full status report<\/h2>\n<p style=\"margin:4px 0 10px;font-size:.9rem;color:#555\">Click any office name below to open Send and select that office as the recipient.<\/p>\n<div class=\"scroll\" id=\"report\"><\/div>\n<div class=\"row noprint\"><button id=\"print\">\ud83d\udda8 Print<\/button><button id=\"share\">\ud83d\udce4 Share report<\/button><button id=\"csv\">\u2b07 Download Excel (CSV)<\/button><button id=\"backup\">\u2b07 Backup file<\/button><label class=\"btn\">\u2b06 Merge a file<input type=\"file\" id=\"merge\" accept=\".json\" hidden><\/label><\/div><\/div>\n<\/div>\n<\/main>\n\n<script>\n/* ===== To network all offices, paste your Firebase settings here (see instructions) ===== */\nconst FIREBASE = parent.ADEPR_FIREBASE || null;\n/* ======================================================================================= */\nconst OFFICES=[\"Senior Pastor\",\"Associate Senior Pastor\",\"Executive Director\",\"Audit\",\"Church and Community Transformation\",\"HTS Project\",\"Media and Evangelism\",\"Unity and Reconciliation\",\"Other Partners\",\"Finance and Projects\",\"Human Resources and Administration\",\"ICT Department\",\"Legal Department\",\"Planning and M&E\"];\nconst COLORS={Sent:\"#1562b5\",Received:\"#0d6b4f\",Returned:\"#a0391d\",Resent:\"#5b2a86\",Completed:\"#1f8a3b\",Archived:\"#5a6478\",Recalled:\"#8b3a3a\",Approved:\"#1a7a4c\",Cancelled:\"#9b2c2c\",Forwarded:\"#5b2a86\"};\nconst $=id=>document.getElementById(id);\nconst el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};\nconst get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};\nconst when=t=>new Date(t).toLocaleString(\"en-GB\",{timeZone:\"Africa/Kigali\",dateStyle:\"medium\",timeStyle:\"medium\"});\nlet items=[],view=\"in\",db=null,user=null;\ntry{items=JSON.parse(get(\"adeprCommand\"))||[]}catch(e){}\n\nconst status=x=>[...x.log].sort((a,b)=>a.at-b.at).filter(l=>l.a!==\"Comment\"&&l.a!==\"Edit\").pop().a;\nconst holder=x=>{const s=status(x);if(s===\"Returned\"||s===\"Recalled\"||s===\"Cancelled\")return x.from;return x.to;};\nconst entry=(a,note=\"\")=>({a,at:Date.now(),office:$(\"me\").value,by:(user?user.email+\" \u00b7 \":\"\")+($(\"who\").value.trim()||\"unnamed\"),note});\nconst say=t=>{$(\"msg\").textContent=t};\nconst store=()=>{if(!db&&!put(\"adeprCommand\",JSON.stringify(items)))say(\"This browser could not save. Download a backup file.\")};\n\nasync function create(x){if(db)await db.collection(\"command\").doc(x.id).set(x);else{items.unshift(x);store();draw()}}\nasync function act(x,a){\n  if(a===\"Remove\"){\n    if(!confirm(\"Remove this record permanently?\\n\"+x.ref+\" · \"+x.title))return;\n    try{\n      if(db)await db.collection(\"command\").doc(x.id).delete();\n      else{items=items.filter(i=>i.id!==x.id);store();draw()}\n      say(\"Removed: \"+x.ref);\n    }catch(e){say(\"Could not remove: \"+e.message)}\n    return;\n  }\n  if(a===\"Edit\"){\n    const nt=prompt(\"Edit Subject:\",x.title);if(nt===null)return;\n    const nd=prompt(\"Edit Description:\",x.details||\"\");if(nd===null)return;\n    const na=prompt(\"Edit Amount RWF (leave empty for none):\",x.amount||\"\");if(na===null)return;\n    const types=[\"Payment request\",\"Document\",\"Request\",\"Report\",\"Other\",\"Payment\",\"Letter\",\"Item / Equipment\"];\n    const nty=prompt(\"Edit Type (\"+types.join(\" / \")+\"):\",x.type);if(nty===null)return;\n    const nl=prompt(\"Edit Link (web link or leave as is):\",x.link&&!x.link.startsWith(\"data:\")&&!x.link.startsWith(\"FILE:\")?x.link:\"\");if(nl===null)return;\n    x.title=nt.trim()||x.title;x.details=nd.trim();x.amount=na.trim();x.type=nty.trim()||x.type;\n    if(nl.trim())x.link=nl.trim();\n    const l=entry(\"Edit\",\"Details updated\");\n    try{\n      if(db)await db.collection(\"command\").doc(x.id).update({title:x.title,details:x.details,amount:x.amount,type:x.type,link:x.link,log:firebase.firestore.FieldValue.arrayUnion(l)});\n      else{x.log.push(l);store();draw()}\n      say(\"Edited: \"+x.ref);\n    }catch(e){say(\"Could not save edit: \"+e.message)}\n    return;\n  }\n  let note=\"\";\n  if(a===\"Forwarded\"){\n    const offices=OFFICES.filter(o=>o!==$(\"me\").value&&o!==x.from);\n    const choice=prompt(\"Forward to which office?\\n\\n\"+offices.map((o,i)=>(i+1)+\". \"+o).join(\"\\n\")+\"\\n\\nType the number or the exact office name:\");\n    if(choice===null||!choice.trim())return;\n    let target=offices.find(o=>o.toLowerCase()===choice.trim().toLowerCase());\n    if(!target){const n=parseInt(choice,10);if(n>=1&&n<=offices.length)target=offices[n-1];}\n    if(!target){say(\"Office not found. Try again.\");return;}\n    const reason=prompt(\"Reason for forwarding to \"+target+\" (optional):\")||\"\";\n    const prevTo=x.to;\n    x.to=target;\n    const l=entry(\"Forwarded\",\"From \"+prevTo+\" → \"+target+(reason?\": \"+reason:\"\"));\n    try{\n      if(db)await db.collection(\"command\").doc(x.id).update({to:target,log:firebase.firestore.FieldValue.arrayUnion(l)});\n      else{x.log.push(l);store();draw()}\n      say(\"Forwarded to \"+target);\n    }catch(e){say(\"Could not forward: \"+e.message)}\n    return;\n  }\n  if(a===\"Comment\"||a===\"Returned\"||a===\"Resent\"||a===\"Recall\"||a===\"Approved\"||a===\"Cancelled\"){note=prompt(a===\"Comment\"?\"Write your comment\":a+\": add a reason or note (optional)\");if(note===null)return;if(a===\"Comment\"&&!note.trim())return}\n  const l=entry(a,note.trim());\n  try{\n    if(db)await db.collection(\"command\").doc(x.id).update({log:firebase.firestore.FieldValue.arrayUnion(l)});\n    else{x.log.push(l);store();draw()}\n    say(a+\" recorded on \"+when(l.at));\n  }catch(e){say(\"Not saved: \"+e.message)}\n}\nconst proof=x=>`ADEPR CHURCH - STATUS PROOF\\n${x.ref}: ${x.title}\\n${x.type}${x.amount?\" \u00b7 \"+x.amount+\" RWF\":\"\"}\\nDescription: ${x.details||\"-\"}\\nFrom: ${x.from}\\nTo: ${x.to}\\nStatus: ${status(x)}\\n`+[...x.log].sort((a,b)=>a.at-b.at).map(l=>`\u2022 ${when(l.at)} ${l.a} - ${l.office} (${l.by})${l.note?\": \"+l.note:\"\"}`).join(\"\\n\")+`\\nIssued: ${when(Date.now())}`;\nasync function share(text){\n  try{if(navigator.share)return await navigator.share({text})}catch(e){if(e.name===\"AbortError\")return}\n  open(\"https://wa.me/?text=\"+encodeURIComponent(text),\"_blank\",\"noopener\");\n}\nfunction card(x){\n  const s=status(x),me=$(\"me\").value,mine=holder(x)===me,sender=x.from===me;\n  const c=el(\"div\",{className:\"item\"});c.style.setProperty(\"--c\",COLORS[s]);\n  const can=[];\n  if(s!==\"Archived\"&&s!==\"Recalled\"&&s!==\"Cancelled\"){\n    if(mine&&!sender){\n      if(s===\"Sent\"||s===\"Resent\"||s===\"Forwarded\")can.push(\"Received\");\n      if(s===\"Received\"||s===\"Sent\"||s===\"Resent\"||s===\"Forwarded\")can.push(\"Approved\",\"Cancelled\",\"Forwarded\",\"Returned\");\n      can.push(\"Edit\",\"Remove\",\"Comment\");\n    } else {\n      if(mine&&(s===\"Sent\"||s===\"Resent\"))can.push(\"Received\");\n      if(mine&&!sender&&s!==\"Completed\"&&s!==\"Returned\")can.push(\"Returned\");\n      if(sender&&s===\"Returned\")can.push(\"Resent\");\n      if(sender&&(s===\"Sent\"||s===\"Resent\"||s===\"Received\"||s===\"Approved\"||s===\"Forwarded\"))can.push(\"Recall\");\n      if((mine||sender)&&s!==\"Completed\")can.push(\"Completed\");\n      can.push(\"Comment\");\n      if(mine||sender)can.push(\"Archived\");\n      if(mine||sender)can.push(\"Edit\",\"Remove\");\n    }\n  }\n  const print=el(\"button\",{type:\"button\",className:\"blue\",textContent:\"\ud83d\udda8 Print proof\",onclick:()=>{c.classList.add(\"print\");document.body.classList.add(\"one\");window.print()}});\n  c.append(el(\"span\",{className:\"tag\",textContent:s}),el(\"b\",{textContent:`  ${x.ref} \u00b7 ${x.title}`}),\n    el(\"div\",{textContent:`${x.type}${x.amount?\" \u00b7 \"+Number(x.amount).toLocaleString(\"en-GB\")+\" RWF\":\"\"} \u00b7 ${x.from===x.to?x.to:x.from+\" \u279c \"+x.to}`}),\n    el(\"div\",{textContent:x.details?\"Description: \"+x.details:\"\"}));\n  if(x.link){if(/^https?:\\/\\//i.test(x.link))c.append(el(\"a\",{href:x.link,target:\"_blank\",rel:\"noopener\",textContent:\"\ud83d\udcce Open document\"}));else if(x.link.startsWith(\"data:\")){const a=el(\"a\",{href:x.link,download:(x.title||\"document\").replace(/\\W+/g,\"_\"),textContent:\"\u2b07 Download attached document\"});c.append(a)}else if(x.link.startsWith(\"FILE:\"))c.append(el(\"div\",{textContent:\"\ud83d\udcce Attached file (share via WhatsApp/Outlook): \"+x.link.slice(5)}));}\n  c.append(el(\"div\",{className:\"log\"},...[...x.log].sort((a,b)=>a.at-b.at).map(l=>el(\"div\",{textContent:`${when(l.at)}: ${l.a} by ${l.office} (${l.by})${l.note?\" \u2013 \"+l.note:\"\"}`}))),\n    el(\"div\",{className:\"row noprint\"},...ACTIONS.map(([a,t])=>el(\"button\",{type:\"button\",textContent:t,disabled:!can.includes(a),onclick:()=>act(x,a)})),print,\n      el(\"button\",{type:\"button\",className:\"blue\",textContent:\"\ud83d\udce4 Share proof\",onclick:()=>share(proof(x))})));\n  return c;\n}\nconst ACTIONS=[[\"Received\",\"\u2705 Received\"],[\"Approved\",\"\u2705 Approve\"],[\"Cancelled\",\"\u274c Cancel\"],[\"Forwarded\",\"\u27a1\ufe0f Forward\"],[\"Returned\",\"\u21a9 Return\"],[\"Resent\",\"\ud83d\udd01 Resend\"],[\"Recall\",\"\u21a9\ufe0f Recall\"],[\"Comment\",\"\ud83d\udcac Comment\"],[\"Completed\",\"\ud83c\udfc1 Completed\"],[\"Archived\",\"\ud83d\uddc4 Archive\"],[\"Edit\",\"\u270f\ufe0f Edit\"],[\"Remove\",\"\ud83d\uddd1 Remove\"]];\nconst guide=()=>[el(\"p\",{textContent:\"Nothing here yet. These options become active on each item that arrives:\"}),\n  el(\"div\",{className:\"row noprint\"},...[...ACTIONS,[\"p\",\"\ud83d\udda8 Print proof\"],[\"s\",\"\ud83d\udce4 Share proof\"]].map(([,t])=>el(\"button\",{type:\"button\",textContent:t,disabled:true})))];\nfunction draw(){\n  const me=$(\"me\").value,q=$(\"q\").value.toLowerCase();\n  const related=x=>x.to===me||x.from===me;\n  const show=items.filter(x=>{const a=status(x)===\"Archived\";return view===\"arc\"?a&&related(x):!a&&(view===\"all\"||(view===\"in\"?holder(x)===me:x.from===me))})\n    .filter(x=>(x.ref+x.title).toLowerCase().includes(q)).sort((a,b)=>b.created-a.created);\n  $(\"list\").replaceChildren(...(show.length?show.map(card):guide()));\n  $(\"stats\").replaceChildren(...Object.keys(COLORS).map(s=>{const d=el(\"div\",{className:\"stat\"},el(\"b\",{textContent:items.filter(x=>status(x)===s).length}),s);d.style.setProperty(\"--c\",COLORS[s]);return d}));\n  $(\"report\").replaceChildren(el(\"table\",{},el(\"tr\",{},...[\"Office\",...Object.keys(COLORS),\"Total\"].map(h=>el(\"th\",{textContent:h}))),\n    ...OFFICES.map(o=>{const mine=items.filter(x=>holder(x)===o);const name=el(\"td\",{});const a=el(\"a\",{href:\"#\",textContent:o,title:\"Click to send a document to this office\",style:\"color:#0d4a9b;font-weight:700;text-decoration:underline;cursor:pointer\"});a.onclick=e=>{e.preventDefault();tab(true);$(\"to\").value=o;say(\"Ready to send to: \"+o);try{$(\"title\").focus()}catch(err){}};name.append(a);return el(\"tr\",{},name,...Object.keys(COLORS).map(s=>el(\"td\",{textContent:mine.filter(x=>status(x)===s).length})),el(\"td\",{textContent:mine.length}))})));\n}\nfunction download(name,text,type){const a=el(\"a\",{href:URL.createObjectURL(new Blob([text],{type})),download:name});a.click()}\n\nconst GROUPS=[[\"Senior Pastor's Office\",[\"Senior Pastor\",\"Audit\"]],[\"Associate Senior Pastor's Office\",[\"Associate Senior Pastor\",\"Church and Community Transformation\",\"HTS Project\",\"Media and Evangelism\",\"Unity and Reconciliation\",\"Other Partners\"]],[\"Executive Director's Office\",[\"Executive Director\",\"Finance and Projects\",\"Human Resources and Administration\",\"ICT Department\",\"Legal Department\",\"Planning and M&E\"]]];\nconst fill=(sel,prefix)=>GROUPS.forEach(([g,list])=>sel.append(el(\"optgroup\",{label:g},...list.map(o=>new Option(prefix+o,o)))));\nfill($(\"me\"),\"My office: \");$(\"to\").add(new Option(\"\ud83d\udce3 To: ALL internal offices\",\"*\"));fill($(\"to\"),\"To: \");\n$(\"me\").value=get(\"adeprOffice\")||OFFICES[2];$(\"who\").value=get(\"adeprWho\")||\"\";\n$(\"me\").onchange=()=>{put(\"adeprOffice\",$(\"me\").value);draw()};$(\"who\").onchange=()=>put(\"adeprWho\",$(\"who\").value);\n$(\"q\").oninput=draw;\n$(\"file\").onchange=e=>{const f=e.target.files[0];$(\"fname\").textContent=f?(f.name+(f.size>400000?\" (large – name only)\":\"\")):\"\";if(f&&!$(\"title\").value)$(\"title\").value=f.name.replace(/\\.[^.]+$/,\"\");$(\"inboxPickRow\").hidden=true;$(\"inboxPick\").value=\"\"};\nfunction fillInboxPick(){const me=$(\"me\").value,sel=$(\"inboxPick\");sel.innerHTML=\"<option value=\\\"\\\">— Select a received document —<\/option>\";const list=items.filter(x=>{const s=status(x);return (x.to===me||holder(x)===me)&&s!==\"Archived\"&&(x.link||x.title)}).sort((a,b)=>b.created-a.created).slice(0,40);list.forEach(x=>{const o=document.createElement(\"option\");o.value=x.id;o.textContent=(x.ref+\" · \"+x.title+(x.link?\" \ud83d\udcce\":\"\")).slice(0,90);sel.append(o)});return list.length}\n$(\"pickInbox\").onclick=()=>{if(!fillInboxPick()){say(\"No received items found in your Inbox yet.\");return}$(\"inboxPickRow\").hidden=false;$(\"file\").value=\"\";$(\"fname\").textContent=\"\"};\n$(\"inboxPick\").onchange=e=>{const id=e.target.value;if(!id)return;const x=items.find(i=>i.id===id);if(!x)return;$(\"title\").value=x.title||\"\";$(\"details\").value=(x.details||\"\")+(x.ref?\"\\n(Forwarded from \"+x.ref+\")\":\"\");$(\"link\").value=x.link||\"\";$(\"fname\").textContent=\"From: \"+x.ref+(x.link&&x.link.startsWith(\"FILE:\")?\" · \"+x.link.slice(5):x.link&&x.link.startsWith(\"data:\")?\" · attached file\":\"\");$(\"amount\").value=x.amount||\"\";$(\"type\").value=x.type||$(\"type\").value};\n$(\"recv\").onsubmit=async e=>{\n  e.preventDefault();\n  const text=$(\"rdetails\").value.trim();if(!text)return;\n  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),now=new Date(),me=$(\"me\").value;\n  const x={id,ref:\"ADP-\"+now.getFullYear()+\"-\"+id.slice(-5).toUpperCase(),created:now.getTime(),from:$(\"rfrom\").value.trim(),to:me,type:$(\"rtype\").value,title:$(\"rtitle\").value.trim(),details:text,link:\"\",amount:$(\"ramount\").value,log:[entry(\"Received\")]};\n  try{await create(x);say(x.ref+\" recorded on \"+when(x.created));e.target.reset();document.querySelector('[data-v=\"in\"]').click()}catch(err){say(\"Not saved: \"+err.message)}\n};\nfunction tab(sending){\n  $(\"send\").hidden=!sending;$(\"recv\").hidden=sending;document.querySelector(\".list\").hidden=sending;\n  $(\"tabOut\").classList.toggle(\"on\",sending);$(\"tabIn\").classList.toggle(\"on\",!sending);\n}\n$(\"tabIn\").onclick=()=>{tab(false);document.querySelector('[data-v=\"in\"]').click()};\n$(\"tabOut\").onclick=()=>tab(true);\ndocument.querySelectorAll(\"[data-v]\").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(\"[data-v]\").forEach(o=>o.classList.toggle(\"on\",o===b));draw()});\n$(\"send\").onsubmit=async e=>{\n  e.preventDefault();\n  if($(\"to\").value===$(\"me\").value)return say(\"Choose a different office to send to.\");\n  const targets=$(\"to\").value===\"*\"?OFFICES.filter(o=>o!==$(\"me\").value):[$(\"to\").value];\n  let link=$(\"link\").value.trim();\n  const file=$(\"file\").files[0];\n  if(file){\n    if(file.size>400000){link=\"FILE:\"+file.name;say(\"Large file noted by name only (share the real file via WhatsApp or Outlook).\")}\n    else{try{link=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}catch(err){return say(\"Could not read the file: \"+err.message)}}\n  }\n  const sent=[];\n  try{for(const to of targets){\n  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),now=new Date();\n  const x={id,ref:\"ADP-\"+now.getFullYear()+\"-\"+id.slice(-5).toUpperCase(),created:now.getTime(),from:$(\"me\").value,to,type:$(\"type\").value,title:$(\"title\").value.trim(),details:$(\"details\").value.trim(),link:link,amount:$(\"amount\").value,log:[entry(\"Sent\")]};\n  await create(x);sent.push(x)}\n  const msg=(sent.length>1?\"Sent to all \"+sent.length+\" offices\":sent[0].ref+\" sent\")+\" on \"+when(sent[0].created);say(msg);\n  if($(\"alsoMail\").checked){\n    const first=sent[0];\n    const body=[\"ADEPR Central Command\",\"\",first.ref+\" · \"+first.title,\"Type: \"+first.type+(first.amount?\" · \"+first.amount+\" RWF\":\"\"),\"From: \"+first.from+\"  →  To: \"+(targets.length>1?targets.length+\" offices\":first.to),\"\",\"Description:\",first.details||\"-\",\"\",first.link?(first.link.startsWith(\"data:\")?\"[Document is attached inside Central Command – open the register to download]\":first.link.startsWith(\"FILE:\")?\"File to attach manually: \"+first.link.slice(5):\"Document link: \"+first.link):\"No document link\",\"\",\"Recorded: \"+when(first.created)].join(\"\\n\");\n    const mail=\"mailto:?subject=\"+encodeURIComponent(\"[ADEPR] \"+first.title)+\"&body=\"+encodeURIComponent(body);\n    open(mail,\"_blank\");\n  }\n  e.target.reset();$(\"fname\").textContent=\"\";$(\"inboxPickRow\").hidden=true;$(\"inboxPick\").value=\"\";$(\"alsoMail\").checked=false;tab(false);document.querySelector('[data-v=\"out\"]').click()}catch(err){say(\"Not sent: \"+err.message)}\n};\naddEventListener(\"afterprint\",()=>{document.body.classList.remove(\"one\");document.querySelectorAll(\".print\").forEach(x=>x.classList.remove(\"print\"))});\n$(\"print\").onclick=()=>window.print();\n$(\"share\").onclick=()=>share(\"ADEPR STATUS REPORT \"+when(Date.now())+\"\\n\"+Object.keys(COLORS).map(s=>s+\": \"+items.filter(x=>status(x)===s).length).join(\"\\n\"));\n$(\"csv\").onclick=()=>{\n  const rows=[[\"Reference\",\"Subject\",\"Description\",\"Type\",\"Amount\",\"From\",\"To\",\"Status\",\"Date and time\",\"Action\",\"Office\",\"By\",\"Note\"]];\n  items.forEach(x=>x.log.forEach(l=>rows.push([x.ref,x.title,x.details,x.type,x.amount,x.from,x.to,status(x),when(l.at),l.a,l.office,l.by,l.note])));\n  download(\"adepr-register.csv\",\"\\ufeff\"+rows.map(r=>r.map(v=>`\"${String(v??\"\").replace(/^[=+\\-@]/,\"'$&\").replace(/\"/g,'\"\"')}\"`).join(\",\")).join(\"\\n\"),\"text/csv\");\n};\n$(\"backup\").onclick=()=>download(\"adepr-register.json\",JSON.stringify(items),\"application/json\");\n$(\"merge\").onchange=async e=>{\n  try{\n    const incoming=JSON.parse(await e.target.files[0].text());\n    if(!Array.isArray(incoming)||!incoming.every(x=>x.id&&Array.isArray(x.log)&&x.log.length&&x.log.every(l=>l.a===\"Comment\"||COLORS[l.a])))throw 0;\n    for(const n of incoming){\n      const old=items.find(x=>x.id===n.id);\n      if(!old){db?await create(n):items.push(n);continue}\n      const extra=n.log.filter(l=>!old.log.some(o=>o.at===l.at&&o.a===l.a&&o.office===l.office));\n      if(!extra.length)continue;\n      if(db)await db.collection(\"command\").doc(n.id).update({log:firebase.firestore.FieldValue.arrayUnion(...extra)});else old.log.push(...extra);\n    }\n    store();draw();say(\"File merged.\");\n  }catch(err){say(\"That file could not be merged.\")}\n  e.target.value=\"\";\n};\n\nfunction local(){$(\"mode\").textContent=\"Saved on this device only. Exchange backup files between offices.\";draw()}\nif(!FIREBASE)local();else{\n  $(\"app\").hidden=true;\n  const load=n=>new Promise((ok,no)=>document.head.append(el(\"script\",{src:`https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`,onload:ok,onerror:no})));\n  load(\"app\").then(()=>load(\"auth\")).then(()=>load(\"firestore\")).then(()=>{\n    firebase.initializeApp(FIREBASE);\n    let stop=null;\n    firebase.auth().onAuthStateChanged(u=>{\n      user=u;$(\"login\").hidden=!!u;$(\"app\").hidden=!u;\n      if(stop)stop();stop=null;items=[];\n      if(!u){$(\"mode\").textContent=\"Sign in to see the register.\";return}\n      db=firebase.firestore();\n      stop=db.collection(\"command\").onSnapshot(s=>{items=s.docs.map(d=>d.data());$(\"mode\").textContent=\"\ud83d\udfe2 Connected: all offices see the same register.\";draw()},e=>say(\"Network error: \"+e.message));\n    });\n    $(\"login\").onsubmit=e=>{e.preventDefault();firebase.auth().signInWithEmailAndPassword($(\"em\").value,$(\"pw\").value).catch(()=>{$(\"mode\").textContent=\"Sign in failed. Check your email and password.\"})};\n  }).catch(()=>{$(\"mode\").textContent=\"Could not reach the network. Check the internet and reload.\"});\n}\n<\/script>\n<\/body>\n<\/html>\n";
+const box=document.createElement("div");box.id="pilot";
+box.innerHTML='<button type="button" aria-expanded="false"><i aria-hidden="true">🧭</i>Central Command</button>';
+const home=document.getElementById("home");
+const wrap=home.querySelector(".wrap");wrap.before(box);
+const btn=box.querySelector("button");let frame=null;
+function build(){
+  frame=document.createElement("iframe");frame.title="Central Command";
+  frame.onload=()=>{
+    const d=frame.contentDocument;
+    const fit=()=>{if(!frame.hidden)frame.style.height=d.querySelector("main").offsetHeight+34+"px"};
+    new frame.contentWindow.ResizeObserver(fit).observe(d.querySelector("main"));fit();
+    /* work inside the panel counts as activity for the sign-in timer */
+    ["pointerdown","keydown","pointermove","wheel","touchstart"].forEach(t=>d.addEventListener(t,()=>dispatchEvent(new Event("pointerdown")),{passive:true}));
+  };
+  frame.srcdoc=APP;box.append(frame);
+}
+const set=open=>{if(open&&!frame)build();if(frame)frame.hidden=!open;btn.setAttribute("aria-expanded",open)};
+btn.onclick=()=>set(!frame||frame.hidden);
+window.openPilot=()=>{set(true);box.scrollIntoView({behavior:"smooth"})};
+})();
+</script>
+<script>
+
+
+
+<style>
+#officePanel{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(4,22,61,.85);backdrop-filter:blur(6px);padding:16px}
+#officePanel.show{display:flex !important}
+#officeBox{background:linear-gradient(160deg,#fffaf0,#f5edd8);border:5px solid #d4a62f;border-radius:22px;box-shadow:0 0 0 3px #fff1b8,0 20px 50px #0008;width:min(920px,96vw);max-height:90vh;overflow:auto;padding:20px 22px 24px;position:relative}
+#officeBox h2{font:700 1.7rem "Cormorant Garamond",Georgia,serif;color:#0a1f3d;margin:0 0 4px;text-align:center}
+#officeBox .sub{text-align:center;color:#555;font-size:.92rem;margin-bottom:14px}
+#officeClose{position:absolute;top:12px;right:14px;background:#0a1f3d;color:#fff1b8;border:2px solid #d4a62f;border-radius:50%;width:36px;height:36px;font:700 1.2rem sans-serif;cursor:pointer;line-height:32px;text-align:center;padding:0}
+#officeList{display:flex;flex-direction:column;gap:12px;min-height:80px}
+.officeItem{background:#fff;border-left:10px solid #1562b5;border-radius:12px;padding:12px 14px;box-shadow:0 4px 14px #0002}
+.officeItem .tag{display:inline-block;color:#fff;font-weight:800;font-size:.78rem;padding:2px 10px;border-radius:12px;margin-right:6px}
+.officeItem .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.officeItem .acts button{font:700 .8rem Mulish,sans-serif;cursor:pointer;border:2px solid #d4a62f;border-radius:20px;padding:6px 12px;background:linear-gradient(#fff6c8,#e5b93f);color:#04163d}
+.officeItem .acts button:hover{filter:brightness(1.08)}
+.officeEmpty{text-align:center;color:#666;padding:30px 10px;font-size:1.05rem}
+#officeWho{width:100%;max-width:280px;padding:8px 12px;border:2px solid #d4a62f;border-radius:10px;font:inherit;margin:0 auto 12px;display:block}
+.dept{cursor:pointer !important}
+</style>
+<div id="officePanel" role="dialog" aria-modal="true">
+  <div id="officeBox">
+    <button type="button" id="officeClose" aria-label="Close">&times;</button>
+    <h2 id="officeTitle">Office Inbox</h2>
+    <p class="sub" id="officeSub">Only documents sent to this office from Central Command</p>
+    <input id="officeWho" placeholder="Your name (for the log)" aria-label="Your name">
+    <div id="officeList"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var OFFICES=["Senior Pastor","Associate Senior Pastor","Executive Director","Audit","Church and Community Transformation","HTS Project","Media and Evangelism","Unity and Reconciliation","Other Partners","Finance and Projects","Human Resources and Administration","ICT Department","Legal Department","Planning and M&E"];
+  var COLORS={Sent:"#1562b5",Received:"#0d6b4f",Returned:"#a0391d",Resent:"#5b2a86",Completed:"#1f8a3b",Archived:"#5a6478",Recalled:"#8b3a3a",Approved:"#1a7a4c",Cancelled:"#9b2c2c",Forwarded:"#5b2a86"};
+  var panel=document.getElementById("officePanel");
+  var listEl=document.getElementById("officeList");
+  var titleEl=document.getElementById("officeTitle");
+  var subEl=document.getElementById("officeSub");
+  var whoEl=document.getElementById("officeWho");
+  var currentOffice="";
+
+  function getItems(){try{return JSON.parse(localStorage.getItem("adeprCommand"))||[]}catch(e){return []}}
+  function putItems(arr){try{localStorage.setItem("adeprCommand",JSON.stringify(arr));return true}catch(e){return false}}
+  function when(t){return new Date(t).toLocaleString("en-GB",{timeZone:"Africa/Kigali",dateStyle:"medium",timeStyle:"short"})}
+  function status(x){var logs=(x.log||[]).slice().sort(function(a,b){return a.at-b.at}).filter(function(l){return l.a!=="Comment"&&l.a!=="Edit"});return logs.length?logs[logs.length-1].a:"Sent"}
+  function holder(x){var s=status(x);if(s==="Returned"||s==="Recalled"||s==="Cancelled")return x.from;return x.to}
+
+  function save(x,action,note){
+    var items=getItems();
+    var i=-1;
+    for(var k=0;k<items.length;k++){if(items[k].id===x.id){i=k;break}}
+    if(i<0)return;
+    var entry={a:action,at:Date.now(),office:currentOffice,by:(whoEl.value.trim()||"unnamed"),note:note||""};
+    items[i].log=items[i].log||[];
+    items[i].log.push(entry);
+    if(action==="Forwarded"&&x.to){items[i].to=x.to}
+    if(action==="Edit"){items[i].title=x.title;items[i].details=x.details;items[i].amount=x.amount}
+    putItems(items);
+    draw();
+  }
+
+  function draw(){
+    var all=getItems();
+    var items=all.filter(function(x){
+      var s=status(x);
+      if(s==="Archived"||s==="Recalled"||s==="Cancelled")return false;
+      return holder(x)===currentOffice || x.to===currentOffice;
+    }).sort(function(a,b){return b.created-a.created});
+
+    titleEl.textContent=currentOffice;
+    subEl.textContent=items.length?(items.length+" document(s) for this office"):"No documents sent to this office yet";
+
+    if(!items.length){
+      listEl.innerHTML='<div class="officeEmpty">Nothing here yet.<br>When someone sends a document to <b>'+currentOffice+'</b> from Central Command, it will appear in this box.</div>';
+      return;
+    }
+
+    listEl.innerHTML="";
+    items.forEach(function(x){
+      var s=status(x);
+      var div=document.createElement("div");
+      div.className="officeItem";
+      div.style.borderLeftColor=COLORS[s]||"#1562b5";
+      var html='<span class="tag" style="background:'+(COLORS[s]||"#1562b5")+'">'+s+'</span> <b>'+x.ref+' &middot; '+x.title+'</b>';
+      html+='<div style="margin-top:4px">'+(x.type||"")+(x.amount?" &middot; "+Number(x.amount).toLocaleString("en-GB")+" RWF":"")+" &middot; From: "+x.from+"</div>";
+      if(x.details)html+='<div style="margin-top:4px;color:#444">Description: '+x.details+"</div>";
+      if(x.link){
+        if(/^https?:\/\//i.test(x.link))html+='<div style="margin-top:6px"><a href="'+x.link+'" target="_blank" rel="noopener">Open document</a></div>';
+        else if(x.link.indexOf("data:")===0)html+='<div style="margin-top:6px"><a href="'+x.link+'" download>Download attached document</a></div>';
+        else if(x.link.indexOf("FILE:")===0)html+='<div style="margin-top:6px">File: '+x.link.slice(5)+' (share via WhatsApp/Outlook)</div>';
+      }
+      html+='<div class="acts"></div>';
+      div.innerHTML=html;
+      var acts=div.querySelector(".acts");
+      [["Approved","Approve"],["Cancelled","Cancel"],["Forwarded","Forward"],["Returned","Return"],["Edit","Edit"],["Remove","Remove"]].forEach(function(pair){
+        var b=document.createElement("button");
+        b.type="button";
+        b.textContent=pair[1];
+        b.addEventListener("click",function(){doAction(x,pair[0])});
+        acts.appendChild(b);
+      });
+      listEl.appendChild(div);
+    });
+  }
+
+  function doAction(x,action){
+    if(action==="Remove"){
+      if(!confirm("Remove this record permanently?\n"+x.ref+" - "+x.title))return;
+      putItems(getItems().filter(function(i){return i.id!==x.id}));
+      draw();
+      return;
+    }
+    if(action==="Edit"){
+      var nt=prompt("Edit Subject:",x.title);if(nt===null)return;
+      var nd=prompt("Edit Description:",x.details||"");if(nd===null)return;
+      var na=prompt("Edit Amount RWF:",x.amount||"");if(na===null)return;
+      x.title=nt.trim()||x.title;
+      x.details=nd.trim();
+      x.amount=na.trim();
+      save(x,"Edit","Details updated");
+      return;
+    }
+    if(action==="Forwarded"){
+      var others=OFFICES.filter(function(o){return o!==currentOffice});
+      var msg="Forward to which office?\n\n"+others.map(function(o,i){return (i+1)+". "+o}).join("\n")+"\n\nType the number or the office name:";
+      var choice=prompt(msg);
+      if(choice===null||!choice.trim())return;
+      var target=others.filter(function(o){return o.toLowerCase()===choice.trim().toLowerCase()})[0];
+      if(!target){var n=parseInt(choice,10);if(n>=1&&n<=others.length)target=others[n-1]}
+      if(!target){alert("Office not found.");return}
+      var reason=prompt("Reason for forwarding to "+target+" (optional):")||"";
+      x.to=target;
+      save(x,"Forwarded","From "+currentOffice+" -> "+target+(reason?": "+reason:""));
+      return;
+    }
+    var note=prompt(action+": add a reason or note (optional)");
+    if(note===null)return;
+    save(x,action,note||"");
+  }
+
+  function openOffice(name){
+    currentOffice=name;
+    try{whoEl.value=localStorage.getItem("adeprWho")||""}catch(e){}
+    panel.classList.add("show");
+    draw();
+  }
+  function closeOffice(){panel.classList.remove("show")}
+
+  document.getElementById("officeClose").onclick=closeOffice;
+  panel.addEventListener("click",function(e){if(e.target===panel)closeOffice()});
+  whoEl.onchange=function(){try{localStorage.setItem("adeprWho",whoEl.value.trim())}catch(e){}};
+
+  function wireDepts(){
+    var nodes=document.querySelectorAll(".dept");
+    for(var i=0;i<nodes.length;i++){
+      (function(d){
+        d.style.cursor="pointer";
+        d.title="Open this office inbox";
+        d.addEventListener("click",function(ev){
+          ev.preventDefault();
+          ev.stopPropagation();
+          var name=(d.textContent||"").replace(/\s+/g," ").trim();
+          openOffice(name);
+        });
+      })(nodes[i]);
+    }
+  }
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",wireDepts);
+  } else {
+    wireDepts();
+  }
+  // also try again shortly in case content is injected late
+  setTimeout(wireDepts,500);
+})();
+</script>
+<script>requestAnimationFrame(()=>document.documentElement.classList.add("ready"));
+setTimeout(()=>document.documentElement.classList.add("ready"),300)</script>
 </body>
 </html>
