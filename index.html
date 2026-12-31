@@ -39384,5 +39384,183 @@ if(title&&list_){
 }
 })();
 </script>
+<style>
+/* realistic room: velvet curtains */
+html body .r-col,html body .h-drape.side,html body .h-drape.top{background:linear-gradient(180deg,#0006,#0000 18% 78%,#0008),repeating-linear-gradient(90deg,#03153a 0,#0a3474 7px,#1b63b8 14px,#4f94df 17px,#1658a8 21px,#082a62 29px,#03153a 36px)}
+html body .r-col{box-shadow:0 0 24px 6px #2a1a0566;border-block-color:#c99b2e}
+.r-col::after{content:"";position:absolute;left:0;right:0;top:56%;height:20px;background:linear-gradient(#6e4c0c,#fff1b8 35%,#d4a62f 60%,#6e4c0c);box-shadow:0 8px 12px #0009;border-radius:10px}
+</style>
+<script>
+(()=>{
+/* realistic room: plaster wall, moulded arches, lit sconces */
+const g=(id,c,h)=>`<linearGradient id="${id}" x2="${h?1:0}" y2="${h?0:1}">${c.map((s,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${s}"/>`).join("")}</linearGradient>`;
+const arch="M28 334V128C28 62 74 30 130 30S232 62 232 128V334Z",inner="M44 320V132C44 76 82 48 130 48S216 76 216 132V320Z";
+const wall=`<svg xmlns="http://www.w3.org/2000/svg" width="260" height="360" viewBox="0 0 260 360"><defs>${g("w",["#fdf6e4","#f1e2bd"])}${g("g",["#7a5510","#fff2b8","#c9992e","#8a6212","#f6dc85"],1)}${g("n",["#e6d3a6","#fbf2da","#f4e6c4"])}<radialGradient id="l"><stop stop-color="#ffd978" stop-opacity=".85"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .15 0 0 0 .22 0"/></filter></defs>
+<rect width="260" height="360" fill="url(#w)"/>
+<path d="${arch}" fill="#5a3d0c" opacity=".28" transform="translate(5 7)"/>
+<path d="${arch}" fill="#fffaf0" stroke="url(#g)" stroke-width="6"/>
+<path d="${inner}" fill="url(#n)" stroke="url(#g)" stroke-width="2.5"/>
+<path d="M47 318V133C47 79 84 52 130 52" fill="none" stroke="#7a5510" stroke-opacity=".3" stroke-width="7"/>
+<path d="M213 318V133C213 82 180 54 134 51" fill="none" stroke="#fff" stroke-width="3"/>
+<circle cx="130" cy="158" r="62" fill="url(#l)"/>
+<path d="M130 188q-4 20 0 30q4-10 0-30M106 172q4 22 24 20q20 2 24-20" fill="none" stroke="url(#g)" stroke-width="4"/>
+<g fill="#fffdf4" stroke="#c9992e"><path d="M102 150h8v22h-8zM126 156h8v28h-8zM150 150h8v22h-8z"/></g>
+<g fill="#ffb52e"><ellipse cx="106" cy="143" rx="3.5" ry="7"/><ellipse cx="130" cy="149" rx="3.5" ry="7"/><ellipse cx="154" cy="143" rx="3.5" ry="7"/></g>
+<path d="M118 22h24l-6 18h-12z" fill="url(#g)"/>
+<rect width="10" height="360" fill="url(#g)"/><rect x="10" width="7" height="360" fill="#5a3d0c" opacity=".18"/>
+<rect width="260" height="360" filter="url(#p)"/></svg>`;
+const u=`url("data:image/svg+xml,${encodeURIComponent(wall)}")`;
+const st=document.createElement("style");
+st.textContent=`html body .home{background:linear-gradient(#2a1a0526,#0000 14% 82%,#2a1a0533),${u} top center/260px 360px}
+html body section:not(.home){background:linear-gradient(#fffaf099,#fffaf066),${u} top center/260px 360px}`;
+document.body.append(st);
+
+/* salon floor grain and carpet pile */
+const s=document.querySelector(".r-salon svg");if(!s)return;
+const noise=(id,f,col,a)=>`<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 ${col[0]} 0 0 0 0 ${col[1]} 0 0 0 0 ${col[2]} ${a} 0 0 0 -.2"/><feComposite in2="SourceGraphic" operator="in"/></filter>`;
+s.insertAdjacentHTML("afterbegin",`<defs>${noise("rxW",".012 .28",[.2,.09,.02],1.4)}${noise("rxC",".9",[0,0,.08],.9)}${noise("rxP",".7",[.4,.3,.1],.55)}${g("rxR",["#ffffff","#ffffff"])}</defs>`);
+const over=(el,f)=>{if(!el)return;const c=el.cloneNode();c.setAttribute("filter",`url(#${f})`);c.removeAttribute("stroke");el.after(c)};
+over(s.querySelector('rect[fill="url(#rsW)"]'),"rxP");
+over(s.querySelector('rect[fill="url(#rsF)"]'),"rxW");
+over(s.querySelector('path[fill="#0b356f"]'),"rxC");
+over(s.querySelector('path[fill="#dbe7f7"]'),"rxC");
+})();
+</script>
+<style>
+/* grand hall header */
+html body>nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:18px 16px;padding:118px max(90px,calc(50% - 540px)) 40px;border-bottom:14px ridge #d4a62f;box-shadow:0 14px 26px #0007}
+html body>nav>b{flex:0 0 min(100%,480px);margin:0 calc(50% - 240px) 26px;justify-content:center;font-size:clamp(1.5rem,3vw,2.4rem);padding:10px 34px 10px 18px;box-shadow:0 0 0 5px #d4a62f,0 0 0 8px #fff1b8,0 0 60px 18px #ffd35a99,0 18px 26px #0007;z-index:2}
+html body>nav>b .logo{height:84px}
+html body>nav a{position:relative;z-index:2;width:150px;height:104px;padding:14px 16px!important;font-size:.9rem;box-shadow:0 14px 18px -4px #000a}
+
+html body .h-drape.top{height:92px;border:0;-webkit-mask:none;mask:none;filter:drop-shadow(0 10px 8px #0008);background:center top/260px 92px repeat-x}
+html body .h-drape.side{width:72px}
+.h-lux{position:absolute;top:0;width:150px;height:230px;pointer-events:none;z-index:1;filter:drop-shadow(0 0 22px #ffc94d);}
+.h-lux.l{left:14%}.h-lux.r{right:14%}
+
+@media(max-width:900px){.h-lux{display:none}html body>nav{padding:80px 34px 24px;gap:12px}html body>nav>b{flex-basis:auto;margin:0 auto 10px}html body>nav>b .logo{height:56px}html body>nav a{width:128px;height:94px;font-size:.8rem}html body .h-drape.side{width:26px}}
+
+</style>
+<script>
+(()=>{
+const nav=document.querySelector("body>nav");if(!nav)return;
+const url=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const gold=(id,h)=>`<linearGradient id="${id}" x2="${h?1:0}" y2="${h?0:1}"><stop stop-color="#7a5510"/><stop offset=".3" stop-color="#fff2b8"/><stop offset=".65" stop-color="#c9992e"/><stop offset="1" stop-color="#7a5510"/></linearGradient>`;
+/* hall with marble columns, arches and shining floor */
+const col=x=>`<rect x="${x}" y="52" width="46" height="268" fill="url(#m)"/>${[10,20,30,38].map(d=>`<path d="M${x+d} 70V292" stroke="#a88f5c" stroke-opacity=".45" stroke-width="3"/>`).join("")}<path d="M${x-10} 40h66l-6 18h-54zM${x-6} 294h58l8 26h-74z" fill="url(#g)"/>`;
+const hall=`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="380" viewBox="0 0 420 380"><defs>${gold("g")}<linearGradient id="m" x2="1" y2="0"><stop stop-color="#b9a272"/><stop offset=".35" stop-color="#fffdf4"/><stop offset="1" stop-color="#a68d58"/></linearGradient><radialGradient id="s" cx=".5" cy=".3" r=".8"><stop stop-color="#fffdf2"/><stop offset=".6" stop-color="#f3e2b6"/><stop offset="1" stop-color="#c8a96a"/></radialGradient></defs><rect width="420" height="380" fill="url(#s)"/><path d="M70 320V170C70 70 350 70 350 170V320" fill="#fff8e4" fill-opacity=".6" stroke="url(#g)" stroke-width="9"/><path d="M92 320V176C92 96 328 96 328 176V320" fill="none" stroke="#b8933f" stroke-width="2"/><rect width="420" height="40" fill="url(#g)"/>${col(12)}${col(362)}<rect y="320" width="420" height="60" fill="#d9c391"/><path d="M0 320H420" stroke="url(#g)" stroke-width="8"/><path d="M210 320L60 380M210 320L360 380M210 320V380M0 346H420" stroke="#8a6a2a" stroke-opacity=".5"/></svg>`;
+nav.style.setProperty("background",`${url(hall)} top center/420px 100% repeat-x`,"important");
+/* velvet swags with gold fringe */
+let fr="";for(let x=6;x<260;x+=7){const t=x/260,y=(1-t)*(1-t)*28+2*t*(1-t)*96+t*t*28;fr+=`<path d="M${x} ${y}v12" stroke="#e8bc48" stroke-width="3"/>`}
+const swag=`<svg xmlns="http://www.w3.org/2000/svg" width="260" height="92"><defs>${gold("g")}<linearGradient id="v" x2="0" y2="1"><stop stop-color="#03153a"/><stop offset=".55" stop-color="#1b63b8"/><stop offset="1" stop-color="#062455"/></linearGradient></defs><path d="M0 0H260V28Q130 164 0 28Z" fill="url(#v)"/><path d="M0 14Q130 112 260 14M0 4Q130 70 260 4" fill="none" stroke="#5a9ce4" stroke-opacity=".6" stroke-width="5"/>${fr}<path d="M0 28Q130 164 260 28" fill="none" stroke="url(#g)" stroke-width="5"/><rect width="260" height="9" fill="url(#g)"/><circle cy="28" r="12" fill="url(#g)"/><circle cx="260" cy="28" r="12" fill="url(#g)"/></svg>`;
+const top=nav.querySelector(".h-drape.top");if(top)top.style.backgroundImage=url(swag);
+/* two crystal chandeliers */
+let c=`<defs>${gold("cg",1)}</defs><path d="M75 0V150" stroke="url(#cg)" stroke-width="5"/>`;
+[[94,30],[128,52],[160,66]].forEach(([y,w])=>{c+=`<path d="M${75-w} ${y}Q75 ${y+36} ${75+w} ${y}" fill="none" stroke="url(#cg)" stroke-width="5"/>`;
+for(let x=-w;x<=w;x+=w/3){const b=y+18*(1-(x/w)**2),X=75+x;c+=`<rect x="${X-3}" y="${b-20}" width="6" height="18" fill="#fffdf4"/><ellipse cx="${X}" cy="${b-26}" rx="4" ry="8" fill="#ffc23d"/><path d="M${X} ${b}v12l5 8-5 11-5-11 5-8" fill="#fff" fill-opacity=".9" stroke="#b9d8f5"/>`}});
+["l","r"].forEach(s=>nav.insertAdjacentHTML("beforeend",`<svg class="h-lux ${s}" viewBox="0 0 150 220" aria-hidden="true">${c}<circle cx="75" cy="198" r="13" fill="#eaf6ff" stroke="#c9992e" stroke-width="3"/></svg>`));
+})();
+</script>
+<style>
+/* real rooms to the bottom */
+.office,html body .pair>*{box-shadow:0 2px 0 #fff inset,0 10px 14px #3a250866,0 34px 50px -8px #2a1a05aa!important}
+</style>
+<script>
+(()=>{
+const url=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const gold=`<linearGradient id="g" x2="0" y2="1"><stop stop-color="#7a5510"/><stop offset=".3" stop-color="#fff2b8"/><stop offset=".65" stop-color="#c9992e"/><stop offset="1" stop-color="#6e4c0c"/></linearGradient>`;
+const grain=(f,a)=>`<filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .04 0 0 0 ${a} 0"/></filter>`;
+/* crown moulding */
+let d="";for(let x=4;x<120;x+=20)d+=`<rect x="${x}" y="30" width="12" height="10" fill="url(#g)"/>`;
+const crown=`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="48"><defs>${gold}</defs><rect width="120" height="16" fill="url(#g)"/><rect y="16" width="120" height="14" fill="#fff8e4"/>${d}<rect y="40" width="120" height="8" fill="#3a2508" opacity=".22"/></svg>`;
+/* wood wainscot and polished floor */
+let fl=`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="190"><defs>${gold}${grain(".015 .3",".5")}<linearGradient id="w" x2="0" y2="1"><stop stop-color="#8a5326"/><stop offset="1" stop-color="#4a2a10"/></linearGradient><linearGradient id="f" x2="0" y2="1"><stop stop-color="#5a3414"/><stop offset=".5" stop-color="#b57c42"/><stop offset="1" stop-color="#7a4a20"/></linearGradient></defs><rect width="240" height="110" fill="url(#w)"/>`;
+for(const x of [14,134])fl+=`<rect x="${x}" y="24" width="92" height="66" fill="none" stroke="#2c1705" stroke-width="6"/><rect x="${x+5}" y="29" width="82" height="56" fill="none" stroke="url(#g)" stroke-width="3"/>`;
+fl+=`<rect width="240" height="11" fill="url(#g)"/><rect y="104" width="240" height="10" fill="url(#g)"/><rect y="114" width="240" height="76" fill="url(#f)"/><path d="M0 132H240M0 154H240M0 178H240M60 114V132M180 132V154M100 154V178M20 178V190" stroke="#2c1705" stroke-opacity=".6"/><rect y="114" width="240" height="9" fill="#000" opacity=".3"/><rect width="240" height="190" filter="url(#n)"/></svg>`;
+const st=document.createElement("style");
+const wall=getComputedStyle(document.querySelector("body>section:not(.home),section:not(.home)")||document.body).backgroundImage;
+const tile=(wall.match(/url\("data:image\/svg\+xml[^"]*"\)/)||[])[0];
+st.textContent=`html body section:not(.home){padding-top:96px;padding-bottom:240px;background:${url(crown)} top left/120px 48px repeat-x,linear-gradient(90deg,#3a250866,#0000 9% 91%,#3a250866),radial-gradient(ellipse 60% 45% at 50% 20%,#fff3c455,#0000),${tile?tile+" top center/260px 360px,":""}#f1e2bd}
+html body section:not(.home)::after{display:block;content:"";position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:190px;transform:none;z-index:0;background:${url(fl)} bottom center/240px 190px repeat-x}
+html body footer{background:${url(crown)} top left/120px 48px repeat-x,repeating-linear-gradient(90deg,#03153a 0,#0a3474 8px,#1b63b8 16px,#0a2e66 26px,#03153a 40px);color:#fff4cc;padding-top:64px;padding-bottom:40px;text-shadow:0 2px 4px #000}`;
+document.body.append(st);
+})();
+</script>
+<style>
+/* partner cards: logos and flowers */
+html body .partners .partner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;padding:30px 20px 44px;overflow:visible}
+.p-logo{width:112px;height:112px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff 55%,#eee4c8);border:6px solid #d4a62f;box-shadow:0 0 0 3px #fff1b8,0 0 30px #ffd35a99,0 12px 18px #0008;color:#07285c;font:700 2.2rem "Cormorant Garamond",serif}
+.p-logo img{max-width:70%;max-height:70%;object-fit:contain}
+.p-fl{position:absolute;width:104px;height:104px;pointer-events:none;filter:drop-shadow(0 6px 5px #0008)}
+.p-fl.a{top:-30px;left:-30px}.p-fl.b{right:-30px;bottom:-30px;rotate:180deg}
+html body .partners .chip{display:flex;align-items:center;gap:10px;justify-content:center;width:min(100%,250px)}
+.chip img{width:28px;height:28px;border-radius:50%;background:#fff;padding:2px}
+</style>
+<script>
+(()=>{
+const petals=(x,y,r,a,b)=>[0,72,144,216,288].map(t=>`<ellipse cx="${x}" cy="${y-r*.6}" rx="${r*.55}" ry="${r*.7}" fill="${a}" stroke="${b}" transform="rotate(${t} ${x} ${y})"/>`).join("")+[0,72,144,216,288].map(t=>`<ellipse cx="${x}" cy="${y-r*.3}" rx="${r*.3}" ry="${r*.38}" fill="${b}" opacity=".55" transform="rotate(${t+36} ${x} ${y})"/>`).join("")+`<circle cx="${x}" cy="${y}" r="${r*.24}" fill="#ffd23f" stroke="#a86f00" stroke-width="2"/>`;
+const leaf=(x,y,t)=>`<path d="M${x} ${y}q16-16 36 0q-20 16-36 0" fill="#2f8a52" stroke="#14532d" transform="rotate(${t} ${x} ${y})"/>`;
+const art=leaf(48,42,-10)+leaf(42,48,100)+leaf(50,50,45)+petals(36,36,25,"#e8476f","#a51443")+petals(76,23,15,"#fff4f7","#e79ab0")+petals(23,76,16,"#ffb3c7","#d4557c");
+const flower=c=>`<svg class="p-fl ${c}" viewBox="0 0 104 104" aria-hidden="true">${art}</svg>`;
+/* logo: your own file in logos/ first, then the organisation's website icon, then initials */
+const load=(img,list,fail)=>{const next=()=>{const s=list.shift();s?img.src=s:fail()};img.onerror=next;next()};
+const sources=a=>{const host=new URL(a.href).hostname,key=host.replace(/^www\./,"").split(".")[0];return[`logos/${key}.png`,`https://www.google.com/s2/favicons?sz=128&domain=${host}`]};
+document.querySelectorAll(".partners .partner").forEach(card=>{
+  if(card.matches("a")){
+    const m=document.createElement("span"),img=new Image(),name=card.querySelector("h3").textContent;
+    m.className="p-logo";img.alt=name+" logo";m.append(img);card.prepend(m);
+    load(img,sources(card),()=>m.textContent=name[0]);
+  }
+  card.insertAdjacentHTML("beforeend",flower("a")+flower("b"));
+});
+document.querySelectorAll(".partners .chip[href]").forEach(a=>{const img=new Image();img.alt="";a.prepend(img);load(img,sources(a),()=>img.remove())});
+})();
+</script>
+<style>
+/* jewelled department medallions */
+html body .depts .dept>span{position:relative;isolation:isolate;width:96px;height:96px;margin:14px 0 18px;overflow:visible;background:radial-gradient(circle at 34% 26%,#fff 0 6%,#fff3c0 24%,#eabf4a 62%,#8a6212);border:3px solid #fff6c8;box-shadow:inset 0 -8px 14px #7a551088,inset 0 6px 10px #fff,0 10px 18px #000a}
+html body .depts .dept>span svg.ic{position:relative;z-index:2;width:52px;height:52px;stroke:var(--j);stroke-width:2;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 2px #0006)}
+html body .depts .dept>span svg.jw{position:absolute;left:-32px;top:-32px;width:154px;height:154px;margin:0;fill:initial;stroke:none;z-index:-1;pointer-events:none}
+
+
+
+
+
+
+</style>
+<script>
+(()=>{
+const around=(n,f)=>[...Array(n)].map((_,i)=>f(i*360/n,i)).join("");
+const rot=a=>`transform="rotate(${a} 77 77)"`;
+const bloom=(x,y,c)=>around(5,a=>`<ellipse cx="${x}" cy="${y-6}" rx="4.5" ry="6" fill="${c}" stroke="#7a1230" stroke-width=".6" transform="rotate(${a} ${x} ${y})"/>`)+`<circle cx="${x}" cy="${y}" r="3.2" fill="#ffd23f"/>`;
+const leaf=a=>`<path d="M77 14q9-8 18-1q-9 8-18 1" fill="#4fb06c" stroke="#14532d" ${rot(a)}/>`;
+document.querySelectorAll(".depts .dept>span").forEach((s,i)=>{
+  if(!s.querySelector("svg.ic"))return;
+  const gem=["#ff5c7a","#3fd28a","#c58bff","#4fb4ff","#ffa04d"][i%5];
+  const art=`<g class="rays">${around(24,(a,k)=>`<path d="M74 ${k%2?14:2}L77 ${k%2?8:-2}L80 ${k%2?14:2}L78 30H76Z" fill="#ffe27a" opacity="${k%2?.6:.95}" ${rot(a)}/>`)}</g>
+  ${around(14,a=>`<ellipse cx="77" cy="19" rx="11" ry="15" fill="#e9bb45" stroke="#fff3bd" stroke-width="1.5" ${rot(a)}/>`)}
+  <circle cx="77" cy="77" r="57" fill="#8a6212" stroke="#fff1b8" stroke-width="2"/>
+  ${around(16,a=>`<circle cx="77" cy="24" r="3.6" fill="${gem}" stroke="#fff" stroke-width="1" ${rot(a)}/>`)}
+  `;
+  s.insertAdjacentHTML("beforeend",`<svg class="jw" viewBox="0 0 154 154" aria-hidden="true">${art}</svg>`);
+});
+})();
+</script>
+<style>
+/* opening a department */
+html body .depts .dept{cursor:pointer}
+html body .depts .dept:hover>span{box-shadow:0 0 0 6px #fff1b866,0 0 46px 14px #ffd35a,inset 0 0 18px #fff}
+.d-open{position:fixed;z-index:2147483000;width:96px;height:96px;margin:-48px;border-radius:50%;pointer-events:none;border:4px solid #fff1b8;background:radial-gradient(circle,#fff 0,#ffe07acc 35%,#ffd35a00 70%);box-shadow:0 0 40px 12px #ffd35a;animation:dopen .9s ease-out forwards}
+@keyframes dopen{from{transform:scale(.6);opacity:1}to{transform:scale(7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.d-open{display:none}}
+</style>
+<script>
+document.addEventListener("click",e=>{
+  const d=e.target.closest(".depts .dept");if(!d)return;
+  const r=d.querySelector(":scope>span").getBoundingClientRect(),f=document.createElement("i");
+  f.className="d-open";f.style.left=r.left+r.width/2+"px";f.style.top=r.top+r.height/2+"px";
+  document.body.append(f);setTimeout(()=>f.remove(),900);
+},true);
+</script>
 </body>
 </html>
