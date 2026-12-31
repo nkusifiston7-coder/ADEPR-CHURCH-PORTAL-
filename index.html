@@ -39035,6 +39035,25 @@ new MutationObserver(()=>{
 }).observe(panel,{childList:true,subtree:true});
 })();
 </script>
+<style id="books-even">
+html body #bible .pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px 28px!important;max-width:980px!important;margin:0 auto!important;align-items:start!important}
+html body #bible .pair>div{display:contents}
+html body #bible .pair>div>p,html body #bible .pair>div>.tools{grid-column:1/-1;justify-self:center;flex-wrap:wrap;justify-content:center}
+html body #bible .pair>div>.tools:last-child{grid-row:5}
+html body #bible .pair>div>article.book,html body #bible #songbook{grid-row:4;width:100%!important;max-width:none!important;height:480px!important;min-height:0!important;margin:0!important;box-sizing:border-box!important}
+html body #bible .pair>div>article.book{grid-column:1;display:flex;flex-direction:column}
+html body #bible #verses{flex:1;min-height:0;max-height:none!important}
+html body #bible #songbook{grid-column:2;align-self:start;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto;padding:22px 26px!important}
+html body #bible #songbook::before{flex:none;transform:scale(.85);margin-block:0!important}
+html body #bible #songbook .btn{flex:none;margin:5px 0!important;max-width:290px}
+html body #bible #songbook h3{margin:6px 0!important;font-size:1.5rem!important}
+html body #bible #songbook p{margin:4px 0 8px!important;font-size:1rem!important}
+@media(max-width:700px){html body #bible .pair{grid-template-columns:minmax(0,1fr)!important}html body #bible #songbook{grid-column:1;grid-row:6}}
+html body #songbook .note{display:none!important}
+html body #songbook,html body #songbook *,html body #songbook::before,html body #songbook::after{animation:none!important;transition:none!important;transform:none!important}
+html body #songbook .lyre{transform:none!important}
+html body #bible #verses{columns:auto!important;overflow-x:hidden!important;overflow-y:auto!important}
+</style>
 <!-- Payroll Studio (HR and Administration) -->
 <style>
 body.ps-open>:not(#ps){display:none!important}
