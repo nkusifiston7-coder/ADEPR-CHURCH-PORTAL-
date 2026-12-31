@@ -39581,7 +39581,7 @@ document.addEventListener("click",e=>{
 #fpStudioFrame{flex:1;border:0;width:100%;background:#070b14}
 /* Button injected inside the office panel, below Inbox area */
 #fpInsideBtn{
-  display:none;width:100%;max-width:420px;margin:18px auto 8px;
+  display:none;width:100%;max-width:480px;margin:28px auto 16px;
   font:700 .95rem Mulish,sans-serif;border:3px solid #d4a62f;border-radius:14px;
   padding:14px 18px;background:linear-gradient(135deg,#0a1f3d,#1562b5);color:#fff1b8;
   cursor:pointer;box-shadow:0 6px 18px #0004;text-align:center;
@@ -39663,36 +39663,17 @@ document.addEventListener("click",e=>{
       return;
     }
 
-    // Find a good insertion point: after the Inbox / tabs area
+    // Place UNDER EVERYTHING — always at the bottom of the office box
     var box = document.getElementById("officeBox") || panel.querySelector("#officeBox") || panel.firstElementChild;
     if(!box){ BTN.style.display = "none"; return; }
 
-    // Prefer placing after the tabs or the "Inbox" button row
-    var tabs = box.querySelector(".oTabs") || box.querySelector("[class*='Tab']");
-    var inboxBtn = Array.prototype.slice.call(box.querySelectorAll("button")).find(function(b){
-      return /Inbox/i.test(b.textContent||"");
-    });
-    var anchor = null;
-    if(inboxBtn && inboxBtn.parentElement){
-      anchor = inboxBtn.parentElement;
-    } else if(tabs){
-      anchor = tabs;
-    }
-
-    if(BTN.parentElement !== box){
-      if(anchor && anchor.parentElement === box){
-        anchor.after(BTN);
-      } else {
-        // Fallback: insert near the top of the content area, after the who/name field
-        var who = document.getElementById("officeWho");
-        if(who && who.parentElement){
-          who.parentElement.after(BTN);
-        } else {
-          box.appendChild(BTN);
-        }
-      }
+    // Always move to the very end so it sits under all existing content
+    if(BTN.parentElement !== box || box.lastElementChild !== BTN){
+      box.appendChild(BTN);
     }
     BTN.style.display = "block";
+    BTN.style.marginTop = "24px";
+    BTN.style.marginBottom = "12px";
   }
 
   // Observe panel open/close and content changes
