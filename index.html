@@ -40114,5 +40114,122 @@ label();document.body.append(b);show();
 })();
 </script>
 <!-- SWITCH USER: end -->
+<style>
+#fin{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:#f3f6fa;color:#0f1c2e;font:15px/1.4 system-ui,sans-serif}
+#fin *{box-sizing:border-box}
+#fin header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#071830;color:#fff;border-bottom:4px solid #f0c14b;position:sticky;top:0;z-index:2}
+#fin h2{font:700 1.2rem Georgia,serif;margin:0 auto 0 0;color:#ffe08a}
+#fin button{width:auto;margin:0;border:1px solid #143a6b;background:#fff;color:#143a6b;border-radius:6px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+#fin button.on,#fin .go{background:#f0c14b;border-color:#f0c14b;color:#071830}
+#fin main{padding:16px;max-width:1150px;margin:auto}
+#fin form,#fin .bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;align-items:end}
+#fin label{display:grid;gap:3px;font-weight:600;font-size:.85rem}
+#fin input,#fin select{width:100%;margin:0;padding:8px;border:1px solid #aab8cc;border-radius:6px;background:#fff;color:#0f1c2e}
+#fin .scroll{overflow-x:auto;margin-bottom:14px}
+#fin table{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums;font-size:.85rem}
+#fin th,#fin td{border:1px solid #cbd5e3;padding:6px;text-align:right;white-space:nowrap}
+#fin th{background:#143a6b;color:#fff}#fin td:first-child{text-align:left}#fin tfoot td,#fin .sub td{background:#fff3cf;font-weight:700}
+#fin .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#fin .reg{border-top:4px solid #143a6b;background:#fff;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+#fin .reg h4{grid-column:1/-1;margin:0}
+#fin .reg button{text-align:left;font-size:.8rem}
+#fin .reg button small{display:block;font-weight:400}
+#fin .s1{background:#fde2e0}#fin .s2{background:#fff0bf}#fin .s3{background:#d7f0df}
+#fin .flow{display:flex;height:16px;margin:6px 0 14px}#fin .flow i{display:block}
+@media print{body:has(#fin[open])>*:not(#fin){display:none!important}#fin{position:static;height:auto;max-height:none}#fin header,#fin .bar{display:none}#fin th{color:#000;background:#eee}}
+</style>
+<dialog id="fin"><header><h2>Finance and Projects: offerings studio</h2><nav id="fnav" style="all:unset;display:flex;gap:6px;flex-wrap:wrap"></nav><button id="fx">Close</button></header><main id="fm"></main></dialog>
+<script>
+(()=>{
+const REG={"Northern":["Burera","Gakenke","Gicumbi","Musanze","Rulindo"],"Western":["Karongi","Ngororero","Nyabihu","Nyamasheke","Rubavu","Rusizi","Rutsiro"],"Kigali City":["Gasabo","Kicukiro","Nyarugenge"],"Eastern":["Bugesera","Gatsibo","Kayonza","Kirehe","Ngoma","Nyagatare","Rwamagana"],"Southern":["Gisagara","Huye","Kamonyi","Muhanga","Nyamagabe","Nyanza","Nyaruguru","Ruhango"]};
+const KEY="adepr_fin_v1",LV=["Parish","Region","Headquarters"],$=s=>document.querySelector("#fin "+s),dlg=document.getElementById("fin");
+const fresh=()=>({rec:[],rates:Object.fromEntries(LV.map(l=>[l,{dep:89,a:69,e:50}])),acc:["69% salary account","31% MEQ account","50% ECODIM (STP) account"]});
+let db=fresh(),broken=false;
+try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch{broken=true}
+const save=()=>{if(broken)return alert("Saved data could not be read, so nothing is being overwritten."),false;try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{alert("Could not save. Check browser storage.");return false}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),n=v=>Math.round(v).toLocaleString("en-US"),sum=a=>a.reduce((x,y)=>x+y,0);
+const today=()=>{const d=new Date;return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function calc(c,e,r){const d=c*r.dep/100,a=Math.round(d*r.a/100),b=Math.round(d)-a,s=Math.round(e*r.e/100);return{c,e,d:a+b,x:[a,b,s],exp:a+b+s,keep:c-a-b,ekeep:e-s}}
+const paid=r=>[0,1,2].map(i=>sum(r.dp.map(p=>p.x[i])));
+const full=r=>{const k=calc(r.c,r.e,r.rt),p=paid(r);return{...k,paid:sum(p),due:k.x.map((v,i)=>v-p[i]),diff:sum(p)-k.exp}};
+const status=rs=>!rs.length?0:rs.every(r=>full(r).due.every(v=>v<=0))?3:rs.some(r=>r.dp.length)?2:1;
+let tab="Board",per="Monthly",at=today(),freg="",flev="",pick="";
+function range(){const d=new Date(at+"T00:00Z"),y=d.getUTCFullYear(),m=d.getUTCMonth(),U=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10),q=m-m%3,w=d.getUTCDate()-(d.getUTCDay()+6)%7;
+return{Daily:[at,at],Weekly:[U(y,m,w),U(y,m,w+6)],Monthly:[U(y,m,1),U(y,m+1,0)],Quarterly:[U(y,q,1),U(y,q+3,0)],Yearly:[U(y,0,1),U(y,11,31)]}[per]}
+const inRange=()=>{const[a,b]=range();return db.rec.filter(r=>r.date>=a&&r.date<=b&&(!freg||r.reg===freg)&&(!flev||r.lv===flev))};
+const opt=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
+const filters=()=>`<div class="bar"><label>Period<select data-f="per">${opt(["Daily","Weekly","Monthly","Quarterly","Yearly"],per)}</select></label><label>Any date in the period<input type="date" data-f="at" value="${at}"></label><label>Region<select data-f="freg"><option value="">All regions</option>${opt(Object.keys(REG),freg)}</select></label><label>Level<select data-f="flev"><option value="">All levels</option>${opt(LV,flev)}</select></label></div><p>${range().join(" to ")}</p>`;
+const table=(h,rows,foot)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${h.length}">No records yet. Record a collection first.</td></tr>`}</tbody>${foot?`<tfoot>${foot}</tfoot>`:""}</table></div>`;
+const H=["Unit","100% offerings","Kept","89% share","69%","31%","ECODIM","ECODIM 50%","To deposit","Deposited","Difference"];
+const vals=rs=>{const k=rs.map(full),t=f=>sum(k.map(f));return[t(x=>x.c),t(x=>x.keep),t(x=>x.d),t(x=>x.x[0]),t(x=>x.x[1]),t(x=>x.e),t(x=>x.x[2]),t(x=>x.exp),t(x=>x.paid),t(x=>x.diff)]};
+const row=(l,rs,c="")=>`<tr class="${c}"><td>${l}</td>${vals(rs).map(v=>`<td>${n(v)}</td>`).join("")}</tr>`;
+const view={
+Board(){const rs=inRange(),v=vals(rs);return filters()+`<h3>RWF ${n(v[0])} collected, ${n(v[7]-v[8])} still to deposit</h3><div class="flow">${[[v[3],"#143a6b"],[v[4],"#2b6cb0"],[v[1],"#f0c14b"]].map(([x,c])=>`<i style="width:${v[0]?x/v[0]*100:0}%;background:${c}"></i>`).join("")}</div><p>Parishes: white has no record, red is not deposited, yellow is partly deposited, green is complete.</p><div class="map">${Object.entries(REG).filter(([g])=>!freg||g===freg).map(([g,ps])=>`<div class="reg"><h4>${g}</h4>${ps.map(p=>{const q=rs.filter(r=>r.lv==="Parish"&&r.unit===p);return`<button class="s${status(q)}" data-p="${p}">${p}<small>${n(sum(q.map(r=>r.c)))}</small></button>`}).join("")}</div>`).join("")}</div>`},
+Collect(){return`<form id="fc"><label>Date<input type="date" name="date" value="${today()}" required></label><label>Level<select name="lv">${opt(LV,"Parish")}</select></label><label>Parish or office<select name="unit">${Object.entries(REG).map(([g,ps])=>`<optgroup label="${g}">${opt(ps,pick)}</optgroup>`).join("")}</select></label><label>Offerings 100% (RWF)<input type="number" name="c" min="0" step="1" required></label><label>ECODIM, Sunday school (RWF)<input type="number" name="e" min="0" step="1" value="0" required></label><label>Recorded by<input name="by" required></label><button class="go">Save collection</button></form><div id="pv"></div><h3>Latest collections</h3>`+table(["Date","Unit","Offerings","ECODIM","To deposit","Recorded by",""],db.rec.slice(-15).reverse().map(r=>`<tr><td>${r.date}</td><td>${r.unit}</td><td>${n(r.c)}</td><td>${n(r.e)}</td><td>${n(full(r).exp)}</td><td>${esc(r.by)}</td><td><button data-del="${r.id}">Delete</button></td></tr>`).join(""))},
+Deposit(){const open=db.rec.filter(r=>full(r).due.some(v=>v>0));return(open.length?`<form id="fd"><label>Collection awaiting deposit<select name="id">${open.map(r=>`<option value="${r.id}">${r.date} ${r.unit}: ${n(sum(full(r).due.map(v=>Math.max(v,0))))} due</option>`).join("")}</select></label><label>Deposit date<input type="date" name="date" value="${today()}" required></label><label>Bank slip number<input name="slip" required></label>${db.acc.map((a,i)=>`<label>${esc(a)}<input type="number" min="0" step="1" name="x${i}" required></label>`).join("")}<button class="go">Save deposit</button></form>`:"<p>Nothing is waiting for deposit.</p>")+`<h3>Bank deposits</h3>`+table(["Date","Unit","Slip",...db.acc.map(esc),"Total"],db.rec.flatMap(r=>r.dp.map(p=>({...p,u:r.unit}))).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr><td>${p.date}</td><td>${p.u}</td><td>${esc(p.slip)}</td>${p.x.map(v=>`<td>${n(v)}</td>`).join("")}<td>${n(sum(p.x))}</td></tr>`).join(""))},
+Reports(){const rs=inRange();let body="";for(const g of [...Object.keys(REG),"Head office"]){const q=rs.filter(r=>r.reg===g);if(!q.length)continue;const u=[...new Set(q.map(r=>r.unit))].sort();body+=u.map(x=>row(x,q.filter(r=>r.unit===x))).join("")+row(g+" total",q,"sub")}
+return filters()+`<div class="bar"><button data-a="csv">Download for Excel (CSV)</button><button data-a="print">Print report</button></div><h3>ADEPR Church: ${per.toLowerCase()} consolidated offerings report</h3>`+table(H,body,rs.length?row("Grand total",rs):"")+`<p>Deposits are counted against the date of their collection.</p><p>Prepared by: ______________ &nbsp; Verified by: ______________</p>`},
+Settings(){return`<form id="fs">${LV.map(l=>[["dep","deposited % of offerings"],["a","salary % of that share (rest is MEQ)"],["e","ECODIM % to head office"]].map(([k,t])=>`<label>${l}: ${t}<input type="number" min="0" max="100" step="0.01" name="${l}.${k}" value="${db.rates[l][k]}" required></label>`).join("")).join("")}${db.acc.map((a,i)=>`<label>Bank account ${i+1} name<input name="acc${i}" value="${esc(a)}" required></label>`).join("")}<button class="go">Save settings</button></form><p>New rates apply to new records only.</p><div class="bar"><button data-a="backup">Download backup</button><label>Restore a backup<input type="file" id="rs" accept=".json"></label></div>`}};
+function draw(){$("#fnav").innerHTML=Object.keys(view).map(t=>`<button data-t="${t}" class="${t===tab?"on":""}">${t}</button>`).join("");$("#fm").innerHTML=view[tab]();if(tab==="Collect")preview();if(tab==="Deposit")fill()}
+function preview(){const f=$("#fc"),r=f.lv.value,k=calc(+f.c.value,+f.e.value,db.rates[r]);f.unit.disabled=r==="Headquarters";$("#pv").innerHTML=table(["Split","Amount (RWF)"],db.acc.map((a,i)=>`<tr><td>${esc(a)}</td><td>${n(k.x[i])}</td></tr>`).join("")+`<tr><td>Offerings kept at this level</td><td>${n(k.keep)}</td></tr><tr><td>ECODIM kept</td><td>${n(k.ekeep)}</td></tr>`,`<tr><td>Total to deposit</td><td>${n(k.exp)}</td></tr>`);
+const u=f.unit;if(u.dataset.l!==r){u.dataset.l=r;u.innerHTML=r==="Parish"?Object.entries(REG).map(([g,ps])=>`<optgroup label="${g}">${opt(ps,pick)}</optgroup>`).join(""):r==="Region"?opt(Object.keys(REG)):"<option>Headquarters</option>"}}
+function fill(){const f=$("#fd");if(!f)return;const k=full(db.rec.find(r=>r.id==f.id.value));k.due.forEach((v,i)=>f["x"+i].value=Math.max(v,0))}
+function file(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;a.click()}
+dlg.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
+if(b.id==="fx")return dlg.close();if(d.t){tab=d.t;draw()}
+if(d.p){pick=d.p;tab="Collect";draw()}
+if(d.del&&confirm("Delete this collection and its deposits?")){db.rec=db.rec.filter(r=>r.id!=d.del);save();draw()}
+if(d.a==="print")print();
+if(d.a==="backup")file("adepr-finance-backup-"+today()+".json",JSON.stringify(db));
+if(d.a==="csv")file(`adepr-${per}-${range()[0]}.csv`,"\ufeff"+[...$("table").rows].map(r=>[...r.cells].map(c=>'"'+c.textContent.replace(/,/g,"")+'"').join(",")).join("\n"))});
+dlg.addEventListener("input",ev=>{if(ev.target.closest("#fc"))preview()});
+dlg.addEventListener("change",ev=>{const t=ev.target,k=t.dataset.f;
+if(k){if(k==="per")per=t.value;if(k==="at")at=t.value||today();if(k==="freg")freg=t.value;if(k==="flev")flev=t.value;draw()}
+if(t.name==="id")fill();
+if(t.id==="rs"&&t.files[0])t.files[0].text().then(s=>{const j=JSON.parse(s);if(!Array.isArray(j.rec)||!j.rates||!j.acc)throw 0;if(confirm("Replace all data with this backup?")){db=j;broken=false;save();draw()}}).catch(()=>alert("This is not a finance backup file."))});
+dlg.addEventListener("submit",ev=>{ev.preventDefault();const f=ev.target,v=Object.fromEntries(new FormData(f));
+if(f.id==="fc"){const unit=f.unit.value,reg=v.lv==="Headquarters"?"Head office":v.lv==="Region"?unit:Object.keys(REG).find(g=>REG[g].includes(unit));
+if(db.rec.some(r=>r.date===v.date&&r.unit===unit&&r.lv===v.lv)&&!confirm("This unit already has a record on this date. Save another?"))return;
+db.rec.push({id:Date.now(),date:v.date,lv:v.lv,unit,reg,c:+v.c,e:+v.e,by:v.by,rt:{...db.rates[v.lv]},dp:[]});at=v.date}
+if(f.id==="fd"){const r=db.rec.find(r=>r.id==v.id),x=[+v.x0,+v.x1,+v.x2];if(!sum(x))return alert("Enter an amount.");if(x.some((a,i)=>a>Math.max(full(r).due[i],0))&&!confirm("This is more than the amount due. Save anyway?"))return;r.dp.push({date:v.date,slip:v.slip,x})}
+if(f.id==="fs"){for(const l of LV)for(const k of["dep","a","e"])db.rates[l][k]=+v[l+"."+k];db.acc=[v.acc0,v.acc1,v.acc2]}
+if(save())draw()});
+const openFin=()=>{draw();dlg.showModal()};
+/* Finance and Projects hall: lives only inside that department */
+const panel=document.getElementById("officeBox"),title=document.getElementById("officeTitle");
+if(panel&&title){
+const st=document.createElement("style");st.textContent=`
+#finHall{display:none;margin:22px 0;padding:22px 16px;border:3px solid #d4a62f;border-radius:28px;background:radial-gradient(circle at 50% 0,#2563b8,#0a2a66 45%,#04122e);box-shadow:inset 0 0 0 6px #04122e,inset 0 0 0 7px #f0c14b88,0 18px 40px #04122e55;text-align:center}
+.fin-hall #finHall{display:block}
+.fin-hall #fpInsideBtn,.fin-hall #hopeInsideBtn,.fin-hall #opTools>h3,.fin-hall #opTools>p,.fin-hall #opTools>.opGrid{display:none!important}
+#finHall h3{margin:6px 0 14px;color:#ffe9a3;font:700 1.7rem "Cormorant Garamond",Georgia,serif}
+#finHall .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:20px}
+#finHall button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 12px 16px;border:3px solid #d4a62f;border-radius:110px 110px 18px 18px;background:linear-gradient(#17559f,#082257);color:#fff4cc;font:800 1rem Mulish,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#finHall button i{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;font-style:normal;font-size:2.2rem;background:radial-gradient(circle at 35% 30%,#fffbe0,#e8c55c 55%,#a87e1e);box-shadow:0 0 0 4px #fff1b8,0 0 24px #ffd35a99}
+#finHall button small{font-weight:600;color:#dbe8ff}
+#finHall .apps button{border-radius:18px;padding:14px 10px}
+#finHall .apps i{width:52px;height:52px;font-size:1.5rem}
+#finHall button:hover,#finHall button:focus-visible{transform:translateY(-6px);box-shadow:0 0 0 4px #fff1b8,0 0 30px #ffd35a}
+@media(prefers-reduced-motion:reduce){#finHall button{transition:none}}`;
+document.head.append(st);
+const hall=document.createElement("div");hall.id="finHall";
+const press=id=>()=>document.getElementById(id)?.click();
+const form=name=>()=>{const c=[...panel.querySelectorAll("#opTools .opCard")].find(b=>b.textContent.startsWith(name));if(c)c.click()};
+const add=(heading,cls,items)=>{const h=document.createElement("h3"),row=document.createElement("div");h.textContent=heading;row.className="row "+cls;
+for(const[icon,name,note,go]of items){const b=document.createElement("button");b.type="button";b.innerHTML=`<i aria-hidden="true">${icon}</i>${name}<small>${note}</small>`;b.onclick=go;row.append(b)}hall.append(h,row)};
+add("Finance studios","studios",[["💰","Offerings studio","Collect, deposit and consolidate",openFin],["📊","Isesengura AI Studio","Analyse tenders and payment reports",press("fpInsideBtn")],["🤝","HOPE Report Studio","Consolidate and compare months",press("hopeInsideBtn")]]);
+add("Everyday apps","apps",[["🧮","Budget builder","Add up a budget line by line",form("Budget builder")],["🧾","Payment request","Prepare a request for payment",form("Payment request")],["📁","Project proposal","Outline a project",form("Project proposal")]]);
+document.getElementById("officeList").after(hall);
+const sync=()=>panel.classList.toggle("fin-hall",title.textContent.trim()==="Finance and Projects");
+new MutationObserver(sync).observe(title,{childList:true,characterData:true,subtree:true});sync()}
+})();
+</script>
+<style id="speed-fix">
+/* full-screen apps cover the page completely, so it need not be drawn meanwhile */
+body:has(#officePanel.show,#pcS,#fin[open],#fpStudioOverlay.open,#hopeStudioOverlay.open)>:is(section,nav,footer,header,.h-drape,.r-col){visibility:hidden}
+#officePanel.show,body dialog[open]{visibility:visible}
+/* page animations wait while an app is open, then carry on */
+body:has(dialog[open],#officePanel.show,#pcS,#fpStudioOverlay.open,#hopeStudioOverlay.open)>:is(section,nav,footer,header,.h-drape,.r-col),body:has(dialog[open],#officePanel.show,#pcS,#fpStudioOverlay.open,#hopeStudioOverlay.open)>:is(section,nav,footer,header,.h-drape,.r-col) *{animation-play-state:paused!important}
+</style>
 </body>
 </html>
