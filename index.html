@@ -40560,5 +40560,32 @@ setInterval(()=>{const p=document.getElementById('officePanel'),box=document.get
 <style>html.frOpen body>:not(#frs){display:none!important}</style>
 <style>html body #gate .g-logo::after{animation:turn 12s linear infinite!important}</style>
 <script>(()=>{const show=()=>requestAnimationFrame(()=>document.documentElement.classList.add("ready"));document.readyState=="loading"?addEventListener("DOMContentLoaded",()=>setTimeout(show,60)):show()})()</script>
+<!-- Finance and Projects: arranged studio hall -->
+<style>
+#officeBox.fpOn>#finHall,#officeBox.fpOn>.fpOld{display:none!important}
+#fpHub{box-sizing:border-box;width:min(1040px,94%);margin:18px auto;padding:22px;border-radius:26px;background:linear-gradient(160deg,#071a3d,#0d3270);border:3px solid #d4a62f;box-shadow:0 14px 40px #0008;position:relative;z-index:2;text-align:left}
+#fpHub h3{margin:16px 0 10px;color:#ffe28a;font:700 1.35rem "Cormorant Garamond",Georgia,serif;border-bottom:1px solid #d4a62f66;padding-bottom:4px}
+#fpHub .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#fpHub .g button{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:18px;border:2px solid #ffffff40;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 16px #0007;transition:transform .2s,box-shadow .2s}
+#fpHub .g button:hover,#fpHub .g button:focus-visible{transform:translateY(-4px);box-shadow:0 12px 26px #000a,0 0 0 3px #ffd35a}
+#fpHub i{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:normal 1.7rem sans-serif;background:radial-gradient(circle at 35% 30%,#fffbe0,#e5b93f)}
+#fpHub b{display:block;font-size:1.05rem}#fpHub small{opacity:.9}
+</style>
+<script>(()=>{
+const HALL=[["Reports and consolidation",[["Fund Report Studio","📘","Compassion projects: regions, trial balance","#1f6fb2","#0b2a55"],["HOPE Report Studio","🤝","Consolidate and compare months","#1e7a4c","#0d3d2a"],["Isesengura AI Studio","📊","Analyse tenders and payment reports","#6a3fb5","#2c1a5c"]]],
+["Offerings and collections",[["Offerings studio","💰","Collect, deposit and consolidate","#a8750c","#543600"]]],
+["Planning and requests",[["Payment request","🧾","Prepare a request for payment","#a8443a","#53201b"]]]];
+const source=(box,name)=>[...box.querySelectorAll("#finHall button,:scope>button")].find(b=>b.textContent.includes(name));
+setInterval(()=>{const box=document.getElementById("officeBox"),t=document.getElementById("officeTitle");if(!box)return;
+ let hub=document.getElementById("fpHub");
+ if(!t||!/Finance and Projects/i.test(t.textContent)||!box.querySelector("#finHall")){hub?.remove();box.classList.remove("fpOn");return}
+ box.querySelectorAll(":scope>button").forEach(b=>{if(/Fund Report Studio|Isesengura|HOPE/.test(b.textContent))b.classList.add("fpOld")});
+ if(!hub){hub=document.createElement("div");hub.id="fpHub";
+  hub.innerHTML=HALL.map(([h,items])=>`<h3>${h}</h3><div class="g">${items.map(([n,i,d,a,b])=>`<button type="button" data-n="${n}" style="--a:${a};--b:${b}"><i>${i}</i><span><b>${n}</b><small>${d}</small></span></button>`).join("")}</div>`).join("");
+  hub.onclick=e=>{const c=e.target.closest("button[data-n]");if(!c)return;const o=source(box,c.dataset.n==="Fund Report Studio"?"Fund Report":c.dataset.n);if(!o)return;o.click();
+   if(/Budget|Payment|proposal/.test(c.dataset.n))setTimeout(()=>document.getElementById("opForm")?.scrollIntoView({behavior:"smooth",block:"center"}),150)};
+  box.append(hub)}
+ for(let e=hub.nextElementSibling;e;e=e.nextElementSibling)if(e.offsetParent&&getComputedStyle(e).position!=="fixed"){box.append(hub);break}
+ box.classList.add("fpOn")},500)})();</script>
 </body>
 </html>
