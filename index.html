@@ -39904,5 +39904,215 @@ document.addEventListener("click",e=>{
 </script>
 
 
+<!-- THREE LEVELS: start -->
+<style>
+#lvTag{position:fixed;left:12px;bottom:12px;z-index:2147481000;padding:8px 14px;border:2px solid #f0c14b;border-radius:30px;background:#0b2850;color:#fff;font:800 .85rem Mulish,sans-serif}
+body:not([data-level="1"]) #pilot iframe{display:none!important}
+.lv-b{cursor:pointer}
+#who{position:fixed;inset:0;z-index:2147482000;display:none;overflow:auto;padding:24px 14px;background:radial-gradient(circle at 50% 0,#1562b5,#04163d 60%,#020a1d);font-family:Mulish,sans-serif;color:#fff;text-align:center}
+#who.on{display:flex}
+#who .in{margin:auto;width:min(760px,100%)}
+#who h2{margin:0;font:700 2.6rem/1.1 "Cormorant Garamond",Georgia,serif;color:#ffe08a}
+#who p{margin:6px 0 22px;color:#bfe6ff}
+#who .doors{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+#who .door3{flex:1 1 200px;max-width:240px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 14px;border:6px solid #d4a62f;border-radius:130px 130px 18px 18px;background:linear-gradient(#fffaf0,#ffe9a8);color:#07285c;font:800 1rem Mulish,sans-serif;cursor:pointer;box-shadow:0 0 0 3px #fff1b8,0 14px 30px #0008;transition:translate .2s,box-shadow .2s}
+#who .door3:hover,#who .door3:focus-visible{translate:0 -6px;box-shadow:0 0 0 3px #fff,0 0 34px #ffd35a}
+#who .door3 i{font:normal 3.4rem sans-serif}
+#who .door3 b{font:700 1.7rem "Cormorant Garamond",Georgia,serif}
+#who .door3 small{font-weight:600}
+#who .door3:disabled{cursor:not-allowed;background:linear-gradient(#25406b,#122443);color:#a9bbd6;border-color:#6d6140;box-shadow:none;translate:none}
+@media(prefers-reduced-motion:reduce){#who .door3{transition:none}}
+body:not([data-level="1"]) :is(#pilot,a[href="#pilot"],.lv-cc){display:none!important}
+#gate #lvGuest{margin-top:8px;background:#fff;color:#071830}
+</style>
+<script>
+(()=>{
+/* EDIT THIS: Top Management email addresses, in small letters */
+const TOP=['seniorpastor@adepr.rw','associatepastor@adepr.rw','executivedirector@adepr.rw'];
+const NAMES={1:'Top Management',2:'Staff',3:'Guest'};
+const GUEST_OK=['Home','News','Album','Bibliya','Library'];
+let level=3,pending=0;
+let base=3;
+try{level=+sessionStorage.getItem('adeprLevel')||3;base=+sessionStorage.getItem('adeprBase')||level}catch(e){}
+const tag=document.createElement('button');tag.type='button';tag.id='lvTag';tag.className='lv-b';
+const who=document.createElement('div');who.id='who';who.setAttribute('role','dialog');who.setAttribute('aria-modal','true');who.setAttribute('aria-label','Who are you?');
+who.innerHTML='<div class="in"><h2>Uri nde? / Who are you?</h2><p>Murakaza neza. Choose your door.</p><div class="doors"></div></div>';
+document.body.append(who);
+/* level, icon, name, where it leads */
+const DOORS=[[1,'👑','Top Management','Central Command'],[2,'💼','Staff','Offices and departments'],[3,'🕊','Guest','Radio, TV, Bible, Library']];
+function askPass(){
+  let f=who.querySelector('#lvPass');
+  if(!f){
+    f=document.createElement('form');f.id='lvPass';f.style.marginTop='18px';
+    f.innerHTML='<input type="password" aria-label="Top Management password" placeholder="Password" autocomplete="off" style="padding:11px 16px;border:3px solid #d4a62f;border-radius:30px;font-size:1rem"> <button style="padding:11px 20px;border:0;border-radius:30px;background:#ffe08a;color:#07285c;font-weight:800;cursor:pointer">Open / Fungura</button><p role="alert"></p>';
+    f.onsubmit=e=>{
+      e.preventDefault();
+      if(f.querySelector('input').value.trim()!=='Amen'){f.querySelector('p').textContent='Wrong password. Try again.';return}
+      f.remove();apply(1);welcome();
+    };
+    who.querySelector('.doors').after(f);
+  }
+  f.querySelector('input').focus();
+}
+function welcome(){
+  who.querySelector('#lvPass')?.remove();
+  const box=who.querySelector('.doors');box.textContent='';
+  for(const [n,icon,name,to] of DOORS){
+    const b=document.createElement('button');b.type='button';b.className='door3';const ask=n===1&&base===2;b.disabled=n<base&&!ask;
+    b.innerHTML=`<i>${n<base?'🔒':icon}</i><b>${name}</b><small>${ask?'Tap and enter password':to}</small>`;
+    b.onclick=()=>{
+      if(n<base){askPass();return}
+      apply(n,true);
+      document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+      who.classList.remove('on');
+      if(n===1)window.openPilot?.();
+      else document.getElementById(n===2?'offices':'tvLive')?.scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    box.append(b);
+  }
+  who.classList.add('on');box.querySelector('button:not(:disabled)').focus();
+}
+tag.onclick=welcome;
+const out=document.createElement('button');out.type='button';out.id='lvOut';out.textContent='Sign out / Sohoka';
+out.style.cssText='margin-top:22px;padding:10px 20px;border:2px solid #fff1b8;border-radius:30px;background:transparent;color:#fff;font-weight:800;cursor:pointer';
+out.onclick=()=>{try{sessionStorage.removeItem('adeprLastActive');sessionStorage.removeItem('adeprLevel')}catch(e){}location.reload()};
+who.querySelector('.in').append(out);
+const apply=(n,keep)=>{level=n;if(!keep)base=n;try{sessionStorage.setItem('adeprBase',base)}catch(e){}document.body.dataset.level=n;try{sessionStorage.setItem('adeprLevel',n)}catch(e){}tag.textContent=NAMES[n]};
+apply(level,true);document.body.append(tag);
+document.querySelectorAll('button,a').forEach(x=>{if(x.textContent.trim()==='Central Command')x.classList.add('lv-cc')});
+const deny=e=>{e.preventDefault();e.stopImmediatePropagation();tag.textContent='🔒 Not open for '+NAMES[level];setTimeout(()=>tag.textContent=NAMES[level],2000)};
+function allowed(t){
+  if(level===1||t.closest('#gate,#who,#lvTag,#lvSwitch'))return true;
+  const c=t.closest('button,a,label,input,summary');
+  const text=c?c.textContent.trim():'';
+  /* Central Command door: Top Management only */
+  if(t.closest('#pilot,a[href="#pilot"]')||text==='Central Command')return false;
+  /* Guest: TV, News and Album only */
+  if(level===3){
+    if(!c)return true;
+    if(c.closest('.ax-nav'))return false;
+    if(GUEST_OK.includes(text)||c.closest('#screen,#tvLive,#tvLatest,#bible,a[href*="youtube.com/@Liferadio"],a[href*="radiostream"]'))return true;
+    return !!c.closest('dialog,.ax-lb')&&!c.matches('input[type=file],label');
+  }
+  /* Staff: everything else, except approving */
+  if(level===2)return !(c&&/approv/i.test(text));
+  if(!c)return true;                       /* looking and scrolling */
+  return true;
+}
+addEventListener('click',e=>{if(!allowed(e.target))deny(e)},true);
+addEventListener('submit',e=>{
+  const f=e.target;
+  if(f.closest('#gate')){
+    const m=f.email.value.trim().toLowerCase();
+    pending=TOP.includes(m)?1:2;
+    if(f.dataset.guest)pending=3;
+    setTimeout(()=>{if(!document.getElementById('gate')){apply(pending);welcome()}},0);
+  }
+},true);
+/* add the guest button each time the sign-in screen appears */
+const addGuest=()=>{
+  const f=document.querySelector('#gate form');
+  if(!f||f.querySelector('#lvGuest'))return;
+  apply(3);who.classList.remove('on');
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  const b=document.createElement('button');b.type='button';b.id='lvGuest';b.className='btn';b.textContent='Enter as guest';
+  b.onclick=()=>{f.dataset.guest='1';f.email.value='guest@adepr.rw';f.pin.value='00000';f.requestSubmit()};
+  f.append(b);
+};
+new MutationObserver(addGuest).observe(document.body,{childList:true});
+addGuest();
+})();
+</script>
+<!-- THREE LEVELS: end -->
+<!-- SCROLL FIX: start -->
+<script>
+(()=>{
+const CSS='*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.scrolling *,html.scrolling *::before,html.scrolling *::after{animation-play-state:paused!important}';
+const docs=new Set();
+/* the page itself, plus frames inside it such as Central Command and HOPE Studio */
+function fix(d){
+  if(!d||!d.head||docs.has(d))return;
+  docs.add(d);
+  const st=d.createElement('style');st.textContent=CSS;d.head.append(st);
+  let t;d.addEventListener('scroll',()=>{d.documentElement.classList.add('scrolling');clearTimeout(t);t=setTimeout(()=>d.documentElement.classList.remove('scrolling'),200)},{passive:true,capture:true});
+  d.addEventListener('load',e=>{if(e.target.tagName==='IFRAME'){try{fix(e.target.contentDocument)}catch(err){}}},true);
+}
+fix(document);
+/* let endless decorations move for a few seconds, then hold them still */
+const born=new WeakMap();
+setInterval(()=>{
+  if(document.hidden)return;
+  for(const d of docs){
+    if(!d.defaultView){docs.delete(d);continue}
+    for(const a of d.getAnimations()){
+      if(a.playState!=='running'||a.effect?.getTiming().iterations!==Infinity||/spin|load/i.test(a.animationName||''))continue;
+      if(!born.has(a))born.set(a,Date.now());
+      else if(Date.now()-born.get(a)>5000)a.pause();
+    }
+  }
+},1000);
+})();
+</script>
+<!-- SCROLL FIX: end -->
+<!-- GUEST VIEW: TV, News and Album only -->
+<style>
+html body[data-level="3"]>section:not(#home):not(#bible),
+html body[data-level="3"] .ax-nav,
+html body[data-level="3"]>footer,
+html body[data-level="3"] .ax-side,
+html body[data-level="3"] #pilot,
+html body[data-level="3"]>nav a:not(.g-ok),
+html body[data-level="3"] .rooms>:not(.g-ok),
+html body[data-level="3"] #home h1+p{display:none!important}
+</style>
+<script>
+(()=>{
+const mark=()=>document.querySelectorAll('body>nav a,.rooms>*').forEach(x=>x.classList.toggle('g-ok',['Home','News','Album','Bibliya','Library'].includes(x.textContent.trim())));
+mark();addEventListener('load',mark);setTimeout(mark,500);
+})();
+</script>
+<!-- SWITCH USER: start -->
+<style>
+#lvSwitch{position:fixed;left:12px;bottom:62px;z-index:2147481000;display:flex;align-items:center;gap:12px;padding:6px 22px 6px 6px;border:2px solid #ffd35a;border-radius:60px;background:linear-gradient(135deg,#07285c,#1565c0 55%,#07285c);color:#fff;font:800 1rem Mulish,sans-serif;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 0 0 4px #ffd35a33,0 0 26px #ffd35a99,0 10px 24px #0008;transition:transform .25s,box-shadow .25s}
+#lvSwitch[hidden]{display:none}
+#lvSwitch .orb{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center}
+#lvSwitch .orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff6c8,#d4a62f,#7a5300,#ffe08a,#fff,#d4a62f,#fff6c8);animation:lvspin 3s linear infinite}
+#lvSwitch .orb::after{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3390e0,#041a3f 75%)}
+#lvSwitch svg{position:relative;z-index:1;width:30px;height:30px;fill:none;stroke:#ffe08a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s}
+#lvSwitch b{display:block;color:#ffe9a3;font-size:1.02rem}
+#lvSwitch small{display:block;color:#dcebff;font-size:.74rem;font-weight:700}
+#lvSwitch::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#fff8,transparent);transform:skewX(-20deg);transition:left .7s}
+#lvSwitch:hover,#lvSwitch:focus-visible{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 6px #ffd35a55,0 0 44px #ffd35a,0 14px 30px #0009}
+#lvSwitch:hover::after,#lvSwitch:focus-visible::after{left:130%}
+#lvSwitch:hover svg,#lvSwitch:focus-visible svg{transform:rotate(180deg)}
+#lvSwitch.armed{background:linear-gradient(135deg,#7a1020,#d4452f,#7a1020)}
+@keyframes lvspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#lvSwitch,#lvSwitch *,#lvSwitch::after,#lvSwitch .orb::before{animation:none;transition:none}}
+</style>
+<script>
+(()=>{
+const b=document.createElement('button');b.type='button';b.id='lvSwitch';
+b.innerHTML='<span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16c.5-4 6.5-4 7 0"/></svg></span><span><b></b><small></small></span>';
+const say=(t,sub)=>{b.querySelector('b').textContent=t;b.querySelector('small').textContent=sub};
+const KEYS=['adeprLastActive','adeprLevel','adeprBase','adeprUser','adeprKey'];
+let armed=0;
+const label=()=>{let u='';try{u=sessionStorage.getItem('adeprUser')||''}catch(e){}b.classList.remove('armed');say('Switch user',u?'Hindura · '+u.split('@')[0]:'Hindura umukoresha')};
+b.onclick=()=>{
+  if(!armed){b.classList.add('armed');say('Tap again','to sign out and switch');armed=setTimeout(()=>{armed=0;label()},4000);return}
+  try{KEYS.forEach(k=>sessionStorage.removeItem(k))}catch(e){}
+  location.reload();
+};
+/* remember who signed in, and hide the button on the sign-in screen */
+addEventListener('submit',e=>{
+  const f=e.target;if(!f.closest('#gate'))return;
+  const m=f.email.value.trim().toLowerCase();
+  setTimeout(()=>{if(!document.getElementById('gate')){try{sessionStorage.setItem('adeprUser',m)}catch(x){}label()}},0);
+},true);
+const show=()=>{b.hidden=!!document.getElementById('gate')};
+new MutationObserver(show).observe(document.body,{childList:true});
+label();document.body.append(b);show();
+})();
+</script>
+<!-- SWITCH USER: end -->
 </body>
 </html>
