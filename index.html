@@ -40373,5 +40373,197 @@ html body #gate .g-side .hello{display:inline-flex;align-items:center;gap:8px;ma
 html body #gate .g-title{align-self:center;box-sizing:border-box;width:auto;max-width:100%;height:auto;min-height:0;margin:4px auto 16px;padding:12px 30px 14px;font:700 clamp(1.35rem,2.4vw,1.8rem)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;text-align:center;text-wrap:balance;color:#07285c;-webkit-text-fill-color:#07285c;text-shadow:none;background:linear-gradient(#fffdf4,#fff0c2);border:2px solid #d4a62f;border-radius:16px;box-shadow:inset 0 0 0 4px #fffdf4,inset 0 0 0 5px #d4a62f,0 8px 18px #0008;filter:none;animation:none}
 html body #gate .g-title::before,html body #gate .g-title::after{content:none}
 </style>
+<!-- Fund Report Studio (Finance and Projects) -->
+<script>
+const FR={REG:['Kigali City','Southern','Northern','Western','Eastern'],
+SOUTH:{10:'R100',20:'R210',30:'R200',40:'R335',50:'R540',60:'R410',70:'R330',80:'R320',99:'R510'},
+num:v=>typeof v=='number'?v:parseFloat(String(v??'').replace(/[,\s]/g,''))||0,
+parse(wb,region,out){for(const sn of wb.SheetNames){
+ const a=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});
+ const h=a.findIndex(r=>r.some(c=>/^\s*fund\s*$/i.test(c))&&r.some(c=>/begin/i.test(c)));
+ const rw=((sn.match(/RW\s*0?\d{3,4}/i)||[])[0]||'').replace(/\s/g,'').toUpperCase();
+ if(h<0||!rw){out.skip.push(region+': '+sn);continue}
+ if(out.p.some(p=>p.rw==rw)){out.log.push(`Duplicate ${rw} (${region}, sheet "${sn}") was NOT counted again`);continue}
+ const col=re=>a[h].findIndex(c=>re.test(c)),C=[col(/begin/i),col(/income/i),col(/expens/i),col(/ending/i)];
+ const p={rw,region,name:sn.replace(/^\s*\d+\s*\./,'').trim(),f:{},bank:0,petty:0};let i=h+1,tot=null;
+ for(;i<a.length;i++){const r=a[i],label=String(r.slice(0,C[0]).find(c=>/[a-z]/i.test(c))||'').trim();
+  const v=C.map(j=>j<0?0:FR.num(r[j]));
+  if(/^(grand\s*)?total/i.test(label)){tot=v;const o=XLSX.utils.decode_range(wb.Sheets[sn]['!ref']).s;p.src=sn.trim()+' cell '+XLSX.utils.encode_cell({r:i+o.r,c:C[3]+o.c});break}
+  if(/^account name/i.test(label))break;
+  if(!label)continue;
+  if(/petty|cash at|balance at|bank account/i.test(label)){if(v.some(x=>x))out.log.push(`${rw}: cash line "${label}" sits inside the fund table; check the TOTAL`);continue}
+  const code=label.replace(/\s+/g,' ');
+  const o=p.f[code]||(p.f[code]=[0,0,0]);for(let k=0;k<3;k++)o[k]+=v[k];
+  const d=v[0]+v[1]-v[2]-v[3];if(Math.abs(d)>1)out.log.push(`${rw} ${code}: ending balance differs from beginning + income − expenses by ${Math.round(-d)}`)}
+ for(i++;i<a.length;i++){const t=a[i].join(' ');if(/total|prepared|reviewed|reconcil/i.test(t))break;
+  if(/account name/i.test(t))continue;const n=a[i].find((c,j)=>j&&typeof c=='number');if(n)p[/petty|hand/i.test(t)?'petty':'bank']+=n}
+ if(!tot)out.log.push(`${rw}: no TOTAL row found, please check this sheet`);
+ const e=Object.values(p.f).reduce((s,v)=>s+v[0]+v[1]-v[2],0);
+ if(Math.abs(e-p.bank-p.petty)>1)out.log.push(`${rw}: bank + petty cash (${Math.round(p.bank+p.petty)}) ≠ fund balance (${Math.round(e)})`);
+ out.p.push(p)}}};
+FR.RULES=[['Child Support','^child support'],['Gifts','^gifts?$'],['Project Gifts','^project gifts?'],['Survival Gifts','^survival( gifts?( income)?)?$'],['Non-Formal Education','^non ?formal'],['Education','^education( edu)?( topup)?$'],['Parental Education','^parental'],['Medical Ongoing','^medical( ongoing)?( med)?$'],['Major Medical','^major medical'],['Health - Household','^health hh'],['HIV/AIDS Ongoing','^hiv ?aids( ongoing| hiv med)?$'],['HIV/AIDS Education','^hiv ?aids educat'],['Vector-Borne Intervention','^vector'],['Water, Sanitation & Hygiene','^water'],['HVC Support','^hvc( support)?$'],['Disaster Relief','^disaster( relief.*| dap)?$'],['Disaster Response','^disaster resp'],['Income Generating Activities','^income generat'],['Infrastructure','^infrastructure'],['Survival Intervention','^survival interv'],['Survival Launch','^survival launch'],['Group and Individual','^group and individ'],['Sponsorship Launch','^sponsorship launch'],['Program Cycle','^program cycle'],['Non-Compassion Funds','^non compassion'],['Inter-FCP Funds','^inter ?fcp'],['Other Reimbursements','reimburs'],['Other Revenue','^other revenue']];
+FR.clean=s=>{let t=String(s).toLowerCase(),o;do{o=t;t=t.replace(/^\s*(?:[re]\s?\d{1,3}|\d{1,3}|civ(?= ))\s*[-–.:)]*\s*/,'')}while(t!=o);return t.replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()};
+FR.sim=(a,b)=>{const g=s=>{const x=new Set();for(let i=0;i<s.length-1;i++)x.add(s.slice(i,i+2));return x},A=g(a),B=g(b);return 2*[...A].filter(x=>B.has(x)).length/(A.size+B.size||1)};
+FR.match=(raw,manual={})=>{const labels=[...new Set(raw.p.flatMap(p=>Object.keys(p.f)))].sort(),map={},found=[];
+ for(const l of labels){const c=FR.clean(l)||l;const r=FR.RULES.find(x=>RegExp(x[1]).test(c));let n=manual[l]||(r&&r[0]);
+  if(!n){const near=found.find(f=>FR.sim(f[0],c)>=.86&&f[0].replace(/\D/g,'')==c.replace(/\D/g,''));n=near?near[1]:c.replace(/\b\w/g,x=>x.toUpperCase());if(!near)found.push([c,n])}
+  map[l]=n}
+ const order=FR.RULES.map(x=>x[0]),rank=n=>order.indexOf(n)<0?99:order.indexOf(n),names={};
+ [...new Set(Object.values(map))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b)).forEach(n=>names[n]=n);
+ const p=raw.p.map(x=>{const f={};for(const[l,v]of Object.entries(x.f)){const o=f[map[l]]||(f[map[l]]=[0,0,0]);v.forEach((y,k)=>o[k]+=y)}return{...x,f}});
+ return{p,names,map,log:raw.log,skip:raw.skip}};
+FR.tot=(list,names)=>{const f={};for(const n in names)f[n]=[0,1,2].map(k=>list.reduce((s,p)=>s+((p.f[n]||[])[k]||0),0));return{f,bank:list.reduce((s,p)=>s+p.bank,0),petty:list.reduce((s,p)=>s+p.petty,0)}};
+FR.sums=t=>{const s=[0,1,2].map(k=>Object.values(t.f).reduce((a,v)=>a+v[k],0));return[...s,s[0]+s[1]-s[2]]};
+FR.issues=d=>d.p.flatMap(p=>{const t=FR.tot([p],d.names),end=FR.sums(t)[3],diff=p.bank+p.petty-end,out=[];
+ if(Math.abs(diff)>1)out.push({p,end,diff,acc:null,cause:!p.bank?'Bank balance is missing':Math.abs(p.bank-end)<=1?'Bank equals fund balance: petty cash may be counted twice':!p.petty?'Petty cash is blank: check bank statement and cash count':'Check bank reconciliation and unrecorded entries'});
+ for(const[n,v]of Object.entries(t.f))if(v[0]+v[1]-v[2]<-1)out.push({p,end:v[0]+v[1]-v[2],diff:v[0]+v[1]-v[2],acc:n,cause:'Negative balance on '+n});return out}).sort((x,y)=>Math.abs(y.diff)-Math.abs(x.diff));
+FR.report=(d,title,parts,image)=>{const withProjects=parts.includes('projects');const x=new ExcelJS.Workbook(),names=Object.keys(d.names),n=names.length,T=6+n,NAVY='FF0B2A55',GOLD='FFE5B93F';
+ const F=(formula,result)=>({formula,result}),q=s=>`'${s}'`,thin={style:'thin',color:{argb:'FF8A9BBD'}};
+ const sheet=(name,head,cols)=>{const w=x.addWorksheet(name,{views:[{state:'frozen',ySplit:5,showGridLines:false}],pageSetup:{paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,orientation:cols>5?'landscape':'portrait'}});
+  ['ADEPR CHURCH – COMPASSION INTERNATIONAL PROJECTS',head,'Period: '+title].forEach((v,i)=>{w.mergeCells(i+1,1,i+1,cols);const c=w.getCell(i+1,1);c.value=v;c.font={bold:true,size:i?12:15,color:{argb:NAVY}};c.alignment={horizontal:'center',vertical:'middle'};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:i?'FF163D75':NAVY}};c.font={bold:true,size:i?12:16,color:{argb:i?'FFFFFFFF':GOLD}};w.getRow(i+1).height=i?20:32});
+  w.columns.forEach((c,i)=>c.width=i?19:46);for(let i=1;i<=cols;i++)w.getColumn(i).width=i==1?46:19;return w};
+ const row=(w,r,vals,kind)=>vals.forEach((v,i)=>{const c=w.getCell(r,i+1);c.value=v;c.border={top:thin,bottom:thin,left:thin,right:thin};if(!kind&&r%2)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEFF4FC'}};if(i)c.numFmt='#,##0;(#,##0);-';
+  if(kind){c.font={bold:true,color:{argb:kind=='h'?'FFFFFFFF':NAVY}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:kind=='h'?NAVY:GOLD}}}});
+ const sign=(w,r)=>['Prepared by: ______________','Reviewed by: ______________','Approved by: ______________'].forEach((v,i)=>w.getCell(r+i*2,1).value=v);
+ const fund=(name,head,t,src)=>{const w=sheet(name,head,5);row(w,5,['FUND','BEGINNING BALANCE','INCOME','EXPENSES','ENDING BALANCE'],'h');
+  const ref=(a,v)=>src?F(src.map(s=>q(s)+'!'+a).join('+'),v):v;
+  names.forEach((nm,i)=>{const r=6+i,v=t.f[nm];row(w,r,[nm,ref('B'+r,v[0]),ref('C'+r,v[1]),ref('D'+r,v[2]),F(`B${r}+C${r}-D${r}`,v[0]+v[1]-v[2])])});
+  const s=FR.sums(t);row(w,T,['TOTAL',...['B','C','D','E'].map((L,k)=>F(`SUM(${L}6:${L}${T-1})`,s[k]))],'t');
+  row(w,T+2,['Balance at Bank Account',ref('B'+(T+2),t.bank)]);row(w,T+3,['Balance at Petty Cash',ref('B'+(T+3),t.petty)]);
+  row(w,T+4,['Total cash',F(`B${T+2}+B${T+3}`,t.bank+t.petty)],'t');row(w,T+5,['Difference (cash − ending balance)',F(`B${T+4}-E${T}`,t.bank+t.petty-s[3])],'t');sign(w,T+8)};
+ const tb=(name,head,t,src)=>{const w=sheet(name,head,3),S=q(src),s=FR.sums(t);row(w,5,['ACCOUNT','DEBIT','CREDIT'],'h');
+  names.forEach((nm,i)=>{const r=6+i,v=t.f[nm];row(w,r,[nm,F(`${S}!D${r}`,v[2]),F(`${S}!B${r}+${S}!C${r}`,v[0]+v[1])])});
+  row(w,T,['Subtotal',F(`SUM(B6:B${T-1})`,s[2]),F(`SUM(C6:C${T-1})`,s[0]+s[1])],'t');
+  row(w,T+1,['Balance at Bank Account',F(`${S}!B${T+2}`,t.bank),0]);row(w,T+2,['Balance at Petty Cash',F(`${S}!B${T+3}`,t.petty),0]);
+  const D=s[2]+t.bank+t.petty;row(w,T+3,['TOTAL',F(`B${T}+B${T+1}+B${T+2}`,D),F(`C${T}`,s[0]+s[1])],'t');row(w,T+4,['Variance (Debit − Credit)',F(`B${T+3}-C${T+3}`,D-s[0]-s[1]),null],'t');sign(w,T+7)};
+ const regs=FR.REG.filter(g=>d.p.some(p=>p.region==g)),list=g=>d.p.filter(p=>p.region==g),cons=g=>g+' FUND BALANCE';
+ const sum=x.addWorksheet('SUMMARY',{views:[{showGridLines:false}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+ const all=FR.tot(d.p,d.names),as=FR.sums(all);
+ fund('CONSOLIDATED FUND BALANCE','Consolidated fund balance – all regions',all,regs.map(cons));tb('CONSOLIDATED TRIAL BALANCE','Consolidated trial balance – all regions',all,'CONSOLIDATED FUND BALANCE');
+ const sheets={};regs.forEach(g=>sheets[g]=list(g).map((p,i)=>`${g[0]}${String(i+1).padStart(2,'0')} ${p.rw}`));
+ regs.forEach(g=>{const t=FR.tot(list(g),d.names);fund(cons(g),g+' consolidated fund balance',t,withProjects&&sheets[g]);tb(g+' TRIAL BALANCE',g+' trial balance',t,cons(g))});
+ const bad=FR.issues(d),head=['PROJECT','REGION','BALANCE','DIFFERENCE','LIKELY CAUSE','OPEN IN THIS REPORT','IN YOUR WORKBOOK'];
+ const c=sheet('CHECKS','Errors to correct, largest first – click a blue link',7);[34,16,18,18,58,30,40].forEach((v,i)=>c.getColumn(i+1).width=v);row(c,5,head,'h');
+ if(withProjects)regs.forEach(g=>list(g).forEach((p,i)=>fund(sheets[g][i],p.rw+' '+p.name+' – '+g,FR.tot([p],d.names))));
+ const link=(cell,text,to)=>{cell.value={text,hyperlink:'#'+to};cell.font={bold:true,underline:true,color:{argb:'FF1155CC'}}};
+ bad.forEach((b,k)=>{const g=b.p.region,s=sheets[g][list(g).indexOf(b.p)],at=b.acc?'E'+(6+names.indexOf(b.acc)):'B'+(T+5),R=6+k;
+  row(c,R,[b.p.rw+' '+b.p.name,g,b.end,b.diff,b.cause,'',b.p.src||'Upload again to get the cell']);c.getCell(R,4).font={bold:true,color:{argb:'FFC00000'}};
+  if(!withProjects){c.getCell(R,6).value='Tick Project sheets';return}
+  link(c.getCell(R,6),s+' ▸ '+at,q(s)+'!'+at);const w=x.getWorksheet(s),m=w.getCell(at);m.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFF9C9C'}};m.note=b.cause;link(w.getCell('G'+m.row),'◂ Back to CHECKS',`'CHECKS'!A${R}`)});
+ d.log.forEach((m,i)=>c.getCell(8+bad.length+i,1).value=m);
+ FR.dashboard(sum,d,{title,regs,list,T,all,as,bad,image,x});
+ x.worksheets.forEach(w=>{const k=w.name=='SUMMARY'?'summary':w.name=='CHECKS'?'checks':/FUND BALANCE$/.test(w.name)?'cons':/TRIAL BALANCE$/.test(w.name)?'tb':'projects';if(!parts.includes(k))w.state='hidden'});
+ x.views=[{activeTab:Math.max(0,x.worksheets.findIndex(w=>w.state!='hidden'))}];
+ return x};
+FR.dashboard=(w,d,o)=>{const{regs,list,T,all,as,bad}=o,NAVY='FF0B2A55',GOLD='FFE5B93F',money='#,##0;[Red](#,##0);-';
+ const fill=a=>({type:'pattern',pattern:'solid',fgColor:{argb:a}});[24,18,18,18,18,18,16,18].forEach((v,i)=>w.getColumn(i+1).width=v);
+ const put=(range,value,size,bg,color,fmt,height)=>{if(range.includes(':'))w.mergeCells(range);const c=w.getCell(range.split(':')[0]);c.value=value;c.fill=fill(bg);c.font={bold:true,size,color:{argb:color}};c.alignment={horizontal:'center',vertical:'middle',shrinkToFit:true};if(fmt)c.numFmt=fmt;if(height)w.getRow(c.row).height=height;return c};
+ put('A1:H1','ADEPR CHURCH RWANDA',26,NAVY,GOLD,null,48);put('A2:H2','Compassion International Projects · Executive Summary · '+o.title,14,NAVY,'FFFFFFFF',null,28);
+ const ok=d.p.length-new Set(bad.map(b=>b.p.rw)).size,diff=all.bank+all.petty-as[3];
+ [['TOTAL INCOME',as[1],'FF1F6FB2'],['TOTAL EXPENSES',as[2],'FF9A6B00'],['ENDING BALANCE',as[3],'FF1E7A4C'],['CASH DIFFERENCE',diff,Math.abs(diff)>1?'FFB02A2A':'FF1E7A4C']].forEach(([n,v,col],i)=>{const A='ACEG'[i],B='BDFH'[i];put(`${A}4:${B}4`,n,11,col,'FFFFFFFF',null,22);put(`${A}5:${B}5`,v,22,col,'FFFFFFFF','#,##0;(#,##0);0',40)});
+ put('A6:H6',`${d.p.length} projects · ${ok} clean · ${d.p.length-ok} to correct (see CHECKS)`,12,GOLD,NAVY,null,24);
+ const table=(r,head,rows,pct)=>{head.forEach((v,i)=>put('ABCDEFGH'[i]+r,v,11,NAVY,'FFFFFFFF'));rows.forEach((row,k)=>row.forEach((v,i)=>{const c=put('ABCDEFGH'[i]+(r+1+k),v,11,k%2?'FFFFFFFF':'FFEFF4FC',NAVY,i==pct?'0.0%':money)}))};
+ const F=(formula,result)=>({formula,result});
+ table(8,['REGION','BEGINNING','INCOME','EXPENSES','ENDING','CASH HELD','SPENT %','DIFFERENCE'],regs.map((g,i)=>{const t=FR.tot(list(g),d.names),s=FR.sums(t),S=`'${g} FUND BALANCE'!`,r=9+i,av=s[0]+s[1];
+  return[g,...['B','C','D','E'].map((L,k)=>F(S+L+T,s[k])),F(`${S}B${T+4}`,t.bank+t.petty),F(`IFERROR(D${r}/(B${r}+C${r}),0)`,av?s[2]/av:0),F(`F${r}-E${r}`,t.bank+t.petty-s[3])]}),6);
+ const e=9+regs.length,tv=[...as,all.bank+all.petty];
+ ['TOTAL',...tv.map((v,k)=>F(`SUM(${'BCDEF'[k]}9:${'BCDEF'[k]}${e-1})`,v)),F(`IFERROR(D${e}/(B${e}+C${e}),0)`,as[2]/(as[0]+as[1]||1)),F(`F${e}-E${e}`,diff)].forEach((v,i)=>put('ABCDEFGH'[i]+e,v,12,GOLD,NAVY,i==6?'0.0%':money));
+ for(const[L,col]of[['C','FF3BA7F0'],['D','FFE5B93F'],['G','FF4CD38A']])w.addConditionalFormatting({ref:`${L}9:${L}${e-1}`,rules:[{type:'dataBar',priority:1,gradient:false,cfvo:[{type:'num',value:0},{type:'max'}],color:{argb:col}}]});
+ const top=Object.entries(all.f).sort((a,b)=>b[1][2]-a[1][2]).slice(0,8);let r=e+2;put(`A${r}:C${r}`,'TOP EXPENSE ACCOUNTS',13,NAVY,GOLD);
+ top.forEach(([n,v],i)=>{put(`A${r+1+i}:B${r+1+i}`,n,11,'FFEFF4FC',NAVY);put('C'+(r+1+i),v[2],11,'FFEFF4FC',NAVY,money)});
+ put(`E${r}:H${r}`,'LARGEST ERRORS (click)',13,'FFB02A2A','FFFFFFFF');
+ bad.slice(0,8).forEach((b,i)=>{const R=r+1+i,c=put(`E${R}:G${R}`,{text:b.p.rw+' '+b.p.name,hyperlink:`#'CHECKS'!A${6+i}`},11,'FFFDECEC','FF1155CC');put('H'+R,b.diff,11,'FFFDECEC','FFB02A2A',money)});
+ if(o.image)w.addImage(o.x.addImage({base64:o.image,extension:'png'}),{tl:{col:0,row:r+10},ext:{width:980,height:340}});
+ r+=o.image?29:11;['Prepared by: ______________','','Reviewed by: ______________','','','Approved by: ______________'].forEach((v,i)=>w.getCell(r,i+1).value=v)};
+FR.roll=(saved,from,to)=>{const use=saved.filter(s=>s.from>=from&&s.to<=to).sort((a,b)=>a.from-b.from);let next=from;
+ for(const s of use){if(s.from!=next)break;next=s.to+1}
+ if(next!=to+1||use.some((s,i)=>i&&s.from<=use[i-1].to))return null;
+ const map=new Map(),log=[];use.forEach(s=>{log.push(...s.log);s.p.forEach(p=>{const o=map.get(p.rw);if(!o){map.set(p.rw,structuredClone(p));return}
+  let gap=0;for(const a of new Set([...Object.keys(o.f),...Object.keys(p.f)])){const v=o.f[a]||(o.f[a]=[0,0,0]),y=p.f[a]||[0,0,0];gap+=Math.abs(v[0]+v[1]-v[2]-y[0]);v[1]+=y[1];v[2]+=y[2]}
+  if(gap>1)log.push(`${p.rw}: opening balance does not continue from the previous period (month ${s.from})`);o.bank=p.bank;o.petty=p.petty})});
+ return{p:[...map.values()],log,skip:[]}};
+(()=>{const $=s=>ui.querySelector(s),money=n=>Math.round(n).toLocaleString('en-US'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const M='January February March April May June July August September October November December'.split(' ');
+const TYPES={Monthly:M.map((m,i)=>[m,i+1,i+1]),Quarterly:[1,2,3,4].map(q=>['Quarter '+q,q*3-2,q*3]),'Semi-annual':[['First half',1,6],['Second half',7,12]],Annual:[['Full year',1,12]]};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){say('This browser could not save. Download a backup.');return false}};
+let ui,store=get('adeprFundRegions2',{}),manual=get('adeprFundMatch',{}),saved=get('adeprFundSaved',[]);
+const say=t=>$('#frS').textContent=t;
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('Could not load the Excel library. Check the internet.'));document.head.append(s)});
+const libs=async(writer)=>{if(!window.XLSX)await script('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');if(writer&&!window.ExcelJS)await script('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js')};
+const current=()=>{const r={p:[],log:[],skip:[]};for(const g of FR.REG){const s=store[g];if(!s){r.log.push('Region not uploaded: '+g);continue}for(const p of s.p){if(r.p.some(x=>x.rw==p.rw))r.log.push(`Duplicate ${p.rw} in ${g} not counted again`);else r.p.push(p)}r.log.push(...s.log)}return r};
+function chart(d){const c=document.createElement('canvas');c.width=980;c.height=340;const x=c.getContext('2d');if(!x)return;
+ const R=FR.REG.map(g=>[g,FR.sums(FR.tot(d.p.filter(p=>p.region==g),d.names))]),max=Math.max(1,...R.map(r=>Math.max(r[1][1],r[1][2])));x.fillStyle='#fff';x.fillRect(0,0,980,340);x.fillStyle='#0b2a55';x.font='bold 17px sans-serif';x.fillText('Income (blue) and expenses (gold) by region, RWF millions',24,28);x.font='13px sans-serif';
+ R.forEach(([g,s],i)=>{const X=40+i*188;[[s[1],'#2e86de'],[s[2],'#e5b93f']].forEach(([v,col],k)=>{const H=Math.max(0,v)/max*240;x.fillStyle=col;x.fillRect(X+k*66,305-H,60,H);x.fillStyle='#0b2a55';x.fillText(money(v/1e6),X+k*66+8,299-H)});x.fillText(g,X+25,328)});return c.toDataURL('image/png')}
+function go(el){const{rw,rg,acc}=el.dataset;$('#frRg').value=rg;projects();$('#frPj').value=rw;sheet();
+ const t=acc?[...ui.querySelectorAll('#frE [data-n]')].filter(i=>FR.match({p:[{f:{[i.value]:[0,0,0]}}],log:[],skip:[]},manual).map[i.value]==acc).map(i=>i.closest('tr')):[$('#frTot')];
+ t.forEach(n=>n.style.outline='3px solid #ff5a5a');(t[0]||$('#frW')).scrollIntoView({block:'center'});say(rw+': '+el.textContent+' · in your workbook: '+(picked()?.src||'upload again to get the cell'))}
+function show(d,title){const table=rows=>`<div style="overflow:auto"><table>${rows.map((r,i)=>`<tr>${r.map(c=>`<t${i?'d':'h'}>${typeof c=='number'?money(c):esc(c)}</t${i?'d':'h'}>`).join('')}</tr>`).join('')}</table></div>`;
+ const line=(n,l)=>{const t=FR.tot(l,d.names),s=FR.sums(t);return[n,l.length,...s,t.bank+t.petty-s[3]]};
+ $('#frOut').innerHTML=`<h3>${esc(title)}</h3>`+table([['Region','Projects','Beginning','Income','Expenses','Ending','Cash difference'],...FR.REG.map(g=>line(g,d.p.filter(p=>p.region==g))),line('TOTAL',d.p)]);
+ $('#frOut').insertAdjacentHTML('beforeend','<h3>Errors: tap one to open it</h3>'+(FR.issues(d).map(b=>`<button data-a="go" data-rw="${esc(b.p.rw)}" data-rg="${esc(b.p.region)}" data-acc="${esc(b.acc||'')}" style="display:block;text-align:left;background:#ffd6d6">${esc(b.p.rw+' '+b.p.name)} · ${money(b.diff)} · ${esc(b.cause)}</button>`).join('')||'None found.'))}
+const parts=()=>[...ui.querySelectorAll('[data-part]:checked')].map(c=>c.dataset.part);
+function scoped(raw,title){const s=$('#frScope').value;if(s=='all')return[raw,title];const rw=$('#frPj').value,p=raw.p.filter(x=>s=='project'?x.rw==rw:x.region==s);
+ return[{p,skip:[],log:raw.log.filter(m=>p.some(x=>m.includes(x.rw)))},title+' - '+(s=='project'?rw:s)]}
+function projects(){const g=$('#frRg').value,old=$('#frPj').value,l=(store[g]||{p:[]}).p;$('#frPj').innerHTML=l.map(p=>`<option value="${esc(p.rw)}">${esc(p.rw+' '+p.name)}</option>`).join('');if(l.some(p=>p.rw==old))$('#frPj').value=old;sheet()}
+const picked=()=>(store[$('#frRg').value]||{p:[]}).p.find(p=>p.rw==$('#frPj').value);
+const line=(l,v)=>`<tr><td><input data-n value="${esc(l)}" style="width:260px"></td>${v.map(x=>`<td><input data-v value="${Math.round(x*100)/100}" style="width:120px"></td>`).join('')}<td></td></tr>`;
+function sheet(){const p=picked();$('#frW').innerHTML=p?`<div style="overflow:auto;max-height:420px"><table id="frE"><tr><th>Account</th><th>Beginning</th><th>Income</th><th>Expenses</th><th>Ending</th></tr>${Object.entries(p.f).map(([l,v])=>line(l,v)).join('')}</table></div>Bank <input id="frBank" value="${p.bank}"> Petty cash <input id="frPetty" value="${p.petty}"><p id="frTot"></p>`:'Upload this region to see its projects.';if(p)totals()}
+function totals(){let e=0;ui.querySelectorAll('#frE tr').forEach((r,i)=>{if(!i)return;const v=[...r.querySelectorAll('[data-v]')].map(x=>FR.num(x.value)),end=v[0]+v[1]-v[2];e+=end;r.lastElementChild.textContent=money(end)});
+ const d=FR.num($('#frBank').value)+FR.num($('#frPetty').value)-e;$('#frTot').textContent=`Ending balance ${money(e)} · cash difference ${money(d)} ${Math.abs(d)<=1?'✔ OK':'⚠ CHECK'}`}
+function saveProject(){const p=picked();if(!p)return;const f={};ui.querySelectorAll('#frE tr').forEach((r,i)=>{if(!i)return;const n=r.querySelector('[data-n]').value.trim();if(!n)return;const o=f[n]||(f[n]=[0,0,0]);r.querySelectorAll('[data-v]').forEach((x,k)=>o[k]+=FR.num(x.value))});
+ p.f=f;p.bank=FR.num($('#frBank').value);p.petty=FR.num($('#frPetty').value);const s=store[$('#frRg').value],note=p.rw+': figures edited in the app';if(!s.log.includes(note))s.log.push(note);
+ if(put('adeprFundRegions2',store)){sheet();say(p.rw+' saved')}}
+async function excel(all,name){const[raw,title]=scoped(all,name);if(!raw.p.length)return say('No projects in that choice. Upload it first.');if(!parts().length)return say('Tick at least one report part.');say('Building the report…');
+ try{await libs(true);await new Promise(r=>setTimeout(r,30));const d=FR.match(raw,manual);show(d,title);const b=await FR.report(d,title,parts(),chart(d)).xlsx.writeBuffer();download(new Blob([b]),'ADEPR_'+title.replace(/\W+/g,'_')+'.xlsx');say('Report downloaded')}catch(e){say(e.message)}}
+const download=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+const range=()=>{const f=+$('#frFrom').value,t=+$('#frTo').value,y=$('#frY').value;return{f,t,y,title:(f==t?M[f-1]:M[f-1]+' to '+M[t-1])+' '+y}};
+function cards(){$('#frC').innerHTML=FR.REG.map(g=>{const s=store[g];return`<div class="c"><b>${g}</b><br><small>${s?'✔ '+s.p.length+' projects · '+esc(s.file):'No workbook yet'}</small><br><input type="file" accept=".xlsx,.xls" data-g="${g}" style="width:100%">${s?`<button data-a="rm" data-g="${g}">Remove</button>`:''}</div>`}).join('');
+ $('#frL').innerHTML=saved.map((s,i)=>`<div>${s.y}: ${M[s.from-1]}${s.to>s.from?' to '+M[s.to-1]:''} · ${s.p.length} projects <button data-a="del" data-i="${i}">Delete</button></div>`).join('')||'Nothing saved yet.';projects()}
+const items=()=>$('#frI').innerHTML=TYPES[$('#frT').value].map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
+async function change(e){const el=e.target;if(el.id=='frRg')return projects();if(el.id=='frPj')return sheet();if(el.matches('[data-v],#frBank,#frPetty'))return totals();
+ if(el.id=='frT')return items();
+ if(el.dataset.l){const v=el.value.trim();if(v)manual[el.dataset.l]=v;else delete manual[el.dataset.l];put('adeprFundMatch',manual);return}
+ if(el.id=='frB'){try{const b=JSON.parse(await el.files[0].text());if(!Array.isArray(b.saved))throw 0;saved=b.saved;manual=b.manual||{};put('adeprFundSaved',saved);put('adeprFundMatch',manual);cards();say('Backup restored')}catch(x){say('That is not a backup file.')}return}
+ const g=el.dataset.g,f=el.files&&el.files[0];if(!g||!f)return;say('Reading '+g+'…');
+ try{await libs();const o={p:[],names:{},log:[],skip:[]};await new Promise(r=>setTimeout(r,30));FR.parse(XLSX.read(await f.arrayBuffer(),{sheetRows:300,cellFormula:false,cellHTML:false,cellText:false}),g,o);if(!o.p.length)throw Error('No project sheets with an RW number in '+f.name);
+  store[g]={file:f.name,p:o.p,log:o.log};cards();say(o.p.length+' projects read');put('adeprFundRegions2',store)}catch(x){say(x.message)}}
+function click(e){const a=e.target.dataset.a,r=a&&a!='x'&&range();if(!a)return;
+ if(a=='x'){ui.style.display='none';document.documentElement.classList.remove('frOpen')}
+ if(a=='rm'){delete store[e.target.dataset.g];put('adeprFundRegions2',store);cards()}
+ if(a=='prev'||a=='next'){const s=$('#frPj');if(s.length){s.selectedIndex=(s.selectedIndex+(a=='next'?1:s.length-1))%s.length;sheet()}}
+ if(a=='add'&&picked())$('#frE').insertAdjacentHTML('beforeend',line('',[0,0,0]));
+ if(a=='sp')saveProject();
+ if(a=='one'&&picked()){$('#frScope').value='project';excel(current(),r.title)}
+ if(a=='go')go(e.target);
+ if(a=='errors'){const d=FR.match(current(),manual);show(d,r.title)}
+ if(a=='now')excel(current(),r.title);
+ if(a=='save'){const c=current();if(!c.p.length||r.f>r.t)return say('Upload regions and check the months.');
+  const rest=saved.filter(s=>!(s.y==r.y&&s.from==r.f&&s.to==r.t));saved=[...rest,{y:r.y,from:r.f,to:r.t,p:c.p,log:c.log}];if(put('adeprFundSaved',saved)){cards();say(r.title+' saved. Remove the uploads before the next period.')}}
+ if(a=='del'&&!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Tap again to delete';return}
+ if(a=='del'){saved.splice(e.target.dataset.i,1);put('adeprFundSaved',saved);cards()}
+ if(a=='roll'){const[n,f,t]=TYPES[$('#frT').value][$('#frI').value],d=FR.roll(saved.filter(s=>s.y==r.y),f,t);if(!d)return say('Saved periods do not cover '+n+' '+r.y+' completely without overlap.');excel(d,n+' '+r.y)}
+ if(a=='bk')download(new Blob([JSON.stringify({saved,manual})]),'ADEPR_fund_backup.json');
+ if(a=='match'){const d=FR.match(current(),manual);$('#frOut').innerHTML='<h3>Account matching</h3><p>Give two lines the same name to merge them.</p>'+Object.entries(d.map).map(([l,n])=>`<div>${esc(l)} → <input data-l="${esc(l)}" value="${esc(n)}" style="width:280px"></div>`).join('')}}
+function open(){if(!ui){const opt=s=>M.map((m,i)=>`<option value="${i+1}" ${i+1==s?'selected':''}>${m}</option>`).join('');ui=document.createElement('div');ui.id='frs';
+ ui.innerHTML=`<style>#frs{position:fixed;inset:0;z-index:2147483600;overflow:auto;background:#081a33;color:#eef4ff;font:15px Mulish,system-ui,sans-serif;padding:18px}#frs h2,#frs h3{color:#ffe28a}#frs .c{background:#10294d;border:1px solid #d4a62f;border-radius:14px;padding:14px;margin:12px 0}#frs button{background:#e5b93f;color:#081a33;border:0;border-radius:20px;padding:8px 14px;margin:4px;font-weight:700;cursor:pointer}#frs input,#frs select{padding:7px;border-radius:8px;margin:4px;max-width:100%}#frs table{border-collapse:collapse;width:100%}#frs td,#frs th{border:1px solid #35527f;padding:5px 8px;text-align:right}</style>
+<button data-a="x" style="float:right">Close studio</button><h2>Fund Report Studio</h2><b id="frS" role="status"></b>
+<div class="c"><h3>1. Upload this period</h3><div id="frC" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px"></div>Year <input id="frY" type="number" value="2026" style="width:90px"> From <select id="frFrom">${opt(9)}</select> To <select id="frTo">${opt(9)}</select><br><button data-a="errors">Show errors</button><button data-a="match">Check account matching</button><button data-a="now">Download this report</button><button data-a="save">Save this period</button></div>
+<div class="c"><h3>Work on one project</h3><select id="frRg">${FR.REG.map(g=>`<option>${g}</option>`).join('')}</select><button data-a="prev">◀</button><select id="frPj"></select><button data-a="next">▶</button><div id="frW"></div><button data-a="add">Add account</button><button data-a="sp">Save changes</button><button data-a="one">Download this project</button></div>
+<div class="c"><h3>Report choices</h3>Cover <select id="frScope"><option value="all">All regions</option>${FR.REG.map(g=>`<option>${g}</option>`).join('')}<option value="project">The project open above</option></select><br>${[['summary','Summary'],['cons','Fund balance'],['tb','Trial balance'],['checks','Checks'],['projects','Project sheets']].map(([k,n])=>`<label><input type="checkbox" data-part="${k}" checked> ${n}</label> `).join('')}</div>
+<div class="c"><h3>2. Periodic reports from saved data</h3><select id="frT">${Object.keys(TYPES).map(t=>`<option>${t}</option>`).join('')}</select><select id="frI"></select><button data-a="roll">Create report</button><div id="frL"></div><button data-a="bk">Download backup</button> Restore: <input id="frB" type="file" accept=".json"></div><div class="c" id="frOut"></div>`;
+ document.body.append(ui);ui.onclick=click;ui.onchange=change;items();cards()}ui.style.display='block';document.documentElement.classList.add('frOpen');libs().catch(x=>say(x.message))}
+const btn=Object.assign(document.createElement('button'),{type:'button',textContent:'📘 Open Fund Report Studio',onclick:open});
+btn.style.cssText='display:block;margin:12px 0;padding:12px 20px;border-radius:30px;border:2px solid #d4a62f;background:#0b2a55;color:#ffe28a;font-weight:700;cursor:pointer';
+setInterval(()=>{const p=document.getElementById('officePanel'),box=document.getElementById('officeBox'),t=document.getElementById('officeTitle');
+ if(p&&p.classList.contains('show')&&box&&/Finance and Projects/i.test(t?t.textContent:'')){if(btn.parentElement!==box)box.append(btn)}else btn.remove()},700)})();
+</script>
+<!-- Fast mode: lighter effects so the portal opens and works quickly -->
+<style>html.frOpen body>:not(#frs){display:none!important}
+html.fast *,html.fast *::before,html.fast *::after{animation-duration:.01s!important;animation-iteration-count:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
+<script>(()=>{let on=true;try{on=localStorage.getItem('adeprFast')!=='0'}catch(e){}
+const b=document.createElement('button');b.type='button';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483000;padding:6px 12px;border-radius:20px;border:1px solid #d4a62f;background:#0b2a55;color:#ffe28a;font-size:12px;cursor:pointer';
+const set=()=>{document.documentElement.classList.toggle('fast',on);b.textContent=on?'⚡ Fast mode: on':'Fast mode: off'};
+b.onclick=()=>{on=!on;set();try{localStorage.setItem('adeprFast',on?'1':'0')}catch(e){}};set();document.body.append(b)})();</script>
 </body>
 </html>
